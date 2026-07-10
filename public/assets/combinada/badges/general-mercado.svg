@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" shape-rendering="crispEdges">
+  <rect width="64" height="64" fill="#0a0806"/>
+  <path d="M32 5 52 18 48 52H16l-4-34z" fill="#d59a2f" stroke="#2b2117" stroke-width="4"/>
+  <path d="m32 14 5 11 12 1-9 7 3 12-11-7-11 7 3-12-9-7 12-1z" fill="#2b2117"/>
+  <rect x="18" y="45" width="28" height="10" fill="#f7e2aa"/>
+  <text x="32" y="53" font-family="Arial Black,Arial" font-size="10" text-anchor="middle" fill="#2b2117">GME</text>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" shape-rendering="crispEdges">
+  <rect width="64" height="64" fill="#071007"/>
+  <path d="M12 8h40v46L32 60 12 54z" fill="#5ea24a" stroke="#f2d27a" stroke-width="4"/>
+  <rect x="18" y="11" width="7" height="38" fill="#f2d27a"/>
+  <rect x="31" y="11" width="7" height="38" fill="#f2d27a"/>
+  <rect x="44" y="11" width="4" height="38" fill="#f2d27a"/>
+  <text x="32" y="56" font-family="Arial Black,Arial" font-size="10" text-anchor="middle" fill="#102a12">TAC</text>
+</svg>

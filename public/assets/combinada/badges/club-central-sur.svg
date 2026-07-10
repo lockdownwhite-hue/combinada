@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" shape-rendering="crispEdges">
+  <rect width="64" height="64" fill="#07090b"/>
+  <path d="M14 8h36v48H14z" fill="#5c6773" stroke="#f4f0db" stroke-width="4"/>
+  <path d="M20 14h24v10H20zM20 30h24v8H20zM20 44h24v6H20z" fill="#232a31"/>
+  <rect x="17" y="52" width="30" height="8" fill="#f4f0db"/>
+  <text x="32" y="59" font-family="Arial Black,Arial" font-size="9" text-anchor="middle" fill="#232a31">CCS</text>
+</svg>

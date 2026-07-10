@@ -1,0 +1,18 @@
+[
+  {
+    "sourceFilename": "a_collection_of_twelve_icons_related_to_sports_bet.png",
+    "itemCount": 12,
+    "folderRelativePath": "processed/_candidate_crops/a-collection-of-twelve-icons-related-to-sports-bet",
+    "previewRelativePath": null,
+    "promoted": false,
+    "reason": "Regular 4x3 crop candidates only. Not promoted because automated crop cannot confirm labels/background cleanliness."
+  },
+  {
+    "sourceFilename": "matriz_de_escudos_retro_pixelados.png",
+    "itemCount": 12,
+    "folderRelativePath": "processed/_candidate_crops/matriz-de-escudos-retro-pixelados",
+    "previewRelativePath": null,
+    "promoted": false,
+    "reason": "Regular 4x3 crop candidates only. Not promoted because automated crop cannot confirm labels/background cleanliness."
+  }
+]

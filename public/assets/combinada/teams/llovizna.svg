@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" shape-rendering="crispEdges">
+<rect width="64" height="64" fill="#050403"/>
+<path d="M12 8h40l6 24-26 26L6 32z" fill="#16424d" stroke="#7ce2e2" stroke-width="3"/>
+<path d="M20 20h6v24h-6z M30 16h6v28h-6z M40 22h6v22h-6z" fill="#7ce2e2" opacity=".9"/>
+<text x="32" y="38" text-anchor="middle" font-family="monospace" font-size="17" font-weight="900" fill="#fff7de">LL</text>
+</svg>

@@ -1,0 +1,12 @@
+
+> combinada@0.0.0 desktop
+> tauri dev
+
+
+> combinada@0.0.0 dev
+> vite --host 127.0.0.1
+
+
+  VITE v8.1.3  ready in 226 ms
+
+  ➜  Local:   http://127.0.0.1:5173/

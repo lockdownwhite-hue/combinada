@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" shape-rendering="crispEdges">
+<rect width="64" height="64" fill="#050403"/>
+<path d="M32 4l24 14-6 34-18 8-18-8-6-34z" fill="#12344a" stroke="#66d5ff" stroke-width="3"/>
+<path d="M14 38c10-14 22 8 36-6v8c-14 14-26-8-36 6z" fill="#66d5ff" opacity=".9"/>
+<text x="32" y="38" text-anchor="middle" font-family="monospace" font-size="17" font-weight="900" fill="#fff7de">MA</text>
+</svg>

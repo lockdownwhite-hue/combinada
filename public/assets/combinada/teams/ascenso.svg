@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" shape-rendering="crispEdges">
+<rect width="64" height="64" fill="#050403"/>
+<path d="M10 18l22-12 22 12v28L32 58 10 46z" fill="#203b21" stroke="#6ee16f" stroke-width="3"/>
+<path d="M32 14l12 28h-8l-4-10-4 10h-8z" fill="#6ee16f" opacity=".9"/>
+<text x="32" y="38" text-anchor="middle" font-family="monospace" font-size="17" font-weight="900" fill="#fff7de">AS</text>
+</svg>

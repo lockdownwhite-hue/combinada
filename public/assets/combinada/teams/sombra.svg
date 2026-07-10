@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" shape-rendering="crispEdges">
+<rect width="64" height="64" fill="#050403"/>
+<path d="M8 12h48v40H8z" fill="#261a3d" stroke="#8c6ee6" stroke-width="3"/>
+<path d="M18 20h28v8H18z M24 32h16v12H24z" fill="#8c6ee6" opacity=".9"/>
+<text x="32" y="38" text-anchor="middle" font-family="monospace" font-size="17" font-weight="900" fill="#fff7de">SO</text>
+</svg>

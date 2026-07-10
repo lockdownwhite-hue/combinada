@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" shape-rendering="crispEdges">
+  <rect width="64" height="64" fill="#0d0508"/>
+  <path d="M8 18 32 6l24 12-5 34-19 8-19-8z" fill="#7f2638" stroke="#c7c0aa" stroke-width="4"/>
+  <path d="M18 18h28v8H18zM22 30h20v5H22zM18 42h28v5H18z" fill="#c7c0aa"/>
+  <path d="M24 26v20M40 26v20" stroke="#2b1118" stroke-width="3"/>
+  <text x="32" y="57" font-family="Arial Black,Arial" font-size="9" text-anchor="middle" fill="#c7c0aa">ECF</text>
+</svg>

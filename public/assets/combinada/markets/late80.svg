@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" shape-rendering="crispEdges">
+  <rect width="64" height="64" fill="#0b0907"/>
+  <circle cx="32" cy="32" r="22" fill="#21180f" stroke="#f0c46d" stroke-width="4"/>
+  <rect x="30" y="16" width="4" height="18" fill="#7ce2a1"/>
+  <rect x="32" y="32" width="14" height="4" fill="#7ce2a1"/>
+  <text x="32" y="52" text-anchor="middle" font-family="Arial Black, Arial" font-size="12" fill="#f0c46d">80+</text>
+</svg>

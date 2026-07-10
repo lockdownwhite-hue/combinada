@@ -1,0 +1,6 @@
+     Running BeforeDevCommand (`npm run dev -- --host 127.0.0.1`)
+     Running DevCommand (`cargo  run --no-default-features --color always --`)
+        Info Watching C:\Users\usuario\Documents\Combinada\src-tauri for changes...
+[1m[92m   Compiling[0m combinada v0.1.0 (C:\Users\usuario\Documents\Combinada\src-tauri)
+[1m[96m    Building[0m [=======================> ] 352/354: combina…[1m[96m    Building[0m [=======================> ] 353/354: combina…                                                            [1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 11.94s
+[1m[92m     Running[0m `target\debug\combinada.exe`

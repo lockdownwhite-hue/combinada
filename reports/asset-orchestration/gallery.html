@@ -1,0 +1,3184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Combinada Asset Orchestration Gallery</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: Inter, system-ui, sans-serif;
+        background: #0b0708;
+        color: #f2dfb8;
+      }
+      body {
+        margin: 0;
+        padding: 24px;
+      }
+      header {
+        max-width: 1040px;
+        margin: 0 auto 24px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 28px;
+      }
+      p {
+        color: #bfae8a;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 16px;
+      }
+      .card {
+        border: 2px solid #4d3a27;
+        background: #17100d;
+        padding: 12px;
+        min-width: 0;
+      }
+      .status-integrated {
+        border-color: #79c36a;
+      }
+      .status-processed_not_integrated {
+        border-color: #d6b653;
+      }
+      .status-candidate_crop {
+        border-color: #af6bd6;
+      }
+      .status-reference_only {
+        border-color: #5d6471;
+      }
+      .status-rejected {
+        border-color: #b84135;
+      }
+      .media {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      figure {
+        margin: 0;
+        min-height: 150px;
+        background: #090608;
+        display: grid;
+        place-items: center;
+        border: 1px solid #30241a;
+      }
+      img {
+        max-width: 100%;
+        max-height: 190px;
+        object-fit: contain;
+        image-rendering: auto;
+      }
+      figcaption,
+      .empty {
+        color: #83745e;
+        font-size: 12px;
+        padding: 4px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .empty {
+        display: grid;
+        place-items: center;
+        min-height: 150px;
+        border: 1px dashed #4d3a27;
+      }
+      h2 {
+        font-size: 15px;
+        overflow-wrap: anywhere;
+        color: #f3c86b;
+      }
+      dl {
+        display: grid;
+        grid-template-columns: 92px 1fr;
+        gap: 4px 8px;
+        font-size: 13px;
+      }
+      dt {
+        color: #a48b63;
+      }
+      dd {
+        margin: 0;
+        overflow-wrap: anywhere;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Combinada Asset Orchestration Gallery</h1>
+      <p>
+        Generated local QA gallery. Candidate crops are not runtime assets until
+        manually promoted.
+      </p>
+    </header>
+    <main class="grid">
+      <article class="card status-candidate_crop">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/a_collection_of_twelve_icons_related_to_sports_bet.png"
+              loading="lazy"
+              alt="a_collection_of_twelve_icons_related_to_sports_bet.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>a_collection_of_twelve_icons_related_to_sports_bet.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1536x1024, 2.6 MB</dd>
+          <dt>class</dt>
+          <dd>asset sheet</dd>
+          <dt>background</dt>
+          <dd>transparent edges</dd>
+          <dt>use</dt>
+          <dd>Candidate crops only; manual review required</dd>
+          <dt>status</dt>
+          <dd>candidate_crop</dd>
+          <dt>reason</dt>
+          <dd>
+            Regular 4x3 crop candidates only. Not promoted because automated
+            crop cannot confirm labels/background cleanliness.
+          </dd>
+        </dl>
+      </article>
+      <article class="card status-rejected">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/%C3%A1rbitro_de_hierro_disciplina_y_orden.png"
+              loading="lazy"
+              alt="árbitro_de_hierro_disciplina_y_orden.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>árbitro_de_hierro_disciplina_y_orden.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1254x1254, 2.3 MB</dd>
+          <dt>class</dt>
+          <dd>unusable/mockup</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Do not use at runtime</dd>
+          <dt>status</dt>
+          <dd>rejected</dd>
+          <dt>reason</dt>
+          <dd>No reliable alpha/sheet structure for runtime use</dd>
+        </dl>
+      </article>
+      <article class="card status-rejected">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/%C3%A1rbitro_de_hierro_en_acci%C3%B3n.png"
+              loading="lazy"
+              alt="árbitro_de_hierro_en_acción.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>árbitro_de_hierro_en_acción.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>2172x724, 2.1 MB</dd>
+          <dt>class</dt>
+          <dd>unusable/mockup</dd>
+          <dt>background</dt>
+          <dd>solid/flat edge</dd>
+          <dt>use</dt>
+          <dd>Do not use at runtime</dd>
+          <dt>status</dt>
+          <dd>rejected</dd>
+          <dt>reason</dt>
+          <dd>No reliable alpha/sheet structure for runtime use</dd>
+        </dl>
+      </article>
+      <article class="card status-rejected">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/barra_de_progreso_futurista_y_detallada.png"
+              loading="lazy"
+              alt="barra_de_progreso_futurista_y_detallada.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>barra_de_progreso_futurista_y_detallada.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>2172x724, 1.3 MB</dd>
+          <dt>class</dt>
+          <dd>unusable/mockup</dd>
+          <dt>background</dt>
+          <dd>solid/flat edge</dd>
+          <dt>use</dt>
+          <dd>Do not use at runtime</dd>
+          <dt>status</dt>
+          <dd>rejected</dd>
+          <dt>reason</dt>
+          <dd>No reliable alpha/sheet structure for runtime use</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/bot%C3%B3n_met%C3%A1lico_con_resplandor_dorado.png"
+              loading="lazy"
+              alt="botón_metálico_con_resplandor_dorado.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>botón_metálico_con_resplandor_dorado.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1536x1024, 2.0 MB</dd>
+          <dt>class</dt>
+          <dd>full screen</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Not clean enough for automatic runtime integration</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/bot%C3%B3n_met%C3%A1lico_desgastado_con_brillo.png"
+              loading="lazy"
+              alt="botón_metálico_desgastado_con_brillo.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>botón_metálico_desgastado_con_brillo.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1536x1024, 2.0 MB</dd>
+          <dt>class</dt>
+          <dd>full screen</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Not clean enough for automatic runtime integration</dd>
+        </dl>
+      </article>
+      <article class="card status-rejected">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/carta_combinada_de_f%C3%BAtbol_ritual.png"
+              loading="lazy"
+              alt="carta_combinada_de_fútbol_ritual.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>carta_combinada_de_fútbol_ritual.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1086x1448, 2.0 MB</dd>
+          <dt>class</dt>
+          <dd>unusable/mockup</dd>
+          <dt>background</dt>
+          <dd>solid/flat edge</dd>
+          <dt>use</dt>
+          <dd>Do not use at runtime</dd>
+          <dt>status</dt>
+          <dd>rejected</dd>
+          <dt>reason</dt>
+          <dd>No reliable alpha/sheet structure for runtime use</dd>
+        </dl>
+      </article>
+      <article class="card status-rejected">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/carta_m%C3%ADstica_combinada.png"
+              loading="lazy"
+              alt="carta_mística_combinada.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>carta_mística_combinada.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1086x1448, 2.3 MB</dd>
+          <dt>class</dt>
+          <dd>unusable/mockup</dd>
+          <dt>background</dt>
+          <dd>solid/flat edge</dd>
+          <dt>use</dt>
+          <dd>Do not use at runtime</dd>
+          <dt>status</dt>
+          <dd>rejected</dd>
+          <dt>reason</dt>
+          <dd>No reliable alpha/sheet structure for runtime use</dd>
+        </dl>
+      </article>
+      <article class="card status-rejected">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/cierre_final_peligro_a_la_vista.png"
+              loading="lazy"
+              alt="cierre_final_peligro_a_la_vista.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>cierre_final_peligro_a_la_vista.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1254x1254, 2.2 MB</dd>
+          <dt>class</dt>
+          <dd>unusable/mockup</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Do not use at runtime</dd>
+          <dt>status</dt>
+          <dd>rejected</dd>
+          <dt>reason</dt>
+          <dd>No reliable alpha/sheet structure for runtime use</dd>
+        </dl>
+      </article>
+      <article class="card status-rejected">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/cierre_final_%C3%BAltima_ronda.png"
+              loading="lazy"
+              alt="cierre_final_última_ronda.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>cierre_final_última_ronda.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>2172x724, 1.7 MB</dd>
+          <dt>class</dt>
+          <dd>unusable/mockup</dd>
+          <dt>background</dt>
+          <dd>solid/flat edge</dd>
+          <dt>use</dt>
+          <dd>Do not use at runtime</dd>
+          <dt>status</dt>
+          <dd>rejected</dd>
+          <dt>reason</dt>
+          <dd>No reliable alpha/sheet structure for runtime use</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/colecci%C3%B3n_de_distintivos_vintage.png"
+              loading="lazy"
+              alt="colección_de_distintivos_vintage.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>colección_de_distintivos_vintage.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1448x1086, 2.4 MB</dd>
+          <dt>class</dt>
+          <dd>asset sheet</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Not clean enough for automatic runtime integration</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/conjunto_de_%C3%ADconos_retro_de_juegos.png"
+              loading="lazy"
+              alt="conjunto_de_íconos_retro_de_juegos.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>conjunto_de_íconos_retro_de_juegos.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1448x1086, 1.6 MB</dd>
+          <dt>class</dt>
+          <dd>asset sheet</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Not clean enough for automatic runtime integration</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/dise%C3%B1o_retro_de_etiquetas_y_sellos.png"
+              loading="lazy"
+              alt="diseño_retro_de_etiquetas_y_sellos.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>diseño_retro_de_etiquetas_y_sellos.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1448x1086, 2.1 MB</dd>
+          <dt>class</dt>
+          <dd>reference board</dd>
+          <dt>background</dt>
+          <dd>solid/flat edge</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Looks like a board/mockup/reference composition</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/dise%C3%B1os_pixelados_de_emblemas_retro.png"
+              loading="lazy"
+              alt="diseños_pixelados_de_emblemas_retro.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>diseños_pixelados_de_emblemas_retro.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1448x1086, 1.8 MB</dd>
+          <dt>class</dt>
+          <dd>asset sheet</dd>
+          <dt>background</dt>
+          <dd>solid/flat edge</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Not clean enough for automatic runtime integration</dd>
+        </dl>
+      </article>
+      <article class="card status-rejected">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/emblema_m%C3%ADstico_con_aura_m%C3%A1gica.png"
+              loading="lazy"
+              alt="emblema_místico_con_aura_mágica.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>emblema_místico_con_aura_mágica.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1254x1254, 2.0 MB</dd>
+          <dt>class</dt>
+          <dd>unusable/mockup</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Do not use at runtime</dd>
+          <dt>status</dt>
+          <dd>rejected</dd>
+          <dt>reason</dt>
+          <dd>No reliable alpha/sheet structure for runtime use</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/escudo_retro_de_clubes_de_f%C3%BAtbol.png"
+              loading="lazy"
+              alt="escudo_retro_de_clubes_de_fútbol.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>escudo_retro_de_clubes_de_fútbol.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1448x1086, 2.2 MB</dd>
+          <dt>class</dt>
+          <dd>reference board</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Looks like a board/mockup/reference composition</dd>
+        </dl>
+      </article>
+      <article class="card status-rejected">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/etiqueta_antigua_con_borde_dorado.png"
+              loading="lazy"
+              alt="etiqueta_antigua_con_borde_dorado.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>etiqueta_antigua_con_borde_dorado.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1254x1254, 1.8 MB</dd>
+          <dt>class</dt>
+          <dd>unusable/mockup</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Do not use at runtime</dd>
+          <dt>status</dt>
+          <dd>rejected</dd>
+          <dt>reason</dt>
+          <dd>No reliable alpha/sheet structure for runtime use</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/explosi%C3%B3n_de_poder_pixelada_y_m%C3%ADstica.png"
+              loading="lazy"
+              alt="explosión_de_poder_pixelada_y_mística.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>explosión_de_poder_pixelada_y_mística.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1448x1086, 2.4 MB</dd>
+          <dt>class</dt>
+          <dd>reference board</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Looks like a board/mockup/reference composition</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/folletos_de_clubes_de_f%C3%BAtbol_vintage.png"
+              loading="lazy"
+              alt="folletos_de_clubes_de_fútbol_vintage.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>folletos_de_clubes_de_fútbol_vintage.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1448x1086, 1.8 MB</dd>
+          <dt>class</dt>
+          <dd>asset sheet</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Not clean enough for automatic runtime integration</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/ghostwriter_generated_raw/a_clean_flat_composition_of_a_grid_of_12_pixel_ar_5_batch_5.png"
+              loading="lazy"
+              alt="a_clean_flat_composition_of_a_grid_of_12_pixel_ar_5_batch_5.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>a_clean_flat_composition_of_a_grid_of_12_pixel_ar_5_batch_5.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1448x1086, 2.4 MB</dd>
+          <dt>class</dt>
+          <dd>asset sheet</dd>
+          <dt>background</dt>
+          <dd>solid/flat edge</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Not clean enough for automatic runtime integration</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/ghostwriter_generated_raw/a_clean_flat_sprite_sheet_sticker_sheet_style_7_batch_7.png"
+              loading="lazy"
+              alt="a_clean_flat_sprite_sheet_sticker_sheet_style_7_batch_7.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>a_clean_flat_sprite_sheet_sticker_sheet_style_7_batch_7.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1448x1086, 2.6 MB</dd>
+          <dt>class</dt>
+          <dd>reference board</dd>
+          <dt>background</dt>
+          <dd>solid/flat edge</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Looks like a board/mockup/reference composition</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/ghostwriter_generated_raw/a_clean_graphic_asset_sheet_on_a_transparent_chec_5_batch_1.png"
+              loading="lazy"
+              alt="a_clean_graphic_asset_sheet_on_a_transparent_chec_5_batch_1.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>a_clean_graphic_asset_sheet_on_a_transparent_chec_5_batch_1.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1448x1086, 2.1 MB</dd>
+          <dt>class</dt>
+          <dd>asset sheet</dd>
+          <dt>background</dt>
+          <dd>solid/flat edge</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>
+            Filename claims transparency but pixels are effectively opaque
+          </dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/ghostwriter_generated_raw/a_clean_graphic_design_asset_sheet_on_a_transparen_4_batch_4.png"
+              loading="lazy"
+              alt="a_clean_graphic_design_asset_sheet_on_a_transparen_4_batch_4.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>
+          a_clean_graphic_design_asset_sheet_on_a_transparen_4_batch_4.png
+        </h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1448x1086, 1.8 MB</dd>
+          <dt>class</dt>
+          <dd>asset sheet</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Not clean enough for automatic runtime integration</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/ghostwriter_generated_raw/a_clean_graphic_design_scene_a_grid_of_12_pixel_a_2_batch_2.png"
+              loading="lazy"
+              alt="a_clean_graphic_design_scene_a_grid_of_12_pixel_a_2_batch_2.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>a_clean_graphic_design_scene_a_grid_of_12_pixel_a_2_batch_2.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1448x1086, 1.8 MB</dd>
+          <dt>class</dt>
+          <dd>asset sheet</dd>
+          <dt>background</dt>
+          <dd>solid/flat edge</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Not clean enough for automatic runtime integration</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/ghostwriter_generated_raw/a_clean_graphic_layout_on_a_transparent_checkerboa_1_batch_1.png"
+              loading="lazy"
+              alt="a_clean_graphic_layout_on_a_transparent_checkerboa_1_batch_1.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>
+          a_clean_graphic_layout_on_a_transparent_checkerboa_1_batch_1.png
+        </h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1448x1086, 2.2 MB</dd>
+          <dt>class</dt>
+          <dd>asset sheet</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>
+            Filename claims transparency but pixels are effectively opaque
+          </dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/ghostwriter_generated_raw/a_clean_graphic_png_style_image_showing_a_grid_of_3_batch_3.png"
+              loading="lazy"
+              alt="a_clean_graphic_png_style_image_showing_a_grid_of_3_batch_3.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>a_clean_graphic_png_style_image_showing_a_grid_of_3_batch_3.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1448x1086, 2.4 MB</dd>
+          <dt>class</dt>
+          <dd>reference board</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Looks like a board/mockup/reference composition</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/ghostwriter_generated_raw/a_clean_png_like_ui_asset_sheet_on_a_transparent_c_8_batch_4.png"
+              loading="lazy"
+              alt="a_clean_png_like_ui_asset_sheet_on_a_transparent_c_8_batch_4.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>
+          a_clean_png_like_ui_asset_sheet_on_a_transparent_c_8_batch_4.png
+        </h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1448x1086, 1.5 MB</dd>
+          <dt>class</dt>
+          <dd>asset sheet</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>
+            Filename claims transparency but pixels are effectively opaque
+          </dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/ghostwriter_generated_raw/a_dark_cyberpunk_sci_fi_game_card_boss_panel_st_7_batch_3.png"
+              loading="lazy"
+              alt="a_dark_cyberpunk_sci_fi_game_card_boss_panel_st_7_batch_3.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>a_dark_cyberpunk_sci_fi_game_card_boss_panel_st_7_batch_3.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1254x1254, 2.0 MB</dd>
+          <dt>class</dt>
+          <dd>full screen</dd>
+          <dt>background</dt>
+          <dd>solid/flat edge</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Not clean enough for automatic runtime integration</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/ghostwriter_generated_raw/a_dark_ornate_game_ui_slot_machine_like_interf_5_batch_5.png"
+              loading="lazy"
+              alt="a_dark_ornate_game_ui_slot_machine_like_interf_5_batch_5.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>a_dark_ornate_game_ui_slot_machine_like_interf_5_batch_5.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1672x941, 2.2 MB</dd>
+          <dt>class</dt>
+          <dd>reference board</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Looks like a board/mockup/reference composition</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/ghostwriter_generated_raw/a_detailed_close_up_fantasy_game_ui_emblem_or_slo_6_batch_2.png"
+              loading="lazy"
+              alt="a_detailed_close_up_fantasy_game_ui_emblem_or_slo_6_batch_2.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>a_detailed_close_up_fantasy_game_ui_emblem_or_slo_6_batch_2.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1254x1254, 2.0 MB</dd>
+          <dt>class</dt>
+          <dd>reference board</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Looks like a board/mockup/reference composition</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/ghostwriter_generated_raw/a_detailed_front_facing_game_ui_arcade_machine_2_batch_2.png"
+              loading="lazy"
+              alt="a_detailed_front_facing_game_ui_arcade_machine_2_batch_2.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>a_detailed_front_facing_game_ui_arcade_machine_2_batch_2.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1672x941, 2.3 MB</dd>
+          <dt>class</dt>
+          <dd>reference board</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Looks like a board/mockup/reference composition</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/ghostwriter_generated_raw/a_detailed_game_ui_arcade_machine_interface_fram_3_batch_3.png"
+              loading="lazy"
+              alt="a_detailed_game_ui_arcade_machine_interface_fram_3_batch_3.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>a_detailed_game_ui_arcade_machine_interface_fram_3_batch_3.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1672x941, 2.4 MB</dd>
+          <dt>class</dt>
+          <dd>full screen</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Not clean enough for automatic runtime integration</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/ghostwriter_generated_raw/a_detailed_game_ui_arcade_slot_machine_style_fra_6_batch_6.png"
+              loading="lazy"
+              alt="a_detailed_game_ui_arcade_slot_machine_style_fra_6_batch_6.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>a_detailed_game_ui_arcade_slot_machine_style_fra_6_batch_6.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1672x941, 2.3 MB</dd>
+          <dt>class</dt>
+          <dd>reference board</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Looks like a board/mockup/reference composition</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/ghostwriter_generated_raw/a_detailed_game_ui_style_illustration_decorativ_1_batch_1.png"
+              loading="lazy"
+              alt="a_detailed_game_ui_style_illustration_decorativ_1_batch_1.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>a_detailed_game_ui_style_illustration_decorativ_1_batch_1.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1672x941, 2.1 MB</dd>
+          <dt>class</dt>
+          <dd>reference board</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Looks like a board/mockup/reference composition</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/ghostwriter_generated_raw/a_flat_graphic_png_style_image_showing_a_set_of_8_7_batch_3.png"
+              loading="lazy"
+              alt="a_flat_graphic_png_style_image_showing_a_set_of_8_7_batch_3.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>a_flat_graphic_png_style_image_showing_a_set_of_8_7_batch_3.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1448x1086, 2.1 MB</dd>
+          <dt>class</dt>
+          <dd>reference board</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Looks like a board/mockup/reference composition</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/ghostwriter_generated_raw/a_flat_pixel_art_sprite_sheet_inventory_icon_st_6_batch_6.png"
+              loading="lazy"
+              alt="a_flat_pixel_art_sprite_sheet_inventory_icon_st_6_batch_6.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>a_flat_pixel_art_sprite_sheet_inventory_icon_st_6_batch_6.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1448x1086, 1.7 MB</dd>
+          <dt>class</dt>
+          <dd>asset sheet</dd>
+          <dt>background</dt>
+          <dd>solid/flat edge</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Not clean enough for automatic runtime integration</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/ghostwriter_generated_raw/a_graphic_high_contrast_retro_pixel_art_1990s_a_8_batch_8.png"
+              loading="lazy"
+              alt="a_graphic_high_contrast_retro_pixel_art_1990s_a_8_batch_8.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>a_graphic_high_contrast_retro_pixel_art_1990s_a_8_batch_8.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1448x1086, 2.4 MB</dd>
+          <dt>class</dt>
+          <dd>reference board</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Looks like a board/mockup/reference composition</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/ghostwriter_generated_raw/a_highly_detailed_game_ui_frame_hud_scene_a_sin_4_batch_4.png"
+              loading="lazy"
+              alt="a_highly_detailed_game_ui_frame_hud_scene_a_sin_4_batch_4.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>a_highly_detailed_game_ui_frame_hud_scene_a_sin_4_batch_4.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1672x941, 2.3 MB</dd>
+          <dt>class</dt>
+          <dd>full screen</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Not clean enough for automatic runtime integration</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/ghostwriter_generated_raw/a_highly_stylized_retro_pixel_arcade_boss_card_in_5_batch_1.png"
+              loading="lazy"
+              alt="a_highly_stylized_retro_pixel_arcade_boss_card_in_5_batch_1.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>a_highly_stylized_retro_pixel_arcade_boss_card_in_5_batch_1.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1254x1254, 2.3 MB</dd>
+          <dt>class</dt>
+          <dd>reference board</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Looks like a board/mockup/reference composition</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/ghostwriter_generated_raw/a_horizontal_game_ui_title_card_style_banner_in_3_batch_3.png"
+              loading="lazy"
+              alt="a_horizontal_game_ui_title_card_style_banner_in_3_batch_3.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>a_horizontal_game_ui_title_card_style_banner_in_3_batch_3.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>2172x724, 1.8 MB</dd>
+          <dt>class</dt>
+          <dd>reference board</dd>
+          <dt>background</dt>
+          <dd>solid/flat edge</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Looks like a board/mockup/reference composition</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/ghostwriter_generated_raw/a_single_centered_ornate_gothic_fantasy_game_ui_5_batch_1.png"
+              loading="lazy"
+              alt="a_single_centered_ornate_gothic_fantasy_game_ui_5_batch_1.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>a_single_centered_ornate_gothic_fantasy_game_ui_5_batch_1.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1254x1254, 2.1 MB</dd>
+          <dt>class</dt>
+          <dd>reference board</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Looks like a board/mockup/reference composition</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/ghostwriter_generated_raw/a_single_detailed_png_illustration_style_image_wit_1_batch_1.png"
+              loading="lazy"
+              alt="a_single_detailed_png_illustration_style_image_wit_1_batch_1.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>
+          a_single_detailed_png_illustration_style_image_wit_1_batch_1.png
+        </h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1254x1254, 1.8 MB</dd>
+          <dt>class</dt>
+          <dd>reference board</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Looks like a board/mockup/reference composition</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/ghostwriter_generated_raw/a_single_flat_2d_game_card_ui_asset_image_like_3_batch_3.png"
+              loading="lazy"
+              alt="a_single_flat_2d_game_card_ui_asset_image_like_3_batch_3.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>a_single_flat_2d_game_card_ui_asset_image_like_3_batch_3.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1086x1448, 2.3 MB</dd>
+          <dt>class</dt>
+          <dd>reference board</dd>
+          <dt>background</dt>
+          <dd>solid/flat edge</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Looks like a board/mockup/reference composition</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/ghostwriter_generated_raw/a_single_front_facing_game_card_asset_illustratio_4_batch_4.png"
+              loading="lazy"
+              alt="a_single_front_facing_game_card_asset_illustratio_4_batch_4.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>a_single_front_facing_game_card_asset_illustratio_4_batch_4.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1086x1448, 2.0 MB</dd>
+          <dt>class</dt>
+          <dd>reference board</dd>
+          <dt>background</dt>
+          <dd>solid/flat edge</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Looks like a board/mockup/reference composition</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/ghostwriter_generated_raw/a_single_graphic_emblem_stamp_on_a_transparent_bac_1_batch_1.png"
+              loading="lazy"
+              alt="a_single_graphic_emblem_stamp_on_a_transparent_bac_1_batch_1.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>
+          a_single_graphic_emblem_stamp_on_a_transparent_bac_1_batch_1.png
+        </h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1254x1254, 2.3 MB</dd>
+          <dt>class</dt>
+          <dd>reference board</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Looks like a board/mockup/reference composition</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/ghostwriter_generated_raw/a_single_graphic_illustration_on_a_transparent_ch_3_batch_3.png"
+              loading="lazy"
+              alt="a_single_graphic_illustration_on_a_transparent_ch_3_batch_3.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>a_single_graphic_illustration_on_a_transparent_ch_3_batch_3.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1254x1254, 2.2 MB</dd>
+          <dt>class</dt>
+          <dd>reference board</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Looks like a board/mockup/reference composition</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/ghostwriter_generated_raw/a_single_graphic_texture_image_on_a_transparent_ba_4_batch_4.png"
+              loading="lazy"
+              alt="a_single_graphic_texture_image_on_a_transparent_ba_4_batch_4.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>
+          a_single_graphic_texture_image_on_a_transparent_ba_4_batch_4.png
+        </h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1254x1254, 2.1 MB</dd>
+          <dt>class</dt>
+          <dd>texture</dd>
+          <dt>background</dt>
+          <dd>solid/flat edge</dd>
+          <dt>use</dt>
+          <dd>Reference for procedural texture/palette</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Texture/reference board, safer as procedural reference</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/ghostwriter_generated_raw/a_single_graphic_ui_game_hud_element_on_a_transpar_2_batch_2.png"
+              loading="lazy"
+              alt="a_single_graphic_ui_game_hud_element_on_a_transpar_2_batch_2.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>
+          a_single_graphic_ui_game_hud_element_on_a_transpar_2_batch_2.png
+        </h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1448x1086, 1.3 MB</dd>
+          <dt>class</dt>
+          <dd>full screen</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Not clean enough for automatic runtime integration</dd>
+        </dl>
+      </article>
+      <article class="card status-rejected">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/ghostwriter_generated_raw/a_single_graphic_ui_game_hud_element_on_a_transpar_7_batch_3.png"
+              loading="lazy"
+              alt="a_single_graphic_ui_game_hud_element_on_a_transpar_7_batch_3.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>
+          a_single_graphic_ui_game_hud_element_on_a_transpar_7_batch_3.png
+        </h2>
+        <dl>
+          <dt>size</dt>
+          <dd>2172x724, 1.3 MB</dd>
+          <dt>class</dt>
+          <dd>unusable/mockup</dd>
+          <dt>background</dt>
+          <dd>solid/flat edge</dd>
+          <dt>use</dt>
+          <dd>Do not use at runtime</dd>
+          <dt>status</dt>
+          <dd>rejected</dd>
+          <dt>reason</dt>
+          <dd>No reliable alpha/sheet structure for runtime use</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/ghostwriter_generated_raw/a_single_image_of_a_retro_pixel_art_game_collector_2_batch_2.png"
+              loading="lazy"
+              alt="a_single_image_of_a_retro_pixel_art_game_collector_2_batch_2.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>
+          a_single_image_of_a_retro_pixel_art_game_collector_2_batch_2.png
+        </h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1086x1448, 1.8 MB</dd>
+          <dt>class</dt>
+          <dd>reference board</dd>
+          <dt>background</dt>
+          <dd>solid/flat edge</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Looks like a board/mockup/reference composition</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/ghostwriter_generated_raw/a_single_isolated_game_ui_hud_style_panel_on_a_t_8_batch_4.png"
+              loading="lazy"
+              alt="a_single_isolated_game_ui_hud_style_panel_on_a_t_8_batch_4.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>a_single_isolated_game_ui_hud_style_panel_on_a_t_8_batch_4.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1536x1024, 2.0 MB</dd>
+          <dt>class</dt>
+          <dd>reference board</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Looks like a board/mockup/reference composition</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/ghostwriter_generated_raw/a_single_isolated_graphic_on_a_transparent_backgro_2_batch_2.png"
+              loading="lazy"
+              alt="a_single_isolated_graphic_on_a_transparent_backgro_2_batch_2.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>
+          a_single_isolated_graphic_on_a_transparent_backgro_2_batch_2.png
+        </h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1254x1254, 2.1 MB</dd>
+          <dt>class</dt>
+          <dd>reference board</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Looks like a board/mockup/reference composition</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/ghostwriter_generated_raw/a_single_isolated_graphic_ui_button_plate_on_a_tra_9_batch_1.png"
+              loading="lazy"
+              alt="a_single_isolated_graphic_ui_button_plate_on_a_tra_9_batch_1.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>
+          a_single_isolated_graphic_ui_button_plate_on_a_tra_9_batch_1.png
+        </h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1536x1024, 2.0 MB</dd>
+          <dt>class</dt>
+          <dd>reference board</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Looks like a board/mockup/reference composition</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/ghostwriter_generated_raw/a_single_ornate_game_card_poster_style_image_on_8_batch_4.png"
+              loading="lazy"
+              alt="a_single_ornate_game_card_poster_style_image_on_8_batch_4.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>a_single_ornate_game_card_poster_style_image_on_8_batch_4.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1254x1254, 2.2 MB</dd>
+          <dt>class</dt>
+          <dd>reference board</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Looks like a board/mockup/reference composition</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/ghostwriter_generated_raw/a_single_ornate_game_kart_collectible_card_or_boss_6_batch_2.png"
+              loading="lazy"
+              alt="a_single_ornate_game_kart_collectible_card_or_boss_6_batch_2.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>
+          a_single_ornate_game_kart_collectible_card_or_boss_6_batch_2.png
+        </h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1254x1254, 2.3 MB</dd>
+          <dt>class</dt>
+          <dd>reference board</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Looks like a board/mockup/reference composition</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/ghostwriter_generated_raw/a_single_standalone_game_ui_arcade_panel_centered_1_batch_1.png"
+              loading="lazy"
+              alt="a_single_standalone_game_ui_arcade_panel_centered_1_batch_1.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>a_single_standalone_game_ui_arcade_panel_centered_1_batch_1.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1448x1086, 1.7 MB</dd>
+          <dt>class</dt>
+          <dd>full screen</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Not clean enough for automatic runtime integration</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/ghostwriter_generated_raw/a_single_ui_game_card_or_panel_graphic_on_a_transp_4_batch_4.png"
+              loading="lazy"
+              alt="a_single_ui_game_card_or_panel_graphic_on_a_transp_4_batch_4.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>
+          a_single_ui_game_card_or_panel_graphic_on_a_transp_4_batch_4.png
+        </h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1448x1086, 1.5 MB</dd>
+          <dt>class</dt>
+          <dd>full screen</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Not clean enough for automatic runtime integration</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/ghostwriter_generated_raw/a_single_ui_game_hud_style_asset_on_a_transparent_3_batch_3.png"
+              loading="lazy"
+              alt="a_single_ui_game_hud_style_asset_on_a_transparent_3_batch_3.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>a_single_ui_game_hud_style_asset_on_a_transparent_3_batch_3.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1448x1086, 2.4 MB</dd>
+          <dt>class</dt>
+          <dd>reference board</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Looks like a board/mockup/reference composition</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/ghostwriter_generated_raw/a_single_ui_graphic_element_on_a_transparent_backg_10_batch_2.png"
+              loading="lazy"
+              alt="a_single_ui_graphic_element_on_a_transparent_backg_10_batch_2.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>
+          a_single_ui_graphic_element_on_a_transparent_backg_10_batch_2.png
+        </h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1536x1024, 2.0 MB</dd>
+          <dt>class</dt>
+          <dd>reference board</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Looks like a board/mockup/reference composition</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/ghostwriter_generated_raw/a_square_rectangular_game_ui_panel_or_arcade_style_1_batch_1.png"
+              loading="lazy"
+              alt="a_square_rectangular_game_ui_panel_or_arcade_style_1_batch_1.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>
+          a_square_rectangular_game_ui_panel_or_arcade_style_1_batch_1.png
+        </h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1448x1086, 2.1 MB</dd>
+          <dt>class</dt>
+          <dd>reference board</dd>
+          <dt>background</dt>
+          <dd>solid/flat edge</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Looks like a board/mockup/reference composition</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/ghostwriter_generated_raw/a_wide_horizontal_pixel_art_retro_game_ui_bann_2_batch_2.png"
+              loading="lazy"
+              alt="a_wide_horizontal_pixel_art_retro_game_ui_bann_2_batch_2.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>a_wide_horizontal_pixel_art_retro_game_ui_bann_2_batch_2.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>2172x724, 2.1 MB</dd>
+          <dt>class</dt>
+          <dd>reference board</dd>
+          <dt>background</dt>
+          <dd>solid/flat edge</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Looks like a board/mockup/reference composition</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/ghostwriter_generated_raw/a_wide_horizontal_retro_pixel_art_gaming_ui_bann_4_batch_4.png"
+              loading="lazy"
+              alt="a_wide_horizontal_retro_pixel_art_gaming_ui_bann_4_batch_4.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>a_wide_horizontal_retro_pixel_art_gaming_ui_bann_4_batch_4.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>2172x724, 1.7 MB</dd>
+          <dt>class</dt>
+          <dd>reference board</dd>
+          <dt>background</dt>
+          <dd>solid/flat edge</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Looks like a board/mockup/reference composition</dd>
+        </dl>
+      </article>
+      <article class="card status-rejected">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/ghostwriter_generated_raw/wide_horizontal_pixel_art_game_ui_banner_dark_ret_1_batch_1.png"
+              loading="lazy"
+              alt="wide_horizontal_pixel_art_game_ui_banner_dark_ret_1_batch_1.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>wide_horizontal_pixel_art_game_ui_banner_dark_ret_1_batch_1.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>2172x724, 1.9 MB</dd>
+          <dt>class</dt>
+          <dd>unusable/mockup</dd>
+          <dt>background</dt>
+          <dd>solid/flat edge</dd>
+          <dt>use</dt>
+          <dd>Do not use at runtime</dd>
+          <dt>status</dt>
+          <dd>rejected</dd>
+          <dt>reason</dt>
+          <dd>No reliable alpha/sheet structure for runtime use</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/gu%C3%ADa_de_dise%C3%B1o_para_combinada.png"
+              loading="lazy"
+              alt="guía_de_diseño_para_combinada.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>guía_de_diseño_para_combinada.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1448x1086, 1.2 MB</dd>
+          <dt>class</dt>
+          <dd>reference board</dd>
+          <dt>background</dt>
+          <dd>solid/flat edge</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Looks like a board/mockup/reference composition</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/gu%C3%ADa_de_estilo_retro_combinada.png"
+              loading="lazy"
+              alt="guía_de_estilo_retro_combinada.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>guía_de_estilo_retro_combinada.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1448x1086, 1.5 MB</dd>
+          <dt>class</dt>
+          <dd>reference board</dd>
+          <dt>background</dt>
+          <dd>solid/flat edge</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Looks like a board/mockup/reference composition</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/hoja_de_recursos_combinados_retro.png"
+              loading="lazy"
+              alt="hoja_de_recursos_combinados_retro.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>hoja_de_recursos_combinados_retro.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1448x1086, 1.5 MB</dd>
+          <dt>class</dt>
+          <dd>asset sheet</dd>
+          <dt>background</dt>
+          <dd>solid/flat edge</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Not clean enough for automatic runtime integration</dd>
+        </dl>
+      </article>
+      <article class="card status-rejected">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/%C3%ADcono_retro_de_boleto_con_c.png"
+              loading="lazy"
+              alt="ícono_retro_de_boleto_con_c.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>ícono_retro_de_boleto_con_c.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1254x1254, 1.1 MB</dd>
+          <dt>class</dt>
+          <dd>unusable/mockup</dd>
+          <dt>background</dt>
+          <dd>solid/flat edge</dd>
+          <dt>use</dt>
+          <dd>Do not use at runtime</dd>
+          <dt>status</dt>
+          <dd>rejected</dd>
+          <dt>reason</dt>
+          <dd>No reliable alpha/sheet structure for runtime use</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/%C3%ADconos_de_superstici%C3%B3n_futbolera.png"
+              loading="lazy"
+              alt="íconos_de_superstición_futbolera.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>íconos_de_superstición_futbolera.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1448x1086, 1.7 MB</dd>
+          <dt>class</dt>
+          <dd>reference board</dd>
+          <dt>background</dt>
+          <dd>solid/flat edge</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Looks like a board/mockup/reference composition</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/%C3%ADconos_retro_de_apuestas_deportivas.png"
+              loading="lazy"
+              alt="íconos_retro_de_apuestas_deportivas.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>íconos_retro_de_apuestas_deportivas.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1448x1086, 2.1 MB</dd>
+          <dt>class</dt>
+          <dd>reference board</dd>
+          <dt>background</dt>
+          <dd>solid/flat edge</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Looks like a board/mockup/reference composition</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/iconos_retro_de_estilo_arcade.png"
+              loading="lazy"
+              alt="iconos_retro_de_estilo_arcade.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>iconos_retro_de_estilo_arcade.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1448x1086, 2.1 MB</dd>
+          <dt>class</dt>
+          <dd>reference board</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Looks like a board/mockup/reference composition</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/iconos_retro_de_f%C3%BAtbol_y_m%C3%A1s.png"
+              loading="lazy"
+              alt="iconos_retro_de_fútbol_y_más.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>iconos_retro_de_fútbol_y_más.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1448x1086, 2.4 MB</dd>
+          <dt>class</dt>
+          <dd>reference board</dd>
+          <dt>background</dt>
+          <dd>solid/flat edge</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Looks like a board/mockup/reference composition</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/iconos_retro_de_supersticiones_futboleras.png"
+              loading="lazy"
+              alt="iconos_retro_de_supersticiones_futboleras.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>iconos_retro_de_supersticiones_futboleras.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1448x1086, 1.8 MB</dd>
+          <dt>class</dt>
+          <dd>reference board</dd>
+          <dt>background</dt>
+          <dd>solid/flat edge</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Looks like a board/mockup/reference composition</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/image(50).png"
+              loading="lazy"
+              alt="image(50).png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>image(50).png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1920x995, 711 KB</dd>
+          <dt>class</dt>
+          <dd>reference board</dd>
+          <dt>background</dt>
+          <dd>solid/flat edge</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Looks like a board/mockup/reference composition</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/image(51).png"
+              loading="lazy"
+              alt="image(51).png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>image(51).png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1920x1687, 951 KB</dd>
+          <dt>class</dt>
+          <dd>reference board</dd>
+          <dt>background</dt>
+          <dd>solid/flat edge</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Looks like a board/mockup/reference composition</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/image(52).png"
+              loading="lazy"
+              alt="image(52).png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>image(52).png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1920x995, 505 KB</dd>
+          <dt>class</dt>
+          <dd>reference board</dd>
+          <dt>background</dt>
+          <dd>solid/flat edge</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Looks like a board/mockup/reference composition</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/interface_retro_de_f%C3%BAtbol_con_brillo.png"
+              loading="lazy"
+              alt="interface_retro_de_fútbol_con_brillo.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>interface_retro_de_fútbol_con_brillo.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1448x1086, 1.5 MB</dd>
+          <dt>class</dt>
+          <dd>full screen</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Not clean enough for automatic runtime integration</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/interfaz_oculta_de_la_suerte.png"
+              loading="lazy"
+              alt="interfaz_oculta_de_la_suerte.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>interfaz_oculta_de_la_suerte.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1448x1086, 2.1 MB</dd>
+          <dt>class</dt>
+          <dd>full screen</dd>
+          <dt>background</dt>
+          <dd>solid/flat edge</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Not clean enough for automatic runtime integration</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/interfaz_retro_cyberpunk_desgastada.png"
+              loading="lazy"
+              alt="interfaz_retro_cyberpunk_desgastada.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>interfaz_retro_cyberpunk_desgastada.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1448x1086, 1.3 MB</dd>
+          <dt>class</dt>
+          <dd>full screen</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Not clean enough for automatic runtime integration</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/interfaz_retro_futurista_con_medall%C3%B3n_y_pantalla.png"
+              loading="lazy"
+              alt="interfaz_retro_futurista_con_medallón_y_pantalla.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>interfaz_retro_futurista_con_medallón_y_pantalla.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1536x1024, 2.0 MB</dd>
+          <dt>class</dt>
+          <dd>full screen</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Not clean enough for automatic runtime integration</dd>
+        </dl>
+      </article>
+      <article class="card status-rejected">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/la_casa_de_los_riesgos.png"
+              loading="lazy"
+              alt="la_casa_de_los_riesgos.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>la_casa_de_los_riesgos.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>2172x724, 1.9 MB</dd>
+          <dt>class</dt>
+          <dd>unusable/mockup</dd>
+          <dt>background</dt>
+          <dd>solid/flat edge</dd>
+          <dt>use</dt>
+          <dd>Do not use at runtime</dd>
+          <dt>status</dt>
+          <dd>rejected</dd>
+          <dt>reason</dt>
+          <dd>No reliable alpha/sheet structure for runtime use</dd>
+        </dl>
+      </article>
+      <article class="card status-rejected">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/la_casa_el_coloso_del_juego.png"
+              loading="lazy"
+              alt="la_casa_el_coloso_del_juego.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>la_casa_el_coloso_del_juego.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1254x1254, 2.3 MB</dd>
+          <dt>class</dt>
+          <dd>unusable/mockup</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Do not use at runtime</dd>
+          <dt>status</dt>
+          <dd>rejected</dd>
+          <dt>reason</dt>
+          <dd>No reliable alpha/sheet structure for runtime use</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/logo_retro_con_detalles_deportivos.png"
+              loading="lazy"
+              alt="logo_retro_con_detalles_deportivos.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>logo_retro_con_detalles_deportivos.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1774x887, 1.0 MB</dd>
+          <dt>class</dt>
+          <dd>logo</dd>
+          <dt>background</dt>
+          <dd>solid/flat edge</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Not clean enough for automatic runtime integration</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/logo_retro_con_estilo_arcade.png"
+              loading="lazy"
+              alt="logo_retro_con_estilo_arcade.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>logo_retro_con_estilo_arcade.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>2508x627, 1.4 MB</dd>
+          <dt>class</dt>
+          <dd>reference board</dd>
+          <dt>background</dt>
+          <dd>solid/flat edge</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Looks like a board/mockup/reference composition</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/logotipo_retro_de_f%C3%BAtbol_pixelado.png"
+              loading="lazy"
+              alt="logotipo_retro_de_fútbol_pixelado.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>logotipo_retro_de_fútbol_pixelado.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>2172x724, 1.1 MB</dd>
+          <dt>class</dt>
+          <dd>logo</dd>
+          <dt>background</dt>
+          <dd>solid/flat edge</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Not clean enough for automatic runtime integration</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/m%C3%A1quina_arcade_retro_con_detalles_met%C3%A1licos.png"
+              loading="lazy"
+              alt="máquina_arcade_retro_con_detalles_metálicos.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>máquina_arcade_retro_con_detalles_metálicos.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1672x941, 2.4 MB</dd>
+          <dt>class</dt>
+          <dd>full screen</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Not clean enough for automatic runtime integration</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/m%C3%A1quina_combinada_juego_de_azar_retro.png"
+              loading="lazy"
+              alt="máquina_combinada_juego_de_azar_retro.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>máquina_combinada_juego_de_azar_retro.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1672x941, 1.5 MB</dd>
+          <dt>class</dt>
+          <dd>full screen</dd>
+          <dt>background</dt>
+          <dd>solid/flat edge</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Not clean enough for automatic runtime integration</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/m%C3%A1quina_de_apuestas_steampunk_y_ocultismo.png"
+              loading="lazy"
+              alt="máquina_de_apuestas_steampunk_y_ocultismo.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>máquina_de_apuestas_steampunk_y_ocultismo.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1672x941, 2.3 MB</dd>
+          <dt>class</dt>
+          <dd>full screen</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Not clean enough for automatic runtime integration</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/m%C3%A1quina_de_tragamonedas_steampunk_retro.png"
+              loading="lazy"
+              alt="máquina_de_tragamonedas_steampunk_retro.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>máquina_de_tragamonedas_steampunk_retro.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1672x941, 2.3 MB</dd>
+          <dt>class</dt>
+          <dd>full screen</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Not clean enough for automatic runtime integration</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/marco_ritualista_g%C3%B3tico_con_brillo_p%C3%BArpura.png"
+              loading="lazy"
+              alt="marco_ritualista_gótico_con_brillo_púrpura.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>marco_ritualista_gótico_con_brillo_púrpura.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1254x1254, 2.1 MB</dd>
+          <dt>class</dt>
+          <dd>full screen</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Not clean enough for automatic runtime integration</dd>
+        </dl>
+      </article>
+      <article class="card status-candidate_crop">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/matriz_de_escudos_retro_pixelados.png"
+              loading="lazy"
+              alt="matriz_de_escudos_retro_pixelados.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>matriz_de_escudos_retro_pixelados.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1448x1086, 1.5 MB</dd>
+          <dt>class</dt>
+          <dd>asset sheet</dd>
+          <dt>background</dt>
+          <dd>solid/flat edge</dd>
+          <dt>use</dt>
+          <dd>Candidate crops only; manual review required</dd>
+          <dt>status</dt>
+          <dd>candidate_crop</dd>
+          <dt>reason</dt>
+          <dd>
+            Regular 4x3 crop candidates only. Not promoted because automated
+            crop cannot confirm labels/background cleanliness.
+          </dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/mecanismo_de_palanca_envejecido.png"
+              loading="lazy"
+              alt="mecanismo_de_palanca_envejecido.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>mecanismo_de_palanca_envejecido.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1254x1254, 1.4 MB</dd>
+          <dt>class</dt>
+          <dd>full screen</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Not clean enough for automatic runtime integration</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/objeto_de_colecci%C3%B3n_pixelado_envejecido.png"
+              loading="lazy"
+              alt="objeto_de_colección_pixelado_envejecido.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>objeto_de_colección_pixelado_envejecido.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1086x1448, 1.8 MB</dd>
+          <dt>class</dt>
+          <dd>asset sheet</dd>
+          <dt>background</dt>
+          <dd>solid/flat edge</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Not clean enough for automatic runtime integration</dd>
+        </dl>
+      </article>
+      <article class="card status-rejected">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/ojo_mec%C3%A1nico_en_sistema_var.png"
+              loading="lazy"
+              alt="ojo_mecánico_en_sistema_var.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>ojo_mecánico_en_sistema_var.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1254x1254, 2.0 MB</dd>
+          <dt>class</dt>
+          <dd>unusable/mockup</dd>
+          <dt>background</dt>
+          <dd>solid/flat edge</dd>
+          <dt>use</dt>
+          <dd>Do not use at runtime</dd>
+          <dt>status</dt>
+          <dd>rejected</dd>
+          <dt>reason</dt>
+          <dd>No reliable alpha/sheet structure for runtime use</dd>
+        </dl>
+      </article>
+      <article class="card status-rejected">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/ojo_mec%C3%A1nico_var_y_vigilancia.png"
+              loading="lazy"
+              alt="ojo_mecánico_var_y_vigilancia.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>ojo_mecánico_var_y_vigilancia.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>2172x724, 1.8 MB</dd>
+          <dt>class</dt>
+          <dd>unusable/mockup</dd>
+          <dt>background</dt>
+          <dd>solid/flat edge</dd>
+          <dt>use</dt>
+          <dd>Do not use at runtime</dd>
+          <dt>status</dt>
+          <dd>rejected</dd>
+          <dt>reason</dt>
+          <dd>No reliable alpha/sheet structure for runtime use</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/panel_de_interfaz_deportiva_luminosa.png"
+              loading="lazy"
+              alt="panel_de_interfaz_deportiva_luminosa.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>panel_de_interfaz_deportiva_luminosa.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1448x1086, 2.4 MB</dd>
+          <dt>class</dt>
+          <dd>full screen</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Not clean enough for automatic runtime integration</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/panel_de_selecci%C3%B3n_m%C3%A1gica_industrial.png"
+              loading="lazy"
+              alt="panel_de_selección_mágica_industrial.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>panel_de_selección_mágica_industrial.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1672x941, 2.3 MB</dd>
+          <dt>class</dt>
+          <dd>full screen</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Not clean enough for automatic runtime integration</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/pantalla_de_casino_g%C3%B3tica_vintage.png"
+              loading="lazy"
+              alt="pantalla_de_casino_gótica_vintage.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>pantalla_de_casino_gótica_vintage.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1672x941, 2.1 MB</dd>
+          <dt>class</dt>
+          <dd>full screen</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Not clean enough for automatic runtime integration</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/pantalla_de_selecci%C3%B3n_arcade_g%C3%B3tica.png"
+              loading="lazy"
+              alt="pantalla_de_selección_arcade_gótica.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>pantalla_de_selección_arcade_gótica.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1672x941, 2.2 MB</dd>
+          <dt>class</dt>
+          <dd>full screen</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Not clean enough for automatic runtime integration</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/pantalla_retro_con_marco_met%C3%A1lico.png"
+              loading="lazy"
+              alt="pantalla_retro_con_marco_metálico.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>pantalla_retro_con_marco_metálico.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1254x1254, 1.6 MB</dd>
+          <dt>class</dt>
+          <dd>full screen</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Not clean enough for automatic runtime integration</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/pantalla_retro_de_combate_vs.png"
+              loading="lazy"
+              alt="pantalla_retro_de_combate_vs.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>pantalla_retro_de_combate_vs.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1448x1086, 1.7 MB</dd>
+          <dt>class</dt>
+          <dd>full screen</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Not clean enough for automatic runtime integration</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/retro_arcade_machine_with_soccer_emblem.png"
+              loading="lazy"
+              alt="retro_arcade_machine_with_soccer_emblem.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>retro_arcade_machine_with_soccer_emblem.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1254x1254, 1.8 MB</dd>
+          <dt>class</dt>
+          <dd>reference board</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Looks like a board/mockup/reference composition</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/sello_de_etiquetas_retro_de_juego.png"
+              loading="lazy"
+              alt="sello_de_etiquetas_retro_de_juego.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>sello_de_etiquetas_retro_de_juego.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1448x1086, 2.6 MB</dd>
+          <dt>class</dt>
+          <dd>reference board</dd>
+          <dt>background</dt>
+          <dd>solid/flat edge</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Looks like a board/mockup/reference composition</dd>
+        </dl>
+      </article>
+      <article class="card status-rejected">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/sello_retro_con_el_texto_peg%C3%B3.png"
+              loading="lazy"
+              alt="sello_retro_con_el_texto_pegó.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>sello_retro_con_el_texto_pegó.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1254x1254, 2.3 MB</dd>
+          <dt>class</dt>
+          <dd>unusable/mockup</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Do not use at runtime</dd>
+          <dt>status</dt>
+          <dd>rejected</dd>
+          <dt>reason</dt>
+          <dd>No reliable alpha/sheet structure for runtime use</dd>
+        </dl>
+      </article>
+      <article class="card status-rejected">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/sello_retro_con_mensaje_cay%C3%B3.png"
+              loading="lazy"
+              alt="sello_retro_con_mensaje_cayó.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>sello_retro_con_mensaje_cayó.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1254x1254, 2.1 MB</dd>
+          <dt>class</dt>
+          <dd>unusable/mockup</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Do not use at runtime</dd>
+          <dt>status</dt>
+          <dd>rejected</dd>
+          <dt>reason</dt>
+          <dd>No reliable alpha/sheet structure for runtime use</dd>
+        </dl>
+      </article>
+      <article class="card status-rejected">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/sello_retro_con_toque_deportivo.png"
+              loading="lazy"
+              alt="sello_retro_con_toque_deportivo.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>sello_retro_con_toque_deportivo.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1254x1254, 2.2 MB</dd>
+          <dt>class</dt>
+          <dd>unusable/mockup</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Do not use at runtime</dd>
+          <dt>status</dt>
+          <dd>rejected</dd>
+          <dt>reason</dt>
+          <dd>No reliable alpha/sheet structure for runtime use</dd>
+        </dl>
+      </article>
+      <article class="card status-rejected">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/sello_vac%C3%ADo_envejecido_y_desgastado.png"
+              loading="lazy"
+              alt="sello_vacío_envejecido_y_desgastado.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>sello_vacío_envejecido_y_desgastado.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1254x1254, 2.1 MB</dd>
+          <dt>class</dt>
+          <dd>unusable/mockup</dd>
+          <dt>background</dt>
+          <dd>solid/flat edge</dd>
+          <dt>use</dt>
+          <dd>Do not use at runtime</dd>
+          <dt>status</dt>
+          <dd>rejected</dd>
+          <dt>reason</dt>
+          <dd>No reliable alpha/sheet structure for runtime use</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/tarjeta_bloqueada_estilo_retro.png"
+              loading="lazy"
+              alt="tarjeta_bloqueada_estilo_retro.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>tarjeta_bloqueada_estilo_retro.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1448x1086, 1.5 MB</dd>
+          <dt>class</dt>
+          <dd>reference board</dd>
+          <dt>background</dt>
+          <dd>illustrated or baked background</dd>
+          <dt>use</dt>
+          <dd>Reference only</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Looks like a board/mockup/reference composition</dd>
+        </dl>
+      </article>
+      <article class="card status-reference_only">
+        <div class="media">
+          <figure>
+            <img
+              src="../../public/assets/combinada/raw-lotes-1-7/unpacked/combinada_assets_lotes_1_7_raw/texturas_retro_combinadas_para_fondo.png"
+              loading="lazy"
+              alt="texturas_retro_combinadas_para_fondo.png"
+            />
+            <figcaption>raw</figcaption>
+          </figure>
+          <div class="empty">no processed output</div>
+        </div>
+        <h2>texturas_retro_combinadas_para_fondo.png</h2>
+        <dl>
+          <dt>size</dt>
+          <dd>1448x1086, 1.9 MB</dd>
+          <dt>class</dt>
+          <dd>texture</dd>
+          <dt>background</dt>
+          <dd>solid/flat edge</dd>
+          <dt>use</dt>
+          <dd>Reference for procedural texture/palette</dd>
+          <dt>status</dt>
+          <dd>reference_only</dd>
+          <dt>reason</dt>
+          <dd>Texture/reference board, safer as procedural reference</dd>
+        </dl>
+      </article>
+    </main>
+  </body>
+</html>

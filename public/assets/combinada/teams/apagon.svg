@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" shape-rendering="crispEdges">
+<rect width="64" height="64" fill="#050403"/>
+<path d="M6 18l26-12 26 12v28L32 58 6 46z" fill="#161616" stroke="#ffd166" stroke-width="3"/>
+<path d="M28 16h8v18h10L30 50v-18H18z" fill="#ffd166" opacity=".9"/>
+<text x="32" y="38" text-anchor="middle" font-family="monospace" font-size="17" font-weight="900" fill="#fff7de">AP</text>
+</svg>

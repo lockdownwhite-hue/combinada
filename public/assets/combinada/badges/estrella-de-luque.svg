@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" shape-rendering="crispEdges">
+  <rect width="64" height="64" fill="#060812"/>
+  <path d="M32 4 56 20 50 52 32 60 14 52 8 20z" fill="#e0b33f" stroke="#263a88" stroke-width="4"/>
+  <path d="m32 12 5 12 13 1-10 8 4 13-12-7-12 7 4-13-10-8 13-1z" fill="#263a88"/>
+  <rect x="19" y="43" width="26" height="10" fill="#f4eddd"/>
+  <text x="32" y="51" font-family="Arial Black,Arial" font-size="10" text-anchor="middle" fill="#263a88">ELU</text>
+</svg>

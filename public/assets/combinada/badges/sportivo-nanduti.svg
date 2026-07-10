@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" shape-rendering="crispEdges">
+  <rect width="64" height="64" fill="#0b0610"/>
+  <path d="M32 4 58 32 32 60 6 32z" fill="#8952c7" stroke="#f5e6ff" stroke-width="4"/>
+  <path d="M32 12v40M12 32h40M20 20l24 24M44 20 20 44" stroke="#f5e6ff" stroke-width="3"/>
+  <circle cx="32" cy="32" r="12" fill="#2d1747"/>
+  <text x="32" y="36" font-family="Arial Black,Arial" font-size="10" text-anchor="middle" fill="#f5e6ff">NAN</text>
+</svg>

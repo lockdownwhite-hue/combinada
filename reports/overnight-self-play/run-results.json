@@ -1,0 +1,330 @@
+{
+  "metrics": {
+    "runSet": "smoke-12",
+    "fullRunNote": "Default smoke mode: 30-run preview attempt exceeded 7 minutes locally, so this run uses 12 and keeps SELF_PLAY_FULL=1 available for overnight.",
+    "totalRuns": 12,
+    "wins": 0,
+    "losses": 12,
+    "winRate": 0,
+    "averageFechaReached": 1.8333333333333333,
+    "failReasonCounts": [
+      {
+        "label": "se cayó una pata clave",
+        "count": 9
+      },
+      {
+        "label": "boleto pagaba corto",
+        "count": 3
+      }
+    ],
+    "strategyRows": [
+      {
+        "strategy": "balanced",
+        "runs": 4,
+        "wins": 0,
+        "averageFechaReached": 1.5,
+        "averageFinalSaldo": 90.27250000000001
+      },
+      {
+        "strategy": "beginner-safe",
+        "runs": 4,
+        "wins": 0,
+        "averageFechaReached": 2.75,
+        "averageFinalSaldo": 157.08499999999998
+      },
+      {
+        "strategy": "confused-random",
+        "runs": 2,
+        "wins": 0,
+        "averageFechaReached": 1.5,
+        "averageFinalSaldo": 97.5
+      },
+      {
+        "strategy": "risky-directo",
+        "runs": 2,
+        "wins": 0,
+        "averageFechaReached": 1,
+        "averageFinalSaldo": 90
+      }
+    ],
+    "p0Count": 0,
+    "p1Count": 0,
+    "p2Count": 0
+  },
+  "consoleErrors": [],
+  "results": [
+    {
+      "seed": "self-safe-0",
+      "strategy": "beginner-safe",
+      "result": "loss",
+      "fechaReached": 3,
+      "finalSaldo": 151.44,
+      "finalObjective": 285,
+      "missingAmount": 133.56,
+      "bestPayout": 72,
+      "boletosClosed": 4,
+      "ticketModesUsed": ["seguro", "seguro", "seguro", "seguro"],
+      "cabalasBought": ["Árbitro Protagonista", "Ticket Manchado"],
+      "buildPath": "RUMBO: TARJETAS",
+      "bossDatesReached": ["3: FECHA JEFE"],
+      "failReason": "boleto pagaba corto",
+      "softlockOrCrash": false,
+      "unclearScreens": [
+        "offer: No llegaste al cierre: el boleto pegó, pero pagaba corto. Te faltaron 133.56.",
+        "gameover: No llegaste al cierre: el boleto pegó, pero pagaba corto. Te faltaron 133.56."
+      ],
+      "retryAfterGameOverVerified": true,
+      "issues": []
+    },
+    {
+      "seed": "self-safe-1",
+      "strategy": "beginner-safe",
+      "result": "loss",
+      "fechaReached": 2,
+      "finalSaldo": 171,
+      "finalObjective": 185,
+      "missingAmount": 14,
+      "bestPayout": 69,
+      "boletosClosed": 3,
+      "ticketModesUsed": ["seguro", "seguro", "seguro"],
+      "cabalasBought": ["Radio AM"],
+      "buildPath": "RUMBO: MUFA",
+      "bossDatesReached": [],
+      "failReason": "boleto pagaba corto",
+      "softlockOrCrash": false,
+      "unclearScreens": [
+        "gameover: No llegaste al cierre: el boleto pegó, pero pagaba corto. Te faltaron 14."
+      ],
+      "retryAfterGameOverVerified": false,
+      "issues": []
+    },
+    {
+      "seed": "self-safe-2",
+      "strategy": "beginner-safe",
+      "result": "loss",
+      "fechaReached": 3,
+      "finalSaldo": 198.84,
+      "finalObjective": 285,
+      "missingAmount": 86.16,
+      "bestPayout": 70,
+      "boletosClosed": 5,
+      "ticketModesUsed": ["seguro", "seguro", "seguro", "seguro", "seguro"],
+      "cabalasBought": ["Billetera con Cinta", "Reloj Atrasado"],
+      "buildPath": "BUILD ECO I",
+      "bossDatesReached": ["3: FECHA JEFE"],
+      "failReason": "boleto pagaba corto",
+      "softlockOrCrash": false,
+      "unclearScreens": [
+        "gameover: No llegaste al cierre: el boleto pegó, pero pagaba corto. Te faltaron 86.16."
+      ],
+      "retryAfterGameOverVerified": false,
+      "issues": []
+    },
+    {
+      "seed": "self-safe-3",
+      "strategy": "beginner-safe",
+      "result": "loss",
+      "fechaReached": 3,
+      "finalSaldo": 107.06,
+      "finalObjective": 285,
+      "missingAmount": 177.94,
+      "bestPayout": 71,
+      "boletosClosed": 5,
+      "ticketModesUsed": ["seguro", "seguro", "seguro", "seguro", "seguro"],
+      "cabalasBought": ["Billetera con Cinta", "Cancha Pesada"],
+      "buildPath": "RUMBO: GOLES",
+      "bossDatesReached": ["3: FECHA JEFE"],
+      "failReason": "se cayó una pata clave",
+      "softlockOrCrash": false,
+      "unclearScreens": [
+        "offer: No llegaste al cierre: se cayó una pata clave. Te faltaron 177.94.",
+        "gameover: No llegaste al cierre: se cayó una pata clave. Te faltaron 177.94."
+      ],
+      "retryAfterGameOverVerified": false,
+      "issues": []
+    },
+    {
+      "seed": "self-balanced-0",
+      "strategy": "balanced",
+      "result": "loss",
+      "fechaReached": 1,
+      "finalSaldo": 90,
+      "finalObjective": 165,
+      "missingAmount": 75,
+      "bestPayout": 237,
+      "boletosClosed": 2,
+      "ticketModesUsed": ["sistema", "sistema"],
+      "cabalasBought": [],
+      "buildPath": "SIN BUILD",
+      "bossDatesReached": [],
+      "failReason": "se cayó una pata clave",
+      "softlockOrCrash": false,
+      "unclearScreens": [
+        "offer: No llegaste al cierre: se cayó una pata clave. Te faltaron 75.",
+        "gameover: No llegaste al cierre: se cayó una pata clave. Te faltaron 75."
+      ],
+      "retryAfterGameOverVerified": false,
+      "issues": []
+    },
+    {
+      "seed": "self-balanced-1",
+      "strategy": "balanced",
+      "result": "loss",
+      "fechaReached": 2,
+      "finalSaldo": 74.3,
+      "finalObjective": 185,
+      "missingAmount": 110.7,
+      "bestPayout": 910,
+      "boletosClosed": 3,
+      "ticketModesUsed": ["sistema", "sistema", "sistema"],
+      "cabalasBought": ["Gualicho Visitante"],
+      "buildPath": "RUMBO: UNDERDOG",
+      "bossDatesReached": [],
+      "failReason": "se cayó una pata clave",
+      "softlockOrCrash": false,
+      "unclearScreens": [
+        "offer: No llegaste al cierre: se cayó una pata clave. Te faltaron 110.7.",
+        "gameover: No llegaste al cierre: se cayó una pata clave. Te faltaron 110.7."
+      ],
+      "retryAfterGameOverVerified": false,
+      "issues": []
+    },
+    {
+      "seed": "self-balanced-2",
+      "strategy": "balanced",
+      "result": "loss",
+      "fechaReached": 2,
+      "finalSaldo": 106.79,
+      "finalObjective": 185,
+      "missingAmount": 78.21,
+      "bestPayout": 155,
+      "boletosClosed": 3,
+      "ticketModesUsed": ["sistema", "sistema", "sistema"],
+      "cabalasBought": ["El Primo que Sabe"],
+      "buildPath": "RUMBO: ECO",
+      "bossDatesReached": [],
+      "failReason": "se cayó una pata clave",
+      "softlockOrCrash": false,
+      "unclearScreens": [
+        "offer: No llegaste al cierre: se cayó una pata clave. Te faltaron 78.21.",
+        "gameover: No llegaste al cierre: se cayó una pata clave. Te faltaron 78.21."
+      ],
+      "retryAfterGameOverVerified": false,
+      "issues": []
+    },
+    {
+      "seed": "self-balanced-3",
+      "strategy": "balanced",
+      "result": "loss",
+      "fechaReached": 1,
+      "finalSaldo": 90,
+      "finalObjective": 165,
+      "missingAmount": 75,
+      "bestPayout": 148,
+      "boletosClosed": 2,
+      "ticketModesUsed": ["sistema", "sistema"],
+      "cabalasBought": [],
+      "buildPath": "SIN BUILD",
+      "bossDatesReached": [],
+      "failReason": "se cayó una pata clave",
+      "softlockOrCrash": false,
+      "unclearScreens": [
+        "gameover: No llegaste al cierre: se cayó una pata clave. Te faltaron 75."
+      ],
+      "retryAfterGameOverVerified": false,
+      "issues": []
+    },
+    {
+      "seed": "self-risky-0",
+      "strategy": "risky-directo",
+      "result": "loss",
+      "fechaReached": 1,
+      "finalSaldo": 90,
+      "finalObjective": 165,
+      "missingAmount": 75,
+      "bestPayout": 539,
+      "boletosClosed": 2,
+      "ticketModesUsed": ["directo", "directo"],
+      "cabalasBought": [],
+      "buildPath": "SIN BUILD",
+      "bossDatesReached": [],
+      "failReason": "se cayó una pata clave",
+      "softlockOrCrash": false,
+      "unclearScreens": [
+        "offer: No llegaste al cierre: se cayó una pata clave. Te faltaron 75.",
+        "gameover: No llegaste al cierre: se cayó una pata clave. Te faltaron 75."
+      ],
+      "retryAfterGameOverVerified": false,
+      "issues": []
+    },
+    {
+      "seed": "self-risky-1",
+      "strategy": "risky-directo",
+      "result": "loss",
+      "fechaReached": 1,
+      "finalSaldo": 90,
+      "finalObjective": 165,
+      "missingAmount": 75,
+      "bestPayout": 649,
+      "boletosClosed": 2,
+      "ticketModesUsed": ["directo", "directo"],
+      "cabalasBought": [],
+      "buildPath": "SIN BUILD",
+      "bossDatesReached": [],
+      "failReason": "se cayó una pata clave",
+      "softlockOrCrash": false,
+      "unclearScreens": [
+        "offer: No llegaste al cierre: se cayó una pata clave. Te faltaron 75.",
+        "gameover: No llegaste al cierre: se cayó una pata clave. Te faltaron 75."
+      ],
+      "retryAfterGameOverVerified": false,
+      "issues": []
+    },
+    {
+      "seed": "self-confused-0",
+      "strategy": "confused-random",
+      "result": "loss",
+      "fechaReached": 2,
+      "finalSaldo": 105,
+      "finalObjective": 185,
+      "missingAmount": 80,
+      "bestPayout": 586,
+      "boletosClosed": 3,
+      "ticketModesUsed": ["seguro", "directo", "sistema"],
+      "cabalasBought": ["Persiana a Medio Bajar"],
+      "buildPath": "RUMBO: ECO",
+      "bossDatesReached": [],
+      "failReason": "se cayó una pata clave",
+      "softlockOrCrash": false,
+      "unclearScreens": [
+        "offer: No llegaste al cierre: se cayó una pata clave. Te faltaron 80.",
+        "gameover: No llegaste al cierre: se cayó una pata clave. Te faltaron 80."
+      ],
+      "retryAfterGameOverVerified": false,
+      "issues": []
+    },
+    {
+      "seed": "self-confused-1",
+      "strategy": "confused-random",
+      "result": "loss",
+      "fechaReached": 1,
+      "finalSaldo": 90,
+      "finalObjective": 165,
+      "missingAmount": 75,
+      "bestPayout": 629,
+      "boletosClosed": 2,
+      "ticketModesUsed": ["directo", "sistema"],
+      "cabalasBought": [],
+      "buildPath": "SIN BUILD",
+      "bossDatesReached": [],
+      "failReason": "se cayó una pata clave",
+      "softlockOrCrash": false,
+      "unclearScreens": [
+        "offer: No llegaste al cierre: se cayó una pata clave. Te faltaron 75.",
+        "gameover: No llegaste al cierre: se cayó una pata clave. Te faltaron 75."
+      ],
+      "retryAfterGameOverVerified": false,
+      "issues": []
+    }
+  ]
+}

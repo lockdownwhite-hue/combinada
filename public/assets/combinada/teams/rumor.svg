@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" shape-rendering="crispEdges">
+<rect width="64" height="64" fill="#050403"/>
+<path d="M10 10h44v44H10z" fill="#521d22" stroke="#f07167" stroke-width="3"/>
+<path d="M18 22h28v6H18z M18 34h20v6H18z" fill="#f07167" opacity=".9"/>
+<text x="32" y="38" text-anchor="middle" font-family="monospace" font-size="17" font-weight="900" fill="#fff7de">RU</text>
+</svg>

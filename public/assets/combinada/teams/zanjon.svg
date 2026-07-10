@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" shape-rendering="crispEdges">
+<rect width="64" height="64" fill="#050403"/>
+<path d="M32 6l24 24-24 28L8 30z" fill="#3a173b" stroke="#b789d8" stroke-width="3"/>
+<path d="M20 20h24v8H20z M24 34h16v8H24z" fill="#b789d8" opacity=".9"/>
+<text x="32" y="38" text-anchor="middle" font-family="monospace" font-size="17" font-weight="900" fill="#fff7de">ZA</text>
+</svg>

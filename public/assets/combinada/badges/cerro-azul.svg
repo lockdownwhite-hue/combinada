@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" shape-rendering="crispEdges">
+  <rect width="64" height="64" fill="#060809"/>
+  <path d="M32 4 56 16 50 48 32 60 14 48 8 16z" fill="#2266b8" stroke="#f4e7bf" stroke-width="4"/>
+  <path d="M14 42 27 25 35 34 43 20 52 42z" fill="#153b70"/>
+  <rect x="18" y="42" width="28" height="10" fill="#f4e7bf"/>
+  <text x="32" y="50" font-family="Arial Black,Arial" font-size="10" text-anchor="middle" fill="#153b70">CAZ</text>
+</svg>
