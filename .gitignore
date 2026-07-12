@@ -4,3 +4,8 @@ node_modules/
 playwright-report/
 test-results/
 *.local
+.codex/
+Detener Combinada.vbs
+Jugar Combinada.vbs
+docs/NOVA_*
+docs/CODEX_TOKEN_SAFETY.md
