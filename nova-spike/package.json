@@ -23,6 +23,7 @@
     "audit:combinada-charms": "tsx src/combinada/simulation/charmEngineAudit.ts 600",
     "audit:combinada-final": "tsx src/combinada/simulation/finalConvergenceAudit.ts 800",
     "audit:combinada-comprehension": "tsx src/combinada/simulation/comprehensionAudit.ts 400",
+    "audit:combinada-unique": "tsx src/combinada/unique/simulation/audit.ts 100",
     "stress:combinada-safe": "tsx src/combinada/simulation/safeStress.ts",
     "test:e2e:combinada": "playwright test e2e/combinada.spec.ts e2e/combinada-production.spec.ts e2e/combinada-clarity.spec.ts e2e/combinada-live.spec.ts e2e/combinada-clover.spec.ts e2e/combinada-charm-engine.spec.ts e2e/combinada-ps1-art.spec.ts e2e/combinada-final-selfplay.spec.ts e2e/combinada-comprehension.spec.ts e2e/combinada-build-discovery.spec.ts e2e/combinada-visual-foundation.spec.ts e2e/combinada-art-production.spec.ts --workers=1",
     "test:e2e:balance": "playwright test e2e/combinada-balance-selfplay.spec.ts",

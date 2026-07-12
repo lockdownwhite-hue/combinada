@@ -5,117 +5,73 @@ const browser = await chromium.connectOverCDP(endpoint);
 const context = browser.contexts()[0];
 const page = context.pages()[0];
 if (!page) throw new Error('Combinada WebView2 page was not found.');
+
 const errors = [];
 page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
 page.on('pageerror', (error) => errors.push(error.message));
-page.setDefaultTimeout(10_000);
+page.setDefaultTimeout(12_000);
 
-const report = { endpoint, random: {}, safe: {}, errors };
+const report = { endpoint, defaultRoute: false, fixtureChoice: false, modelCrowd: false, stamped: false, bank: false, headline: false, shop: false, broken: false, story: false, runItBack: false, audio: null, errors };
 
-async function chooseMax() {
-  for (const id of ['result', 'goals', 'cards']) {
-    const choices = page.getByTestId(`reel-${id}`).locator('.outcome-key');
-    let best = choices.first(); let bestTokens = -1;
-    for (let index = 0; index < await choices.count(); index += 1) {
-      const candidate = choices.nth(index);
-      const count = Number((await candidate.getAttribute('aria-label'))?.match(/: (\d) of 6/)?.[1] ?? 0);
-      if (count > bestTokens) { best = candidate; bestTokens = count; }
-    }
-    await best.click();
+async function chooseHomeControlTicket() {
+  await page.locator('.fixture-cartridge').first().click();
+  report.fixtureChoice = true;
+  const fields = page.locator('.prediction-console fieldset');
+  await fields.nth(0).getByRole('button', { name: /^HOME / }).click();
+  await fields.nth(1).getByRole('button', { name: /^0–1 / }).click();
+  await fields.nth(2).getByRole('button', { name: /^0–3 / }).click();
+  report.modelCrowd = /CROWD \d+%/.test(await fields.nth(0).innerText());
+}
+
+async function buyLabStamp(matchday) {
+  const planned = ['Tight Game', 'Calm Ref', 'Double Print'][matchday - 1];
+  if (!planned) return;
+  await page.locator('.stamp-bays button').filter({ hasText: planned }).click();
+  const position = (await page.locator('.stamp-inspect > div > span').innerText()).split(' ')[0];
+  await page.locator('.stamp-slots button').filter({ hasText: position }).first().click();
+  await page.getByRole('button', { name: /BUY & PRESS|REPLACE & PRESS|UPGRADE STAMP/ }).click();
+  report.stamped = true;
+}
+
+await page.waitForLoadState('domcontentloaded');
+report.defaultRoute = await page.getByTestId('unique-run-select').isVisible();
+if (!report.defaultRoute) throw new Error('The release EXE did not open Unique as the default route.');
+
+await page.goto('https://tauri.localhost/?mode=unique&clock=instant&audioDebug=1&seed=DESKTOP-UNIQUE');
+await page.getByRole('button', { name: /BUILD LAB/ }).click();
+await page.getByRole('button', { name: /LOAD HOME CONTROL/ }).click();
+
+for (let matchday = 1; matchday <= 6; matchday += 1) {
+  await chooseHomeControlTicket();
+  await page.getByRole('button', { name: /KICK OFF/ }).click();
+  await page.getByRole('button', { name: /LET IT PLAY/ }).waitFor({ state: 'visible' });
+  if (matchday === 1) report.bank = /CARDS STILL UNRESOLVED/.test(await page.locator('.bank-surface').innerText());
+  await page.getByRole('button', { name: /LET IT PLAY/ }).click();
+  await page.getByRole('button', { name: 'NEXT DECISION' }).waitFor({ state: 'visible' });
+  if (matchday === 4) report.broken = /BUILD LAB ×100/.test(await page.locator('.settlement').innerText());
+  await page.getByRole('button', { name: 'NEXT DECISION' }).click();
+  await page.getByRole('button', { name: /CLOSE MATCHDAY/ }).click();
+  await page.getByText(`MATCHDAY ${matchday} COMPLETE`).waitFor({ state: 'visible' });
+  report.headline = true;
+  await page.getByRole('button', { name: matchday === 6 ? 'YOUR SEASON' : 'OPEN PRINT SHOP' }).click();
+  if (matchday < 6) {
+    report.shop = (await page.locator('.stamp-bays button').count()) === 5;
+    await buyLabStamp(matchday);
+    await page.getByRole('button', { name: 'LEAVE SHOP' }).click();
   }
 }
 
-async function settle(bankDecision) {
-  await chooseMax();
-  await page.getByRole('button', { name: 'Kick off' }).click();
-  const bank = page.getByTestId('bank-decision');
-  const settlement = page.getByTestId('play-settlement');
-  await bank.or(settlement).waitFor({ state: 'visible' });
-  if (await bank.isVisible()) await bank.getByRole('button', { name: bankDecision === 'BANK' ? /^Bank now for/ : /^Let it play for/ }).click();
-  await settlement.waitFor({ state: 'visible' });
-}
-
-async function closeShop(safe) {
-  const shop = page.getByTestId('shop');
-  if (safe) {
-    const expansion = shop.locator('.rack-offer:enabled'); if (await expansion.count()) await expansion.click();
-    for (let attempt = 0; attempt < 3; attempt += 1) {
-      const offer = shop.locator('.shop-charm').first(); if (!await offer.count()) break;
-      await offer.click(); const buy = shop.locator('.shop-inspect__buy:enabled'); if (!await buy.count()) break;
-      await buy.click(); const replacement = page.getByRole('dialog', { name: 'Choose a Charm to replace' });
-      if (await replacement.isVisible()) await replacement.locator('button').first().click();
-    }
-    const owned = page.getByTestId('charm-rack').getByRole('button', { name: /^Inspect / }).first();
-    if (await owned.count()) { await owned.focus(); await page.keyboard.press('Enter'); await page.getByRole('button', { name: 'Close Charm details' }).click(); }
-    const fusion = shop.getByRole('button', { name: /FUSION PRESS/ }); if (await fusion.count() && await fusion.isEnabled()) await fusion.click();
-  } else {
-    const offer = shop.locator('.shop-charm').first();
-    if (await offer.count()) { await offer.click(); await shop.locator('.shop-inspect').waitFor({ state: 'visible' }); }
-  }
-  await page.getByRole('button', { name: 'Close Shop' }).click();
-}
-
-async function reachShop() {
-  await settle('HOLD');
-  await page.getByRole('button', { name: /Load next fixture|Close Matchday/ }).click();
-  await page.getByRole('button', { name: /^CLOSE MATCHDAY/ }).click();
-  await page.getByTestId('shop').waitFor({ state: 'visible' });
-}
-
-async function finishRun(safe) {
-  let guard = 0;
-  while (await page.locator('main').getAttribute('data-phase') !== 'final' && guard++ < 180) {
-    const phase = await page.locator('main').getAttribute('data-phase');
-    if (phase === 'select') await settle(safe ? 'HOLD' : 'BANK');
-    else if (phase === 'settled') await page.getByRole('button', { name: /Load next fixture|Close Matchday/ }).click();
-    else if (phase === 'matchday_decision') await page.getByRole('button', { name: /^CLOSE MATCHDAY/ }).click();
-    else if (phase === 'target') await page.getByRole('button', { name: /Pay \d+ Cash|Face collection/ }).click();
-    else if (phase === 'shop') await closeShop(safe);
-    else if (phase === 'bookie_call') {
-      if (safe) { await page.getByRole('button', { name: 'ANSWER' }).click(); const accept = page.getByRole('button', { name: 'Accept offer' }); if (await accept.isEnabled()) await accept.click(); else await page.getByRole('button', { name: 'Decline call' }).click(); }
-      else await page.getByRole('button', { name: 'Ignore Bookie Call' }).click();
-    }
-  }
-  if (guard >= 180) throw new Error('Desktop smoke softlocked.');
-}
-
-await page.goto('https://tauri.localhost/?autorun=random&clock=instant&seed=FINAL-DESKTOP-RANDOM');
-await page.getByTestId('fixture').waitFor();
-await page.getByRole('button', { name: 'Look left at Market Values' }).click();
-report.random.marketValues = await page.getByTestId('market-values').getAttribute('class');
-await page.getByRole('button', { name: 'Focus Reserve' }).focus();
-await page.keyboard.press('Enter');
-const deposit = page.getByRole('button', { name: 'Deposit 5' }); if (await deposit.isEnabled()) await deposit.click();
-await page.keyboard.press('KeyC');
-await page.getByRole('button', { name: 'Look right at Parlay Lines' }).click();
-report.random.parlayLines = await page.getByTestId('parlay-lines').getAttribute('class');
-await page.keyboard.press('KeyC');
-await finishRun(false);
-report.random.result = await page.getByTestId('run-final').getByRole('heading', { level: 2 }).innerText();
-await page.getByRole('button', { name: 'Run It Back' }).click();
-report.random.runItBack = await page.locator('main').getAttribute('data-phase');
-
-await page.goto('https://tauri.localhost/?autorun=safe&clock=instant&seed=FINAL-DESKTOP-FUSION&blueprint=DRAW_ENGINE');
-await reachShop();
-for (const name of ['Draw Magnet', 'Double Vision']) {
-  const offer = page.getByTestId('shop').locator('.shop-charm', { hasText: name }); await offer.click(); await page.locator('.shop-inspect__buy').click();
-}
-await page.getByRole('button', { name: 'Close Shop' }).click(); await page.getByRole('button', { name: 'Ignore Bookie Call' }).click();
-await reachShop(); await page.getByRole('button', { name: 'Close Shop' }).click(); await page.getByRole('button', { name: 'Ignore Bookie Call' }).click();
-await reachShop();
-const fusion = page.getByRole('button', { name: /FUSION PRESS/ }); await fusion.click();
-report.safe.fusionPresent = (await page.getByTestId('charm-rack').innerText()).includes('Mirror Magnet');
-
-await page.goto('https://tauri.localhost/?autorun=safe&clock=instant&seed=FINAL-DESKTOP-SAFE&blueprint=DRAW_ENGINE&audioDebug=1');
-await finishRun(true);
-report.safe.result = await page.getByTestId('run-final').getByRole('heading', { level: 2 }).innerText();
-report.safe.finalCash = await page.getByTestId('run-final').locator('dd').first().getAttribute('aria-label');
-await page.waitForTimeout(1000);
-report.safe.audio = (await page.getByTestId('audio-debug').innerText()).replace(/\s+/g, ' ');
-report.safe.buildState = await page.getByTestId('safe-cheat').getAttribute('data-build-state');
-await page.getByRole('button', { name: 'Run It Back' }).click();
-report.safe.runItBack = await page.locator('main').getAttribute('data-phase');
+report.story = await page.getByRole('heading', { name: 'YOUR SEASON' }).isVisible();
+await page.waitForTimeout(1_200);
+report.audio = await page.evaluate(() => window.__COMBINADA_UNIQUE_AUDIO__ ?? null);
+await page.getByRole('button', { name: 'RUN IT BACK' }).click();
+report.runItBack = (await page.locator('main').getAttribute('data-phase')) === 'FIXTURE_CHOICE';
 
 if (errors.length) throw new Error(`Desktop console errors: ${JSON.stringify(errors)}`);
+for (const [key, value] of Object.entries(report)) if (!['endpoint', 'audio', 'errors'].includes(key) && value !== true) throw new Error(`Desktop smoke failed: ${key}`);
+if (!report.audio || report.audio.activeSources !== 0 || report.audio.activeOscillators !== 0 || report.audio.continuousSources !== 0) throw new Error(`Desktop audio cleanup failed: ${JSON.stringify(report.audio)}`);
+
 process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
+await page.evaluate(() => window.close());
+await new Promise((resolve) => setTimeout(resolve, 500));
 await browser.close();

@@ -5,7 +5,9 @@ const App = mode === 'classic'
   ? (await import('./App.svelte')).default
   : mode === 'pizarra'
     ? (await import('./pizarra/PizarraApp.svelte')).default
-    : (await import('./combinada/CombinadaApp.svelte')).default;
+    : mode === 'base'
+      ? (await import('./combinada/CombinadaApp.svelte')).default
+      : (await import('./combinada/unique/UniqueApp.svelte')).default;
 
 mount(App, {
   target: document.getElementById('app')!,

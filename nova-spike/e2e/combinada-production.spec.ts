@@ -14,7 +14,7 @@ async function chooseTicket(page: Page): Promise<void> {
 }
 
 async function open(page: Page, clock: 'instant' | 'normal' | 'test-hold' = 'instant'): Promise<void> {
-  await page.goto(`/?autorun=safe&blueprint=HOLD_FORTRESS&seed=COM-PRODUCTION&clock=${clock}`);
+  await page.goto(`/?mode=base&autorun=safe&blueprint=HOLD_FORTRESS&seed=COM-PRODUCTION&clock=${clock}`);
   await expect(page.locator('main')).toHaveAttribute('data-phase', 'select', { timeout: 10_000 });
   await chooseTicket(page);
 }

@@ -14,7 +14,7 @@ async function openRun(page: Page, options: { mode?: 'random' | 'safe'; seed?: s
   const seed = options.seed ?? 'COM-E2E-SAFE';
   const blueprint = options.blueprint ? `&blueprint=${options.blueprint}` : '';
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto(`/?autorun=${mode}&clock=instant&seed=${encodeURIComponent(seed)}${blueprint}`);
+  await page.goto(`/?mode=base&autorun=${mode}&clock=instant&seed=${encodeURIComponent(seed)}${blueprint}`);
   await expect(page).toHaveTitle('COMBINADA');
   await expect(page.getByTestId('three-cabinet')).toBeVisible();
 }
@@ -98,7 +98,7 @@ async function noOverflow(page: Page): Promise<void> {
 }
 
 test('Run Select exposes honest Random and four scripted Safe blueprints', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?mode=base');
   await expect(page.getByRole('heading', { name: 'COMBINADA' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'New Random Run' })).toBeVisible();
   await expect(page.getByRole('radio')).toHaveCount(0);
@@ -249,7 +249,7 @@ test('mute and reduced motion remain semantic and usable', async ({ page }) => {
 
 test('copies the visible seed and persists reduced motion locally', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-  await page.goto('/?seed=COM-DESKTOP-REPLAY');
+  await page.goto('/?mode=base&seed=COM-DESKTOP-REPLAY');
   await page.getByRole('button', { name: 'Copy seed' }).click();
   await expect(page.getByRole('status')).toHaveText('Seed copied.');
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('COM-DESKTOP-REPLAY');
@@ -263,7 +263,7 @@ test('copies the visible seed and persists reduced motion locally', async ({ pag
 });
 
 test('desktop Alt shortcuts complete the critical Safe pull and Bank route', async ({ page }) => {
-  await page.goto('/?clock=instant&seed=COM-DESKTOP-SHORTCUTS');
+  await page.goto('/?mode=base&clock=instant&seed=COM-DESKTOP-SHORTCUTS');
   await expect(page.getByRole('heading', { name: 'COMBINADA' })).toBeVisible();
   await page.keyboard.press('Alt+KeyS');
   await expect(page.locator('main')).toHaveAttribute('data-phase', 'select');
