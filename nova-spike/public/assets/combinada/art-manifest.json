@@ -1,0 +1,593 @@
+{
+  "version": 1,
+  "generatedAt": "2026-07-11",
+  "assets": [
+    {
+      "id": "texture-concrete",
+      "file": "/assets/combinada/textures/concrete.png",
+      "type": "texture",
+      "dimensions": [
+        128,
+        128
+      ],
+      "materialFamily": "concrete",
+      "textureDependencies": [],
+      "sourceScript": "scripts/art/generate-combinada-art.mjs",
+      "usage": "concrete shared low-resolution surface",
+      "status": "production"
+    },
+    {
+      "id": "texture-chipped-metal",
+      "file": "/assets/combinada/textures/chipped-metal.png",
+      "type": "texture",
+      "dimensions": [
+        128,
+        128
+      ],
+      "materialFamily": "painted metal",
+      "textureDependencies": [],
+      "sourceScript": "scripts/art/generate-combinada-art.mjs",
+      "usage": "painted metal shared low-resolution surface",
+      "status": "production"
+    },
+    {
+      "id": "texture-oxidized-steel",
+      "file": "/assets/combinada/textures/oxidized-steel.png",
+      "type": "texture",
+      "dimensions": [
+        128,
+        128
+      ],
+      "materialFamily": "steel",
+      "textureDependencies": [],
+      "sourceScript": "scripts/art/generate-combinada-art.mjs",
+      "usage": "steel shared low-resolution surface",
+      "status": "production"
+    },
+    {
+      "id": "texture-cream-plastic",
+      "file": "/assets/combinada/textures/cream-plastic.png",
+      "type": "texture",
+      "dimensions": [
+        128,
+        128
+      ],
+      "materialFamily": "plastic",
+      "textureDependencies": [],
+      "sourceScript": "scripts/art/generate-combinada-art.mjs",
+      "usage": "plastic shared low-resolution surface",
+      "status": "production"
+    },
+    {
+      "id": "texture-thermal-paper",
+      "file": "/assets/combinada/textures/thermal-paper.png",
+      "type": "texture",
+      "dimensions": [
+        128,
+        128
+      ],
+      "materialFamily": "paper",
+      "textureDependencies": [],
+      "sourceScript": "scripts/art/generate-combinada-art.mjs",
+      "usage": "paper shared low-resolution surface",
+      "status": "production"
+    },
+    {
+      "id": "texture-rubber",
+      "file": "/assets/combinada/textures/rubber.png",
+      "type": "texture",
+      "dimensions": [
+        64,
+        64
+      ],
+      "materialFamily": "rubber",
+      "textureDependencies": [],
+      "sourceScript": "scripts/art/generate-combinada-art.mjs",
+      "usage": "rubber shared low-resolution surface",
+      "status": "production"
+    },
+    {
+      "id": "texture-dusty-glass",
+      "file": "/assets/combinada/textures/dusty-glass.png",
+      "type": "texture",
+      "dimensions": [
+        128,
+        128
+      ],
+      "materialFamily": "glass",
+      "textureDependencies": [],
+      "sourceScript": "scripts/art/generate-combinada-art.mjs",
+      "usage": "glass shared low-resolution surface",
+      "status": "production"
+    },
+    {
+      "id": "texture-composite",
+      "file": "/assets/combinada/textures/composite.png",
+      "type": "texture",
+      "dimensions": [
+        128,
+        128
+      ],
+      "materialFamily": "composite",
+      "textureDependencies": [],
+      "sourceScript": "scripts/art/generate-combinada-art.mjs",
+      "usage": "composite shared low-resolution surface",
+      "status": "production"
+    },
+    {
+      "id": "texture-fluorescent-panel",
+      "file": "/assets/combinada/textures/fluorescent-panel.png",
+      "type": "texture",
+      "dimensions": [
+        64,
+        64
+      ],
+      "materialFamily": "light",
+      "textureDependencies": [],
+      "sourceScript": "scripts/art/generate-combinada-art.mjs",
+      "usage": "light shared low-resolution surface",
+      "status": "production"
+    },
+    {
+      "id": "texture-green-board",
+      "file": "/assets/combinada/textures/green-board.png",
+      "type": "texture",
+      "dimensions": [
+        128,
+        128
+      ],
+      "materialFamily": "board",
+      "textureDependencies": [],
+      "sourceScript": "scripts/art/generate-combinada-art.mjs",
+      "usage": "board shared low-resolution surface",
+      "status": "production"
+    },
+    {
+      "id": "texture-faded-decals",
+      "file": "/assets/combinada/textures/faded-decals.png",
+      "type": "texture",
+      "dimensions": [
+        256,
+        256
+      ],
+      "materialFamily": "decal",
+      "textureDependencies": [],
+      "sourceScript": "scripts/art/generate-combinada-art.mjs",
+      "usage": "decal shared low-resolution surface",
+      "status": "production"
+    },
+    {
+      "id": "texture-grime-mask",
+      "file": "/assets/combinada/textures/grime-mask.png",
+      "type": "texture",
+      "dimensions": [
+        128,
+        128
+      ],
+      "materialFamily": "grime",
+      "textureDependencies": [],
+      "sourceScript": "scripts/art/generate-combinada-art.mjs",
+      "usage": "grime shared low-resolution surface",
+      "status": "production"
+    },
+    {
+      "id": "texture-club-plate",
+      "file": "/assets/combinada/textures/club-plate.png",
+      "type": "texture",
+      "dimensions": [
+        128,
+        128
+      ],
+      "materialFamily": "badge plate",
+      "textureDependencies": [],
+      "sourceScript": "scripts/art/generate-combinada-art.mjs",
+      "usage": "badge plate shared low-resolution surface",
+      "status": "production"
+    },
+    {
+      "id": "texture-pitch",
+      "file": "/assets/combinada/textures/pitch.png",
+      "type": "texture",
+      "dimensions": [
+        128,
+        128
+      ],
+      "materialFamily": "pitch",
+      "textureDependencies": [],
+      "sourceScript": "scripts/art/generate-combinada-art.mjs",
+      "usage": "pitch shared low-resolution surface",
+      "status": "production"
+    },
+    {
+      "id": "booth-shell",
+      "file": "src/combinada/renderer/cabinetModel.ts",
+      "type": "procedural-geometry",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "materialFamily": "concrete",
+      "textureDependencies": [
+        "texture-concrete"
+      ],
+      "sourceScript": "src/combinada/renderer/cabinetModel.ts",
+      "usage": "booth shell",
+      "status": "production"
+    },
+    {
+      "id": "broadcast-console",
+      "file": "src/combinada/renderer/cabinetModel.ts",
+      "type": "procedural-geometry",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "materialFamily": "painted metal",
+      "textureDependencies": [
+        "texture-chipped-metal"
+      ],
+      "sourceScript": "src/combinada/renderer/cabinetModel.ts",
+      "usage": "broadcast console",
+      "status": "production"
+    },
+    {
+      "id": "fluorescent-worklight",
+      "file": "src/combinada/renderer/cabinetModel.ts",
+      "type": "procedural-geometry",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "materialFamily": "light",
+      "textureDependencies": [
+        "texture-fluorescent-panel"
+      ],
+      "sourceScript": "src/combinada/renderer/cabinetModel.ts",
+      "usage": "fluorescent worklight",
+      "status": "production"
+    },
+    {
+      "id": "stadium-aperture",
+      "file": "src/combinada/renderer/cabinetModel.ts",
+      "type": "procedural-geometry",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "materialFamily": "concrete",
+      "textureDependencies": [
+        "texture-concrete"
+      ],
+      "sourceScript": "src/combinada/renderer/cabinetModel.ts",
+      "usage": "stadium aperture",
+      "status": "production"
+    },
+    {
+      "id": "conduit-kit",
+      "file": "src/combinada/renderer/cabinetModel.ts",
+      "type": "procedural-geometry",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "materialFamily": "steel",
+      "textureDependencies": [
+        "texture-oxidized-steel"
+      ],
+      "sourceScript": "src/combinada/renderer/cabinetModel.ts",
+      "usage": "conduit kit",
+      "status": "production"
+    },
+    {
+      "id": "cable-kit",
+      "file": "src/combinada/renderer/cabinetModel.ts",
+      "type": "procedural-geometry",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "materialFamily": "rubber",
+      "textureDependencies": [
+        "texture-rubber"
+      ],
+      "sourceScript": "src/combinada/renderer/cabinetModel.ts",
+      "usage": "cable kit",
+      "status": "production"
+    },
+    {
+      "id": "ticket-debris",
+      "file": "src/combinada/renderer/cabinetModel.ts",
+      "type": "procedural-geometry",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "materialFamily": "paper",
+      "textureDependencies": [
+        "texture-thermal-paper"
+      ],
+      "sourceScript": "src/combinada/renderer/cabinetModel.ts",
+      "usage": "ticket debris",
+      "status": "production"
+    },
+    {
+      "id": "fixture-posters",
+      "file": "src/combinada/renderer/cabinetModel.ts",
+      "type": "procedural-geometry",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "materialFamily": "decal",
+      "textureDependencies": [
+        "texture-faded-decals"
+      ],
+      "sourceScript": "src/combinada/renderer/cabinetModel.ts",
+      "usage": "fixture posters",
+      "status": "production"
+    },
+    {
+      "id": "market-values-board",
+      "file": "src/combinada/renderer/cabinetModel.ts",
+      "type": "procedural-geometry",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "materialFamily": "board",
+      "textureDependencies": [
+        "texture-green-board"
+      ],
+      "sourceScript": "src/combinada/renderer/cabinetModel.ts",
+      "usage": "market values board",
+      "status": "production"
+    },
+    {
+      "id": "parlay-lines-board",
+      "file": "src/combinada/renderer/cabinetModel.ts",
+      "type": "procedural-geometry",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "materialFamily": "board",
+      "textureDependencies": [
+        "texture-green-board"
+      ],
+      "sourceScript": "src/combinada/renderer/cabinetModel.ts",
+      "usage": "parlay lines board",
+      "status": "production"
+    },
+    {
+      "id": "fixture-plate",
+      "file": "src/combinada/renderer/cabinetModel.ts",
+      "type": "procedural-geometry",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "materialFamily": "badge plate",
+      "textureDependencies": [
+        "texture-club-plate"
+      ],
+      "sourceScript": "src/combinada/renderer/cabinetModel.ts",
+      "usage": "fixture plate",
+      "status": "production"
+    },
+    {
+      "id": "prediction-module",
+      "file": "src/combinada/renderer/cabinetModel.ts",
+      "type": "procedural-geometry",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "materialFamily": "painted metal",
+      "textureDependencies": [
+        "texture-chipped-metal"
+      ],
+      "sourceScript": "src/combinada/renderer/cabinetModel.ts",
+      "usage": "prediction module",
+      "status": "production"
+    },
+    {
+      "id": "ticket-printer",
+      "file": "src/combinada/renderer/cabinetModel.ts",
+      "type": "procedural-geometry",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "materialFamily": "painted metal",
+      "textureDependencies": [
+        "texture-chipped-metal"
+      ],
+      "sourceScript": "src/combinada/renderer/cabinetModel.ts",
+      "usage": "ticket printer",
+      "status": "production"
+    },
+    {
+      "id": "ticket-scanner",
+      "file": "src/combinada/renderer/cabinetModel.ts",
+      "type": "procedural-geometry",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "materialFamily": "rubber",
+      "textureDependencies": [
+        "texture-rubber"
+      ],
+      "sourceScript": "src/combinada/renderer/cabinetModel.ts",
+      "usage": "ticket scanner",
+      "status": "production"
+    },
+    {
+      "id": "kickoff-control",
+      "file": "src/combinada/renderer/cabinetModel.ts",
+      "type": "procedural-geometry",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "materialFamily": "painted metal",
+      "textureDependencies": [
+        "texture-chipped-metal"
+      ],
+      "sourceScript": "src/combinada/renderer/cabinetModel.ts",
+      "usage": "kickoff control",
+      "status": "production"
+    },
+    {
+      "id": "reserve-terminal",
+      "file": "src/combinada/renderer/cabinetModel.ts",
+      "type": "procedural-geometry",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "materialFamily": "painted metal",
+      "textureDependencies": [
+        "texture-chipped-metal"
+      ],
+      "sourceScript": "src/combinada/renderer/cabinetModel.ts",
+      "usage": "reserve terminal",
+      "status": "production"
+    },
+    {
+      "id": "target-machine",
+      "file": "src/combinada/renderer/cabinetModel.ts",
+      "type": "procedural-geometry",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "materialFamily": "painted metal",
+      "textureDependencies": [
+        "texture-chipped-metal"
+      ],
+      "sourceScript": "src/combinada/renderer/cabinetModel.ts",
+      "usage": "target machine",
+      "status": "production"
+    },
+    {
+      "id": "bookie-phone",
+      "file": "src/combinada/renderer/cabinetModel.ts",
+      "type": "procedural-geometry",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "materialFamily": "plastic",
+      "textureDependencies": [
+        "texture-cream-plastic"
+      ],
+      "sourceScript": "src/combinada/renderer/cabinetModel.ts",
+      "usage": "bookie phone",
+      "status": "production"
+    },
+    {
+      "id": "five-bay-shop",
+      "file": "src/combinada/renderer/cabinetModel.ts",
+      "type": "procedural-geometry",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "materialFamily": "painted metal",
+      "textureDependencies": [
+        "texture-chipped-metal"
+      ],
+      "sourceScript": "src/combinada/renderer/cabinetModel.ts",
+      "usage": "five bay shop",
+      "status": "production"
+    },
+    {
+      "id": "charm-rack",
+      "file": "src/combinada/renderer/cabinetModel.ts",
+      "type": "procedural-geometry",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "materialFamily": "steel",
+      "textureDependencies": [
+        "texture-oxidized-steel"
+      ],
+      "sourceScript": "src/combinada/renderer/cabinetModel.ts",
+      "usage": "charm rack",
+      "status": "production"
+    },
+    {
+      "id": "fusion-press",
+      "file": "src/combinada/renderer/cabinetModel.ts",
+      "type": "procedural-geometry",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "materialFamily": "steel",
+      "textureDependencies": [
+        "texture-oxidized-steel"
+      ],
+      "sourceScript": "src/combinada/renderer/cabinetModel.ts",
+      "usage": "fusion press",
+      "status": "production"
+    },
+    {
+      "id": "event-terminal",
+      "file": "src/combinada/renderer/cabinetModel.ts",
+      "type": "procedural-geometry",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "materialFamily": "dusty glass",
+      "textureDependencies": [
+        "texture-chipped-metal"
+      ],
+      "sourceScript": "src/combinada/renderer/cabinetModel.ts",
+      "usage": "event terminal",
+      "status": "production"
+    },
+    {
+      "id": "call-history-strip",
+      "file": "src/combinada/renderer/cabinetModel.ts",
+      "type": "procedural-geometry",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "materialFamily": "paper",
+      "textureDependencies": [
+        "texture-thermal-paper"
+      ],
+      "sourceScript": "src/combinada/renderer/cabinetModel.ts",
+      "usage": "call history strip",
+      "status": "production"
+    }
+  ]
+}

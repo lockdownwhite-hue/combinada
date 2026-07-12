@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "generatedAt": "2026-07-10",
+  "generator": "OpenAI built-in image_gen",
+  "provenance": "Original generation for Combinada Nova. No external images, real clubs, brands, players, or logos were used as references.",
+  "selectedDirection": "cursed-arcade-machine",
+  "concepts": [
+    {
+      "id": "cursed-arcade-machine",
+      "path": "/assets/pizarra/concepts/cursed-arcade-machine.png",
+      "width": 1672,
+      "height": 941,
+      "runtime": false,
+      "prompt": "16:9 cursed football arcade betting machine viewed slightly from above; five chunky fixture cartridges with probability wheels, central CRT, cream ticket tray, permanent illuminated pattern board, one charm socket; premium PS1-era pre-rendered 2D/2.5D, worn brown metal, dirty gold, phosphor green, warning red and occult purple; one cohesive machine, no people, real teams, brands, dashboard panels or readable generated copy."
+    },
+    {
+      "id": "retro-television-desk",
+      "path": "/assets/pizarra/concepts/retro-television-desk.png",
+      "width": 1672,
+      "height": 941,
+      "runtime": false,
+      "prompt": "16:9 retro television football betting desk viewed slightly from above; dominant convex CRT, five cartridges with probability wheels, thermal ticket tray, mechanical pattern scoreboard, cábala socket and heavy lever; premium PS1-era pre-rendered broadcast booth; no people, brands, sportsbook layout or readable generated copy."
+    },
+    {
+      "id": "occult-analysis-table",
+      "path": "/assets/pizarra/concepts/occult-analysis-table.png",
+      "width": 1672,
+      "height": 941,
+      "runtime": false,
+      "prompt": "16:9 occult football analysis table viewed slightly from above; five relic cartridges with six glowing probability tokens, clamped cream ticket, engraved five-pattern slate, inset green CRT and one charm socket; scratched brass, stone, paper and restrained ritual light; no people, real clubs, dashboard panels or readable generated copy."
+    }
+  ],
+  "runtimeAssets": [
+    {
+      "id": "LA_X_MARCADA",
+      "path": "/assets/pizarra/charms/la-x-marcada.png",
+      "width": 512,
+      "height": 512,
+      "prompt": "Single heavy scratched brass X charm with a purple enamel eye and chain loop, three-quarter top-down PS1-era pre-rendered game object, chunky silhouette, no text or extra objects. Generated on flat blue chroma and locally keyed to alpha."
+    },
+    {
+      "id": "GUALICHO_VISITANTE",
+      "path": "/assets/pizarra/charms/gualicho-visitante.png",
+      "width": 512,
+      "height": 512,
+      "prompt": "Single aged bronze away-arrow talisman shaped as a football boot and outward arrow with dark red enamel and chain loop, three-quarter top-down PS1-era pre-rendered game object, no text or extra objects. Generated on flat blue chroma and locally keyed to alpha."
+    },
+    {
+      "id": "PIZARRA_VIEJA",
+      "path": "/assets/pizarra/charms/pizarra-vieja.png",
+      "width": 512,
+      "height": 512,
+      "prompt": "Single chipped miniature black slate tablet engraved with a gold three-pronged football tactic sigil in a brass frame and chain loop, three-quarter top-down PS1-era pre-rendered game object, no text or extra objects. Generated on flat blue chroma and locally keyed to alpha."
+    },
+    {
+      "id": "BOLETO_GRAPADO",
+      "path": "/assets/pizarra/charms/boleto-grapado.png",
+      "width": 512,
+      "height": 512,
+      "prompt": "Single folded cream thermal-ticket talisman held by one oversized rusty staple with brass eyelet and chain, three-quarter top-down PS1-era pre-rendered game object, no readable text or extra objects. Generated on flat blue chroma and locally keyed to alpha."
+    }
+  ]
+}

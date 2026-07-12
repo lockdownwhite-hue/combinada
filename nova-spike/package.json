@@ -1,0 +1,52 @@
+{
+  "name": "combinada-nova-spike",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "assets:clubs": "node scripts/import-premier-assets.mjs",
+    "assets:combinada-art": "node scripts/art/generate-combinada-art.mjs",
+    "check": "svelte-check --tsconfig ./tsconfig.json",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "build": "vite build",
+    "simulate": "tsx src/simulation/runSimulator.ts",
+    "audit:cashout": "tsx src/simulation/cashOutAudit.ts",
+    "audit:ui": "tsx src/simulation/uiSelfPlay.ts",
+    "audit:pizarra-decision": "tsx src/pizarra/simulation/decisionAudit.ts",
+    "audit:pizarra-roguelite": "tsx src/pizarra/simulation/rogueliteAudit.ts",
+    "simulate:combinada": "tsx src/combinada/simulation/fuzzRuns.ts",
+    "audit:combinada-render": "node scripts/audit-combinada-render.mjs",
+    "audit:combinada-balance": "tsx src/combinada/simulation/balanceAudit.ts",
+    "audit:combinada-clover": "tsx src/combinada/simulation/cloverAudit.ts 600",
+    "audit:combinada-charms": "tsx src/combinada/simulation/charmEngineAudit.ts 600",
+    "audit:combinada-final": "tsx src/combinada/simulation/finalConvergenceAudit.ts 800",
+    "audit:combinada-comprehension": "tsx src/combinada/simulation/comprehensionAudit.ts 400",
+    "stress:combinada-safe": "tsx src/combinada/simulation/safeStress.ts",
+    "test:e2e:combinada": "playwright test e2e/combinada.spec.ts e2e/combinada-production.spec.ts e2e/combinada-clarity.spec.ts e2e/combinada-live.spec.ts e2e/combinada-clover.spec.ts e2e/combinada-charm-engine.spec.ts e2e/combinada-ps1-art.spec.ts e2e/combinada-final-selfplay.spec.ts e2e/combinada-comprehension.spec.ts e2e/combinada-build-discovery.spec.ts e2e/combinada-visual-foundation.spec.ts e2e/combinada-art-production.spec.ts --workers=1",
+    "test:e2e:balance": "playwright test e2e/combinada-balance-selfplay.spec.ts",
+    "assets:desktop-icon": "node scripts/generate-combinada-icon.mjs && tauri icon src-tauri/icon-source/combinada-icon.png",
+    "desktop": "tauri dev",
+    "desktop:build": "tauri build",
+    "desktop:smoke": "node scripts/desktop-smoke.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.61.1",
+    "@sveltejs/vite-plugin-svelte": "7.2.0",
+    "@tauri-apps/cli": "^2.11.4",
+    "@types/three": "^0.185.1",
+    "fflate": "^0.8.3",
+    "sharp": "^0.35.3",
+    "svelte": "5.56.4",
+    "svelte-check": "4.7.2",
+    "tsx": "4.23.0",
+    "typescript": "6.0.3",
+    "vite": "8.1.4",
+    "vitest": "4.1.10"
+  },
+  "dependencies": {
+    "pixi.js": "^8.19.0",
+    "three": "^0.185.1"
+  }
+}

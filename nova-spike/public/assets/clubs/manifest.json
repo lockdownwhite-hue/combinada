@@ -1,0 +1,225 @@
+{
+  "dataset": "PL_2026_07_11",
+  "clubs": [
+    {
+      "clubId": "afc-bournemouth",
+      "sourceEntry": "bournemouth.png",
+      "normalizedSource": "bournemouth",
+      "originalWidth": 1500,
+      "originalHeight": 1500,
+      "variants": {
+        "128": "/assets/clubs/afc-bournemouth-128.png",
+        "256": "/assets/clubs/afc-bournemouth-256.png"
+      }
+    },
+    {
+      "clubId": "arsenal",
+      "sourceEntry": "arsenal.png",
+      "normalizedSource": "arsenal",
+      "originalWidth": 1500,
+      "originalHeight": 1500,
+      "variants": {
+        "128": "/assets/clubs/arsenal-128.png",
+        "256": "/assets/clubs/arsenal-256.png"
+      }
+    },
+    {
+      "clubId": "aston-villa",
+      "sourceEntry": "astonvilla.png",
+      "normalizedSource": "astonvilla",
+      "originalWidth": 1500,
+      "originalHeight": 1500,
+      "variants": {
+        "128": "/assets/clubs/aston-villa-128.png",
+        "256": "/assets/clubs/aston-villa-256.png"
+      }
+    },
+    {
+      "clubId": "brentford",
+      "sourceEntry": "brentford.png",
+      "normalizedSource": "brentford",
+      "originalWidth": 1500,
+      "originalHeight": 1500,
+      "variants": {
+        "128": "/assets/clubs/brentford-128.png",
+        "256": "/assets/clubs/brentford-256.png"
+      }
+    },
+    {
+      "clubId": "brighton",
+      "sourceEntry": "brighton.png",
+      "normalizedSource": "brighton",
+      "originalWidth": 1500,
+      "originalHeight": 1500,
+      "variants": {
+        "128": "/assets/clubs/brighton-128.png",
+        "256": "/assets/clubs/brighton-256.png"
+      }
+    },
+    {
+      "clubId": "chelsea",
+      "sourceEntry": "chelsea.png",
+      "normalizedSource": "chelsea",
+      "originalWidth": 1500,
+      "originalHeight": 1500,
+      "variants": {
+        "128": "/assets/clubs/chelsea-128.png",
+        "256": "/assets/clubs/chelsea-256.png"
+      }
+    },
+    {
+      "clubId": "coventry-city",
+      "sourceEntry": "coventry.png",
+      "normalizedSource": "coventry",
+      "originalWidth": 1500,
+      "originalHeight": 1500,
+      "variants": {
+        "128": "/assets/clubs/coventry-city-128.png",
+        "256": "/assets/clubs/coventry-city-256.png"
+      }
+    },
+    {
+      "clubId": "crystal-palace",
+      "sourceEntry": "crystalpalace.png",
+      "normalizedSource": "crystalpalace",
+      "originalWidth": 1000,
+      "originalHeight": 1000,
+      "variants": {
+        "128": "/assets/clubs/crystal-palace-128.png",
+        "256": "/assets/clubs/crystal-palace-256.png"
+      }
+    },
+    {
+      "clubId": "everton",
+      "sourceEntry": "everton.png",
+      "normalizedSource": "everton",
+      "originalWidth": 1500,
+      "originalHeight": 1500,
+      "variants": {
+        "128": "/assets/clubs/everton-128.png",
+        "256": "/assets/clubs/everton-256.png"
+      }
+    },
+    {
+      "clubId": "fulham",
+      "sourceEntry": "fulham.png",
+      "normalizedSource": "fulham",
+      "originalWidth": 1500,
+      "originalHeight": 1500,
+      "variants": {
+        "128": "/assets/clubs/fulham-128.png",
+        "256": "/assets/clubs/fulham-256.png"
+      }
+    },
+    {
+      "clubId": "hull-city",
+      "sourceEntry": "hull_city.png",
+      "normalizedSource": "hullcity",
+      "originalWidth": 1500,
+      "originalHeight": 1500,
+      "variants": {
+        "128": "/assets/clubs/hull-city-128.png",
+        "256": "/assets/clubs/hull-city-256.png"
+      }
+    },
+    {
+      "clubId": "ipswich-town",
+      "sourceEntry": "ipswich_townâ.png",
+      "normalizedSource": "ipswichtown",
+      "originalWidth": 1500,
+      "originalHeight": 1500,
+      "variants": {
+        "128": "/assets/clubs/ipswich-town-128.png",
+        "256": "/assets/clubs/ipswich-town-256.png"
+      }
+    },
+    {
+      "clubId": "leeds-united",
+      "sourceEntry": "leeds.png",
+      "normalizedSource": "leeds",
+      "originalWidth": 1500,
+      "originalHeight": 1500,
+      "variants": {
+        "128": "/assets/clubs/leeds-united-128.png",
+        "256": "/assets/clubs/leeds-united-256.png"
+      }
+    },
+    {
+      "clubId": "liverpool",
+      "sourceEntry": "liverpool.png",
+      "normalizedSource": "liverpool",
+      "originalWidth": 1500,
+      "originalHeight": 1500,
+      "variants": {
+        "128": "/assets/clubs/liverpool-128.png",
+        "256": "/assets/clubs/liverpool-256.png"
+      }
+    },
+    {
+      "clubId": "manchester-city",
+      "sourceEntry": "manchestercity.png",
+      "normalizedSource": "manchestercity",
+      "originalWidth": 1000,
+      "originalHeight": 1000,
+      "variants": {
+        "128": "/assets/clubs/manchester-city-128.png",
+        "256": "/assets/clubs/manchester-city-256.png"
+      }
+    },
+    {
+      "clubId": "manchester-united",
+      "sourceEntry": "manchesterunited.png",
+      "normalizedSource": "manchesterunited",
+      "originalWidth": 1500,
+      "originalHeight": 1500,
+      "variants": {
+        "128": "/assets/clubs/manchester-united-128.png",
+        "256": "/assets/clubs/manchester-united-256.png"
+      }
+    },
+    {
+      "clubId": "newcastle-united",
+      "sourceEntry": "newcastle.png",
+      "normalizedSource": "newcastle",
+      "originalWidth": 1500,
+      "originalHeight": 1500,
+      "variants": {
+        "128": "/assets/clubs/newcastle-united-128.png",
+        "256": "/assets/clubs/newcastle-united-256.png"
+      }
+    },
+    {
+      "clubId": "nottingham-forest",
+      "sourceEntry": "nottingham_forest.png",
+      "normalizedSource": "nottinghamforest",
+      "originalWidth": 1500,
+      "originalHeight": 1500,
+      "variants": {
+        "128": "/assets/clubs/nottingham-forest-128.png",
+        "256": "/assets/clubs/nottingham-forest-256.png"
+      }
+    },
+    {
+      "clubId": "sunderland",
+      "sourceEntry": "sunderland.png",
+      "normalizedSource": "sunderland",
+      "originalWidth": 1500,
+      "originalHeight": 1500,
+      "variants": {
+        "128": "/assets/clubs/sunderland-128.png",
+        "256": "/assets/clubs/sunderland-256.png"
+      }
+    },
+    {
+      "clubId": "tottenham-hotspur",
+      "sourceEntry": "tottenham.png",
+      "normalizedSource": "tottenham",
+      "originalWidth": 1500,
+      "originalHeight": 1500,
+      "variants": {
+        "128": "/assets/clubs/tottenham-hotspur-128.png",
+        "256": "/assets/clubs/tottenham-hotspur-256.png"
+      }
+    }
+  ]
+}
