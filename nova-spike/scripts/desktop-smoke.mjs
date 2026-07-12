@@ -11,7 +11,11 @@ page.on('console', (message) => { if (message.type() === 'error') errors.push(me
 page.on('pageerror', (error) => errors.push(error.message));
 page.setDefaultTimeout(12_000);
 
-const report = { endpoint, defaultRoute: false, fixtureChoice: false, modelCrowd: false, stamped: false, bank: false, headline: false, shop: false, broken: false, story: false, runItBack: false, audio: null, errors };
+const report = {
+  endpoint, defaultRoute: false, fictionalLeague: false, fixtureChoice: false, chancePublic: false,
+  resultReveal: false, stamped: false, bank: false, bankSkipped: false, settlement: false,
+  headline: false, shop: false, broken: false, story: false, runItBack: false, audio: null, errors,
+};
 
 async function chooseHomeControlTicket() {
   await page.locator('.fixture-cartridge').first().click();
@@ -19,37 +23,40 @@ async function chooseHomeControlTicket() {
   const fields = page.locator('.prediction-console fieldset');
   await fields.nth(0).getByRole('button', { name: /^HOME / }).click();
   await fields.nth(1).getByRole('button', { name: /^0–1 / }).click();
-  await fields.nth(2).getByRole('button', { name: /^0–3 / }).click();
-  report.modelCrowd = /CROWD \d+%/.test(await fields.nth(0).innerText());
+  await fields.nth(2).getByRole('button', { name: /^0–2 / }).click();
+  const text = await fields.nth(0).innerText();
+  report.chancePublic = /CHANCE \d\/6/.test(text) && /PUBLIC \d+%/.test(text);
 }
 
 async function buyLabStamp(matchday) {
-  const planned = ['Tight Game', 'Calm Ref', 'Double Print'][matchday - 1];
+  const planned = ['Low Score', 'Few Cards', 'Double Bonus'][matchday - 1];
   if (!planned) return;
   await page.locator('.stamp-bays button').filter({ hasText: planned }).click();
-  const position = (await page.locator('.stamp-inspect > div > span').innerText()).split(' ')[0];
-  await page.locator('.stamp-slots button').filter({ hasText: position }).first().click();
-  await page.getByRole('button', { name: /BUY & PRESS|REPLACE & PRESS|UPGRADE STAMP/ }).click();
-  report.stamped = true;
+  await page.getByRole('button', { name: 'BUY' }).click();
+  report.stamped = await page.getByText(new RegExp(`STAMP PRESSED · ${planned}`, 'i')).isVisible();
 }
 
 await page.waitForLoadState('domcontentloaded');
 report.defaultRoute = await page.getByTestId('unique-run-select').isVisible();
 if (!report.defaultRoute) throw new Error('The release EXE did not open Unique as the default route.');
 
-await page.goto('https://tauri.localhost/?mode=unique&clock=instant&audioDebug=1&seed=DESKTOP-UNIQUE');
+await page.goto('https://tauri.localhost/?mode=unique&audioDebug=1&seed=DESKTOP-UNIQUE');
 await page.getByRole('button', { name: /BUILD LAB/ }).click();
-await page.getByRole('button', { name: /LOAD HOME CONTROL/ }).click();
+await page.getByRole('button', { name: 'LOAD BUILD' }).click();
+report.fictionalLeague = (await page.locator('.league-board tbody tr').count()) === 10
+  && (await page.locator('.fixture-cartridge img').evaluateAll((images) => images.every((image) => image.getAttribute('src')?.startsWith('/assets/unique/crests/'))));
 
 for (let matchday = 1; matchday <= 6; matchday += 1) {
   await chooseHomeControlTicket();
   await page.getByRole('button', { name: /KICK OFF/ }).click();
+  if (matchday === 1) { await page.locator('.highlight-terminal[data-beat="RESULT"]').waitFor({ state: 'visible' }); report.resultReveal = true; }
   await page.getByRole('button', { name: /LET IT PLAY/ }).waitFor({ state: 'visible' });
-  if (matchday === 1) report.bank = /CARDS STILL UNRESOLVED/.test(await page.locator('.bank-surface').innerText());
+  if (matchday === 1) report.bank = /CARDS UNRESOLVED/.test(await page.locator('.bank-surface').innerText());
   await page.getByRole('button', { name: /LET IT PLAY/ }).click();
-  await page.getByRole('button', { name: 'NEXT DECISION' }).waitFor({ state: 'visible' });
-  if (matchday === 4) report.broken = /BUILD LAB ×100/.test(await page.locator('.settlement').innerText());
-  await page.getByRole('button', { name: 'NEXT DECISION' }).click();
+  await page.getByRole('button', { name: 'CONTINUE' }).waitFor({ state: 'visible' });
+  report.settlement = (await page.locator('.prediction-explanations p').count()) === 3 && /BANK OFFER DECLINED · CARDS PLAYED/.test(await page.locator('.settlement').innerText());
+  if (matchday === 4) report.broken = /BROKEN TICKET ×4/.test(await page.locator('.settlement').innerText());
+  await page.getByRole('button', { name: 'CONTINUE' }).click();
   await page.getByRole('button', { name: /CLOSE MATCHDAY/ }).click();
   await page.getByText(`MATCHDAY ${matchday} COMPLETE`).waitFor({ state: 'visible' });
   report.headline = true;
@@ -62,10 +69,19 @@ for (let matchday = 1; matchday <= 6; matchday += 1) {
 }
 
 report.story = await page.getByRole('heading', { name: 'YOUR SEASON' }).isVisible();
-await page.waitForTimeout(1_200);
-report.audio = await page.evaluate(() => window.__COMBINADA_UNIQUE_AUDIO__ ?? null);
 await page.getByRole('button', { name: 'RUN IT BACK' }).click();
 report.runItBack = (await page.locator('main').getAttribute('data-phase')) === 'FIXTURE_CHOICE';
+
+await page.locator('.fixture-cartridge').first().click();
+const skipFields = page.locator('.prediction-console fieldset');
+await skipFields.nth(0).getByRole('button', { name: /^DRAW / }).click();
+await skipFields.nth(1).getByRole('button', { name: /^0–1 / }).click();
+await skipFields.nth(2).getByRole('button', { name: /^0–2 / }).click();
+await page.getByRole('button', { name: /KICK OFF/ }).click();
+await page.getByText('BANK SKIPPED · RESULT MISSED', { exact: true }).waitFor({ state: 'visible' });
+report.bankSkipped = true;
+await page.waitForTimeout(1_200);
+report.audio = await page.evaluate(() => window.__COMBINADA_UNIQUE_AUDIO__ ?? null);
 
 if (errors.length) throw new Error(`Desktop console errors: ${JSON.stringify(errors)}`);
 for (const [key, value] of Object.entries(report)) if (!['endpoint', 'audio', 'errors'].includes(key) && value !== true) throw new Error(`Desktop smoke failed: ${key}`);

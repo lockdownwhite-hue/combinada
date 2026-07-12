@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "generatedBy": "scripts/generate-unique-crests.mjs",
+  "crests": [
+    {
+      "id": "greyport-rovers",
+      "path": "/assets/unique/crests/greyport-rovers.png",
+      "width": 256,
+      "height": 256,
+      "motif": "anchor"
+    },
+    {
+      "id": "ironvale-athletic",
+      "path": "/assets/unique/crests/ironvale-athletic.png",
+      "width": 256,
+      "height": 256,
+      "motif": "furnace"
+    },
+    {
+      "id": "red-quarry-fc",
+      "path": "/assets/unique/crests/red-quarry-fc.png",
+      "width": 256,
+      "height": 256,
+      "motif": "hammer"
+    },
+    {
+      "id": "saint-bruma",
+      "path": "/assets/unique/crests/saint-bruma.png",
+      "width": 256,
+      "height": 256,
+      "motif": "bell"
+    },
+    {
+      "id": "cobalt-city",
+      "path": "/assets/unique/crests/cobalt-city.png",
+      "width": 256,
+      "height": 256,
+      "motif": "star"
+    },
+    {
+      "id": "lantern-united",
+      "path": "/assets/unique/crests/lantern-united.png",
+      "width": 256,
+      "height": 256,
+      "motif": "lantern"
+    },
+    {
+      "id": "northline-04",
+      "path": "/assets/unique/crests/northline-04.png",
+      "width": 256,
+      "height": 256,
+      "motif": "rail"
+    },
+    {
+      "id": "marrowgate-town",
+      "path": "/assets/unique/crests/marrowgate-town.png",
+      "width": 256,
+      "height": 256,
+      "motif": "gate"
+    },
+    {
+      "id": "ash-coast-fc",
+      "path": "/assets/unique/crests/ash-coast-fc.png",
+      "width": 256,
+      "height": 256,
+      "motif": "gull"
+    },
+    {
+      "id": "blackwater-rovers",
+      "path": "/assets/unique/crests/blackwater-rovers.png",
+      "width": 256,
+      "height": 256,
+      "motif": "wave"
+    },
+    {
+      "id": "crown-borough",
+      "path": "/assets/unique/crests/crown-borough.png",
+      "width": 256,
+      "height": 256,
+      "motif": "crown"
+    },
+    {
+      "id": "dock-nine-athletic",
+      "path": "/assets/unique/crests/dock-nine-athletic.png",
+      "width": 256,
+      "height": 256,
+      "motif": "crane"
+    }
+  ]
+}

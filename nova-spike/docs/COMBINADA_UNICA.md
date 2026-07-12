@@ -1,285 +1,189 @@
-# COMBINADA UNIQUE — Product Authority
+# COMBINADA — Unique Product Authority
 
-Status: approved direction for Unique Mode.  
-Displayed product name: **COMBINADA**.  
-Internal route during development: `?mode=unique`.  
-Preserved current game: `?mode=base`.
+Status: implemented v0.1 authority.
+Displayed name: **COMBINADA**.
+Default route: `/` or `?mode=unique`.
+Preserved comparison route: `?mode=base`.
 
-## 1. Executive direction
+## 1. Product promise
 
-COMBINADA is a short football gambling roguelite where the player follows a miniature league that remembers every result, chooses which fixture to play, compares the machine's Model with the Crowd, prints three predictions, physically builds a run by stamping the ticket, decides whether to Bank or Let It Play, and finishes with a specific story about that season.
+COMBINADA is a short deterministic football-gambling roguelite about reading a fictional league, building one three-pick ticket, deciding whether to Bank, and shaping a run with physical Stamps.
 
-**BUILD THE TICKET. READ THE LEAGUE. BEAT THE CROWD.**
+**BUILD THE TICKET. READ THE LEAGUE. BEAT THE PUBLIC.**
 
-Unique Mode is not a manager simulation and not a reskin of Base Mode. Its strategic identity comes from choosing fixtures, reading a living public league, manufacturing Model/Crowd disagreement with physical Stamps, and pursuing one of three readable Ticket Bonuses. The player-facing name remains COMBINADA; Unique is an internal development label only.
+Unique is an internal label only. It is not shown to players. The interface is English-first, direct and physical; comprehension comes from visible state and short consequences, not tutorial paragraphs or analyst jargon.
 
-Base Mode remains intact at `?mode=base`. Unique stays at `?mode=unique` until its human acceptance gates pass.
+## 2. Season structure
 
-## 2. Run and repeated action
-
-- English-first UI.
 - Six Matchdays.
-- Three normal Plays per Matchday.
-- Cash, Tickets and increasing targets.
-- Bank Now / Let It Play.
-- Close Matchday / Keep Playing.
-- Approximately 10–15 minutes at x1.
-- x2 and x4 change presentation timing only.
-- Same seed plus the same commands reproduces the complete public run.
+- Three optional Plays per Matchday; the player may close early after covering the target.
+- One selected fixture per Play.
+- One Result, one Goals and one Total Cards pick per ticket.
+- Cash pays for Plays and rerolls. Tickets buy and upgrade Stamps.
+- Matchday targets are `7, 9, 11, 18, 28, 42` Cash.
+- Print Shop after Matchdays 1–5.
+- Final `YOUR SEASON` story after survival or insolvency.
+- Build Lab provides three deterministic, records-disabled demonstrations.
 
-Repeated action:
+The same version, seed and command sequence reproduces fixtures, public information, truth, Shops, table, headline, ledger and story. Speed, motion, audio and rendering never change results.
 
-1. Read the league and the Matchday headline.
-2. Choose one of three currently unplayed fixtures.
-3. Compare visible Model tokens, Crowd percentages, payouts and Ticket Bonus route.
-4. Select one Result, one Goals and one Cards outcome.
-5. Apply any equipped Stamp effects visibly before truth lock.
-6. Print the ticket and press KICK OFF.
-7. Resolve Result, then Goals, then Cards through rapid football highlights.
-8. If Result and Goals hit, Bank or Let It Play.
-9. Settle Cash/Tickets and update the league.
-10. Close the Matchday early or play another fixture.
+## 3. Original fictional league
 
-## 3. Living League Lite
+The catalog contains twelve original clubs:
 
-Each run deterministically selects 10 clubs from the existing private Premier League catalog. It generates six rounds of a valid round-robin schedule:
+1. Greyport Rovers
+2. Ironvale Athletic
+3. Red Quarry FC
+4. Saint Bruma
+5. Cobalt City
+6. Lantern United
+7. Northline 04
+8. Marrowgate Town
+9. Ash Coast FC
+10. Blackwater Rovers
+11. Crown Borough
+12. Dock Nine Athletic
 
-- five fixtures per Matchday;
-- every selected club plays exactly once per Matchday;
-- no pairing repeats within the six rounds.
+Every seed selects ten of the twelve. The six-round schedule has five fixtures per Matchday. Every selected club plays exactly once per round and no pairing repeats in v0.1. Individual transparent crests live under `public/assets/unique/crests/`; Unique does not import official club assets.
 
-All five fixtures resolve and update the table. The player actively plays up to three fixtures; unplayed fixtures auto-resolve when the Matchday closes.
+Each club has bounded power, attack, defense, discipline, popularity, home advantage and two public traits. Strategic Chance changes come only from readable form, pressure and club matchup rules. Popularity traits may change Public support and payout but never match truth.
 
-Public club state contains only:
+## 4. Repeated player action
 
-- table position;
-- points;
-- goal difference;
-- last-three form;
-- pressure level 0–2.
+1. Read the table, form, pressure and headline.
+2. Choose one of three unplayed fixtures.
+3. Read up to two direct matchup consequences.
+4. Compare Chance, Public support and payout for all nine options.
+5. Select Result, Goals and Total Cards.
+6. Read the exact Perfect Bonus recipe and current build.
+7. Press `KICK OFF`.
+8. Watch Result, Goals and Cards reveal in order.
+9. If Result and Goals hit, choose Bank or Let It Play with exact outcomes shown.
+10. Read final score, all three hit/miss explanations and the settlement.
+11. Close early or continue; then buy, upgrade or replace a Stamp.
 
-No players, injuries, transfers, contracts, formations, training or detailed manager simulation are included.
+## 5. Markets and player language
 
-Form may move one Result token. Pressure may move one Cards token. Each change is public, bounded to one token, preserves a six-token market total, and names its cause before lock.
+Each market always contains six Chance pips.
 
-After every Matchday, show one short deterministic headline, such as `NEWCASTLE CLIMBS TO SECOND`, `PALACE LOSES THREE STRAIGHT`, `THE TITLE RACE TIGHTENS` or `HULL ESCAPES THE BOTTOM TWO`.
+| Market | Outcomes |
+|---|---|
+| Result | Home, Draw, Away |
+| Goals | 0–1, 2–3, 4+ |
+| Total Cards | 0–2, 3–4, 5+ |
 
-## 4. Fixture choice
+Player-facing rules:
 
-Before every Play, present three currently unplayed fixtures from that Matchday. Each choice shows only:
+- `PIPS = CHANCE`.
+- `PUBLIC = PAYOUT ONLY`.
+- `PAYS N CASH` is the exact base value of that pick.
+- Strong matchups may reach 5/6, but every market preserves a one-pip upset.
+- Public shares total 100% per market and never change Chance or truth.
+- No Model, Crowd, token, EV, safe, best or recommended language appears.
 
-- large club crests and names;
-- table positions;
-- last-three form;
-- one short context badge;
-- compact Model/Crowd disagreement;
-- visible payout ceiling.
+## 6. Truth and fairness boundary
 
-Clicking a fixture loads Result, Goals and Cards. Never label a fixture Best, Safe or Recommended.
+1. Generate fixtures without reading player selections.
+2. Build public bags from fictional club data.
+3. Apply public form, pressure and equipped Stamp changes.
+4. Lock immutable truth before the player selects an outcome.
+5. Sanitize unrevealed truth from decision UI.
+6. Resolve Result, Goals and Cards from the locked record.
 
-Selection policy must remain deterministic and must not inspect future truth. The same seed and commands reproduce the offered fixture trio and chosen-fixture consequences.
+Fixture offers, truth, auto-results, Public, Shop and flavor use isolated seeded streams. Bank and rerolls do not consume or alter outcome RNG. Stamps never rewrite a score or winner after lock.
 
-## 5. Model vs Crowd
+## 7. The physical ticket
 
-For each Result, Goals and Cards outcome:
+The right-side ticket remains visible through selection, reveal, Bank, settlement and Shop. It shows:
 
-- six physical tokens are the machine's **Model**;
-- **Crowd** is a deterministic public percentage;
-- payout is visible.
+- full fictional club names;
+- Result, Goals and Total Cards picks;
+- `BANK OPENS IF RESULT + GOALS HIT`;
+- the closest compatible Perfect Bonus and 0/3–3/3 progress;
+- Result, Goals, Cards and Special Stamp positions;
+- plain-language `YOUR BUILD` lines.
 
-Crowd derives from the base model, club popularity, home bias, table position, form and bounded seeded noise. Each market's three Crowd values total exactly 100%. Crowd is fixed when the Matchday begins, never changes truth, and remains fixed even if Stamps later change the player's Model.
+Perfect Bonuses apply only to a perfect three-pick ticket:
 
-This lets the player deliberately create disagreement between Model and Crowd.
+| Recipe | Multiplier |
+|---|---:|
+| Home + 0–1 Goals + 0–2 Cards | ×1.75 |
+| Away + 0–1/2–3 Goals + 0–2/3–4 Cards | ×3 |
+| Draw + 4+ Goals + 5+ Cards | ×6 |
 
-Initial configurable payout formula:
+A completed Perfect Bonus grants two Tickets. Only the strongest compatible recipe applies.
 
-```text
-modelProbability = tokens / 6
-crowdProbability = crowdPercent / 100
-valueFactor = clamp(modelProbability / max(crowdProbability, 0.05), 0.75, 2.0)
-payout = max(1, round(existingBaseValue * valueFactor))
-```
+## 8. Bank and settlement
 
-Normal presentation:
+Bank opens only when Result and Goals hit. The paused decision shows:
 
-```text
-HOME
-● ● ● ● ○ ○
-CROWD 74%
-4 CASH
-```
-
-No expected value, recommendation or separate analytics panel is shown.
-
-## 6. Truth boundary
-
-For a player-selected fixture:
-
-1. Build base public bags from club ratings and public league context.
-2. Apply equipped Stamp effects to those public bags/rules.
-3. Lock immutable match truth from the final public bags before the player selects an outcome.
-4. Player selections cannot alter locked truth.
-5. Crowd cannot alter truth.
-6. Animation, speed, Bank and Shop cannot alter truth.
-
-Auto-resolved fixtures use public base bags without player Stamps. Fixture offers, league schedule, Crowd, truth, auto-results, Shop, presentation and flavor use isolated deterministic RNG streams. Public state never leaks unrevealed truth.
-
-## 7. Ticket as the build
-
-Unique Mode does not use the Base Charm rack. The physical ticket has four visible Stamp positions:
-
-- RESULT;
-- GOALS;
-- CARDS;
-- SPECIAL.
-
-Only one Stamp occupies each position. The player buys Stamps with Tickets.
-
-Interaction:
-
-1. Click a Stamp.
-2. Click an eligible ticket position.
-3. The physical Stamp presses onto the ticket.
-4. Probability, value or rule changes visibly with exact before/after feedback.
-5. No dragging is required.
-6. Replacement requires explicit confirmation.
-7. Buying a duplicate upgrades the equipped Stamp in place.
-
-Every Stamp has a short object name, recognizable physical prop, one-sentence rule, visible current effect, one trigger animation and at most three levels.
-
-### Starter Stamps
-
-| Position | Stamp | Rule |
-|---|---|---|
-| Result | HOME INK | Move one Result token toward HOME before every Play. |
-| Result | DRAW INK | Move one Result token toward DRAW before every Play. |
-| Result | AWAY INK | Move one Result token toward AWAY before every Play. |
-| Goals | TIGHT GAME | Move one Goals token toward 0–1 before every Play. |
-| Goals | OPEN GAME | Move one Goals token toward 4+ before every Play. |
-| Goals | GOAL ECHO | The first Goals hit each Matchday repeats its Cash value once. |
-| Cards | CALM REF | Move one Cards token toward 0–3 before every Play. |
-| Cards | LOOSE REF | Move one Cards token toward 6+ before every Play. |
-| Cards | GOLDEN WHISTLE | The first 6+ Cards hit each Matchday repeats the Goals hit value. |
-| Special | CROWD FADE | If Model exceeds Crowd by at least 15 percentage points, a hit gains 4 Cash. |
-| Special | REFUND STAMP | Two hits out of three refund the Play cost. |
-| Special | SAFETY STAMP | The first failed Let It Play each Matchday returns half of Bank. |
-| Special | DOUBLE PRINT | The first completed Ticket Bonus each Matchday triggers twice. |
-| Special | EARLY CLOSE | The first unused normal Play grants one additional Ticket at Matchday close. |
-| Special | FAN FAVORITE | Consecutive hits with Crowd support of 65% or more gain 2 Cash; a miss resets. |
-
-Stamp definitions, levels, counters, target policies and trigger deduplication are typed, data-defined, serializable and deterministic. Nothing changes a result after lock.
-
-## 8. Print Shop
-
-After Matchdays 1–5, open a physical Print Shop with five deterministic Stamp offers. Each offer shows its object, name, one sentence, level and Ticket price. Selection is click-persistent; hover never changes the committed offer. One compact Details view may show exact current impact.
-
-- Reroll replaces all five offers and costs Cash.
-- A duplicate upgrades the equipped Stamp in place.
-- A full ticket requires explicit replacement.
-
-Never show Setter, Scaler, Payoff, Engine, family scores, compatibility percentages or giant text cards.
-
-## 9. Ticket Bonuses
-
-Unique replaces the five Base Parlay Lines with three Ticket Bonuses printed on the physical ticket:
-
-1. **CONTROLLED WIN ×1.5** — HOME + 0–1 GOALS + 0–3 CARDS.
-2. **AWAY HEIST ×2.5** — AWAY + 0–1 or 2–3 GOALS + 0–3 or 4–5 CARDS.
-3. **CHAOS ×5** — DRAW + 4+ GOALS + 6+ CARDS.
-
-Show only the completed bonus, closest compatible bonus, or no current bonus. Represent it with three large icons and progress, without tactical prose. A Ticket Bonus modifies only a completed Perfect Ticket. Only the strongest completed bonus applies.
-
-## 10. Bank Now / Let It Play
-
-Preserve the current eligibility and deterministic settlement. The decision always keeps visible:
-
-- two resolved hits;
-- unresolved Cards selection;
-- token chance;
-- current Bank;
-- full Perfect Ticket payout;
-- exact result on miss;
-- active Ticket Bonus;
-- active Stamp protection;
+- exact current score;
+- the two resolved hits;
+- unresolved Cards pick and Chance;
+- exact Bank amount;
+- exact Let It Play hit and miss Cash;
+- Perfect Bonus, protection and Ticket gain;
 - target impact.
 
-Use direct copy:
+Settlement always shows final score, total goals, total cards and one direct explanation per pick. It distinguishes:
 
-```text
-BANK 24
-KEEP 24
-TARGET COVERED
+- `BANKED N CASH · CARDS NOT PLAYED`;
+- `BANK OFFER DECLINED · CARDS PLAYED`;
+- `BANK SKIPPED · RESULT MISSED`;
+- `BANK SKIPPED · GOALS MISSED`.
 
-LET IT PLAY
-RISK 24
-HIT 36
-MISS 0
-```
+## 9. Stamps and Print Shop
 
-Never recommend a side.
+The ticket has one position for Result, Goals, Cards and Special. Buying into an empty position installs automatically. A duplicate upgrades in place. A different Stamp in an occupied position opens an explicit current/new comparison before replacement.
 
-## 11. Build Lab
+Visible catalog:
 
-Player-facing Safe Run terminology is replaced by **BUILD LAB**. It contains three scripted, reproducible, records-disabled builds:
+| Position | Stamps |
+|---|---|
+| Result | Home Bias, Draw Bias, Away Bias |
+| Goals | Low Score, High Score, Goal Replay |
+| Cards | Few Cards, Many Cards, Card Bonus |
+| Special | Against the Public, Refund, Safety Net, Double Bonus, Early Close, Popular Pick |
 
-1. **HOME CONTROL** — Home Ink + Tight Game + Calm Ref + Double Print.
-2. **AWAY HEIST** — Away Ink + Goal Echo + Calm Ref + Crowd Fade.
-3. **CHAOS PRESS** — Draw Ink + Open Game + Loose Ref + Double Print.
+Each offer shows object, name, rarity, Ticket price and one direct sentence. Five deterministic offers appear. Owned build tags influence the pool while at least one outside-path offer preserves discovery. Reroll costs Cash and does not alter outcome RNG.
 
-Each visibly assembles, demonstrates Model/Crowd divergence, activates its Ticket Bonus, and reaches a clearly broken but ordered payout. Contributions must be shown before the total.
+## 10. Build Lab
 
-## 12. Run story
+Build Lab is scripted, reproducible and excluded from records:
 
-The final screen is **YOUR SEASON**. Choose at most five meaningful deterministic facts from:
+- `HOME / LOW SCORE / FEW CARDS`
+- `AWAY / MID SCORE / MID CARDS`
+- `DRAW / HIGH SCORE / MANY CARDS`
 
-- final champion;
-- club that hurt the player most;
-- lowest-Crowd successful read;
-- most-used prediction;
-- largest payout;
-- defining Stamp;
-- survival margin.
+The ticket visibly progresses through `FIRST STAMP`, `TICKET TAKES SHAPE`, `PERFECT BONUS READY` and `BROKEN TICKET`. Broken payouts use bounded, visible arithmetic; hidden ×10/×100 multipliers are forbidden.
 
-Examples: `HULL RUINED TWO OF YOUR TICKETS`, `YOUR BEST READ WAS PALACE AWAY AT 9% CROWD`, `CHAOS PAID ×84`, `DRAW INK DEFINED THE RUN`, `YOU SURVIVED WITH 3 CASH`.
+## 11. League consequences and story
 
-Include seed and Run It Back. Full statistics may exist behind Details; never show a raw-stat wall by default.
+Closing a Matchday resolves every unplayed fixture, updates all ten selected table rows and shows:
 
-## 13. Visual composition
+- the last played score and cards;
+- up to three position movements;
+- one full-name headline;
+- a short next-fixture consequence when relevant.
 
-Reuse the current fixed-camera PS1 booth. Do not add free movement.
+`YOUR SEASON` selects five seed-specific facts: champion, best low-Public read, most-used pick, largest payout and defining Stamp. It includes the seed, `RUN IT BACK` and `RUN SELECT`.
 
-**Center:** three fixture choices, selected fixture, Result/Goals/Cards, physical ticket, KICK OFF, rapid highlights, Bank/Let It Play.
+## 12. Presentation and accessibility
 
-**Left:** compact physical league table showing top, player-relevant and bottom clubs, form and current headline.
+- Fixed-camera PS1-inspired booth; no free movement.
+- Three.js renders the static booth offscreen and applies its raster as the root background, avoiding WebView compositor overlap while preserving the composition.
+- Critical state and controls remain semantic DOM.
+- Original crests are individual transparent PNGs.
+- Pointer and keyboard interaction are supported with visible focus.
+- x1/x2/x4 affect cadence only.
+- Reduced motion, mute/low/high audio and 1280×720, 1600×900 and 1920×1080 no-overflow layouts are verified.
 
-**Right:** large physical ticket, four Stamp positions, closest Ticket Bonus and focused Model/Crowd explanation.
+## 13. Scope locks
 
-**Print Shop:** five physical Stamp objects while the ticket remains visible.
+Unique includes the fictional league, nine markets, Cash, Tickets, targets, early close, Bank/Hold, Stamps, Shop, Perfect Bonuses, Build Lab, deterministic replay and final story.
 
-Interaction is mouse-first; A/D navigation is never required. Critical information remains crisp. PS1 styling belongs to geometry, materials and environment, not readable text.
+Unique excludes Base Charms, rack, Fusion, Reserve, Momentum, Bookie Calls, old Parlay Lines, official clubs, live data, players, transfers, multiplayer, backend services and free-camera 3D. Base remains preserved at `?mode=base`.
 
-## 14. Scope locks
+## 14. Acceptance evidence
 
-Keep in Unique Mode: Cash, Tickets, targets, three Plays, early close, Bank/Let It Play, seeds, x1/x2/x4, audio and reduced motion.
-
-Hide in Unique v0.1: Charms, old rack, Fusion, Reserve, Momentum, Bookie Calls, Active Charms and the old five Parlay Lines. These remain untouched in Base Mode.
-
-Defer: fictional league, Scouting Notebook, House Rules/Cursed difficulty, trade-off contracts, streamer integrations, multiplayer, live football data, players/transfers, Stamp adjacency, clauses/folds/seals, bosses and a full 20-team season.
-
-## 15. Human acceptance gates
-
-Unique cannot become default until real human evidence confirms:
-
-1. A first-time player can explain fixture choice, Model, Crowd, three predictions and the ticket without a tutorial wall.
-2. The player can identify what each equipped Stamp changes now.
-3. Fixture choice produces meaningful hesitation in the first Matchday.
-4. Model/Crowd disagreement is readable and tempting without an EV label.
-5. Ticket Bonus progress is understood from icons alone.
-6. Bank/Let It Play exposes the unresolved risk.
-7. The league table/headline makes the run feel remembered without manager bloat.
-8. Your Season tells a specific, seed-reproducible story.
-9. Every visible pointer target works in the actual Windows EXE.
-10. Actual EXE screenshots at 1600×900 show no clipping, overlap, blurred critical text, dead hotspot or Base-only system.
-11. Deterministic replay and exact ledgers reconcile.
-12. Base Mode still completes at `?mode=base`.
-
+Acceptance requires semantic Playwright routes, deterministic core tests, bounded policy audit, exactly twelve reviewed 1600×900 screenshots, production build, Tauri packaging and real EXE smoke. The current evidence and findings are recorded in `docs/COMBINADA_UNICA_HUMAN_GAMEPLAY_REPORT.md`.

@@ -1,15 +1,18 @@
 <script lang="ts">
   import { onDestroy } from 'svelte';
   import { ProceduralAudio, type AudioLevel } from '../audio/proceduralAudio';
-  import ClubCrest from '../ui/ClubCrest.svelte';
+  import RollingNumber from '../ui/RollingNumber.svelte';
   import { UniqueSession } from './app/session';
   import {
     STAMP_BY_ID, UNIQUE_PLAY_COST, calculateOutcomeValue, detectTicketBonus,
-    type BuildLabBlueprint, type LeagueFixture,
-    type StampId, type StampOffer, type StampPosition, type UniqueCommand, type UniqueRunState,
+    previewStampChange, summarizeBuild, ticketBonusProgress,
+    type BuildLabBlueprint, type LeagueFixture, type StampId, type StampOffer,
+    type StampPosition, type UniqueCommand, type UniqueRunState, type UniqueSettlement,
   } from './core/unique';
+  import { UNIQUE_OUTCOME_LABELS } from './core/marketBands';
   import type { OutcomeId, ReelBag, ReelId } from '../core/types';
   import BoothBackdrop from './ui/BoothBackdrop.svelte';
+  import FictionalCrest from './ui/FictionalCrest.svelte';
   import './unique.css';
 
   const query = new URLSearchParams(window.location.search);
@@ -20,8 +23,10 @@
   let labOpen = $state(false);
   let selectedLab = $state<BuildLabBlueprint>('HOME_CONTROL');
   let selectedOffer = $state<string | null>(null);
-  let selectedStampSlot = $state<StampPosition | null>(null);
+  let replacementOffer = $state<string | null>(null);
+  let pressedPosition = $state<StampPosition | null>(null);
   let detailsOpen = $state(false);
+  let helpOpen = $state(false);
   let speed = $state<1 | 2 | 4>(1);
   let reducedMotion = $state(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const audio = new ProceduralAudio();
@@ -29,23 +34,31 @@
   if (query.get('audioDebug') === '1') Object.defineProperty(audioDebugWindow, '__COMBINADA_UNIQUE_AUDIO__', { configurable: true, get: () => audio.debugSnapshot() });
   let audioLevel = $state<AudioLevel>(audio.getLevel());
   let timer: ReturnType<typeof setTimeout> | null = null;
+  let pressTimer: ReturnType<typeof setTimeout> | null = null;
   let eventLine = $state('Choose a fixture.');
+
   const blueprints: readonly { id: BuildLabBlueprint; name: string; line: string }[] = [
-    { id: 'HOME_CONTROL', name: 'Home Control', line: 'Home Ink · tight match · controlled ticket' },
-    { id: 'AWAY_HEIST', name: 'Away Heist', line: 'Away Ink · Crowd fade · stolen value' },
-    { id: 'CHAOS_PRESS', name: 'Chaos Press', line: 'Draw Ink · open game · loose referee' },
+    { id: 'HOME_CONTROL', name: 'HOME / LOW SCORE / FEW CARDS', line: 'Build a stable Perfect Bonus.' },
+    { id: 'AWAY_HEIST', name: 'AWAY / MID SCORE / MID CARDS', line: 'Build value away from the Public.' },
+    { id: 'CHAOS_PRESS', name: 'DRAW / HIGH SCORE / MANY CARDS', line: 'Build the largest Perfect Bonus.' },
   ];
   const labStampPaths: Record<BuildLabBlueprint, readonly StampId[]> = {
     HOME_CONTROL: ['HOME_INK', 'TIGHT_GAME', 'CALM_REF', 'DOUBLE_PRINT'],
     AWAY_HEIST: ['AWAY_INK', 'GOAL_ECHO', 'CALM_REF', 'CROWD_FADE'],
     CHAOS_PRESS: ['DRAW_INK', 'OPEN_GAME', 'LOOSE_REF', 'DOUBLE_PRINT'],
   };
-  const outcomeLabels: Record<OutcomeId, string> = { HOME: 'HOME', DRAW: 'DRAW', AWAY: 'AWAY', GOALS_0_1: '0–1', GOALS_2_3: '2–3', GOALS_4_PLUS: '4+', CARDS_0_3: '0–3', CARDS_4_5: '4–5', CARDS_6_PLUS: '6+' };
-  const reelLabels: Record<ReelId, string> = { RESULT: 'RESULT', GOALS: 'GOALS', CARDS: 'CARDS' };
+  const reelLabels: Record<ReelId, string> = { RESULT: 'RESULT', GOALS: 'GOALS', CARDS: 'TOTAL CARDS' };
+  const revealOrder: readonly ReelId[] = ['RESULT', 'GOALS', 'CARDS'];
 
   const currentBonus = $derived(game ? detectTicketBonus(game.selections) : null);
+  const ticketPlan = $derived(game ? ticketBonusProgress(game.selections) : ticketBonusProgress({}));
+  const buildLines = $derived(game ? summarizeBuild(game.stamps) : []);
   const selectedShopOffer = $derived(game?.shop?.offers.find((offer) => offer.offerId === selectedOffer) ?? null);
   const selectedShopStamp = $derived(selectedShopOffer ? STAMP_BY_ID.get(selectedShopOffer.stampId) ?? null : null);
+  const selectedStampPreview = $derived(game && selectedShopStamp ? previewStampChange(game, selectedShopStamp.id) : null);
+  const replacementStamp = $derived(game && replacementOffer ? game.shop?.offers.find((offer) => offer.offerId === replacementOffer) ?? null : null);
+  const replacementDefinition = $derived(replacementStamp ? STAMP_BY_ID.get(replacementStamp.stampId) ?? null : null);
+  const replacementCurrent = $derived(game && replacementDefinition ? game.stamps.find((stamp) => STAMP_BY_ID.get(stamp.id)?.position === replacementDefinition.position && stamp.id !== replacementDefinition.id) ?? null : null);
 
   function dispatch(command: UniqueCommand): void {
     if (!session) return;
@@ -54,154 +67,259 @@
     for (const event of session.events()) eventLine = event.message;
     if (previousPhase !== game.phase) audio.phaseChanged();
   }
+
   function start(mode: 'SEASON' | 'BUILD_LAB', blueprint?: BuildLabBlueprint): void {
     session = new UniqueSession(seed.trim() || 'COMBINADA-RUN', mode, blueprint);
-    game = session.state(); labOpen = false; selectedOffer = null; eventLine = mode === 'SEASON' ? 'Three fixtures are waiting.' : `${blueprint!.replaceAll('_', ' ')} loaded. Records disabled.`; audio.play('BUTTON');
+    game = session.state(); labOpen = false; selectedOffer = null; replacementOffer = null;
+    eventLine = mode === 'SEASON' ? 'Three fixtures are waiting.' : `${blueprints.find((item) => item.id === blueprint)?.name} loaded. Records disabled.`;
+    audio.play('BUTTON');
   }
+
   function chooseFixture(id: string): void { dispatch({ type: 'CHOOSE_FIXTURE', fixtureId: id }); audio.play('BOARD_UPDATE'); }
   function select(reel: ReelId, outcome: OutcomeId): void { dispatch({ type: 'SELECT', reel, outcome }); audio.play('SELECT'); }
-  function kickoff(): void { dispatch({ type: 'KICK_OFF' }); audio.play('KICKOFF'); scheduleReveal(); }
+
+  function kickoff(): void {
+    dispatch({ type: 'KICK_OFF' });
+    if (game?.phase !== 'REVEAL') return;
+    audio.play('TICKET');
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(() => { audio.play('KICKOFF'); scheduleReveal(); }, instant ? 0 : Math.round(210 / speed));
+  }
+
   function scheduleReveal(): void {
     if (timer) clearTimeout(timer);
     if (!game || game.phase !== 'REVEAL') return;
-    const delay = instant ? 0 : Math.round((reducedMotion ? 520 : 950) / speed);
-    timer = setTimeout(() => { dispatch({ type: 'REVEAL_NEXT' }); if (game?.phase === 'REVEAL') scheduleReveal(); else if (game?.phase === 'BANK_DECISION') audio.play('BANK_OFFER'); else if (game?.phase === 'SETTLED') audio.play(game.settlement?.perfect ? 'PERFECT_PARLAY' : 'FULL_TIME'); }, delay);
+    const delay = instant ? 0 : Math.round((reducedMotion ? 430 : 820) / speed);
+    timer = setTimeout(() => {
+      const reel = revealOrder[game?.revealIndex ?? 0];
+      dispatch({ type: 'REVEAL_NEXT' });
+      if (reel && game?.revealedHits[reel] !== undefined) audio.play(game.revealedHits[reel] ? 'PREDICTION_HIT' : 'PREDICTION_MISS');
+      if (reel === 'GOALS' && (game?.lockedTruth?.homeGoals ?? 0) + (game?.lockedTruth?.awayGoals ?? 0) > 0) audio.play('GOAL');
+      if (reel === 'CARDS' && (game?.lockedTruth?.homeCards ?? 0) + (game?.lockedTruth?.awayCards ?? 0) > 0) audio.play('YELLOW_CARD');
+      if (game?.phase === 'REVEAL') scheduleReveal();
+      else if (game?.phase === 'BANK_DECISION') audio.play('BANK_OFFER');
+      else if (game?.phase === 'SETTLED') audio.play(game.settlement?.perfect ? 'PERFECT_PARLAY' : 'FULL_TIME');
+    }, delay);
   }
+
   function bank(): void { dispatch({ type: 'BANK' }); audio.play('BANK'); }
   function hold(): void { dispatch({ type: 'LET_IT_PLAY' }); audio.play('HOLD'); scheduleReveal(); }
+
   function selectOffer(offer: StampOffer): void {
-    selectedOffer = offer.offerId;
-    selectedStampSlot = null;
-    detailsOpen = false;
+    selectedOffer = offer.offerId; replacementOffer = null; detailsOpen = false;
     dispatch({ type: 'SELECT_STAMP_OFFER', offerId: offer.offerId });
     const stamp = STAMP_BY_ID.get(offer.stampId)!;
-    eventLine = `SELECT THE ${stamp.position} SLOT ON YOUR TICKET`;
+    const occupied = game?.stamps.find((item) => STAMP_BY_ID.get(item.id)?.position === stamp.position);
+    eventLine = occupied ? `${stamp.name.toUpperCase()} SELECTED` : `${stamp.name.toUpperCase()} WILL INSTALL IN ${stamp.position}`;
     audio.play('CHARM_INSPECT');
   }
+
+  function animateStamp(position: StampPosition): void {
+    pressedPosition = position;
+    if (pressTimer) clearTimeout(pressTimer);
+    pressTimer = setTimeout(() => pressedPosition = null, reducedMotion ? 0 : 520);
+  }
+
+  function completePurchase(offer: StampOffer, replace = false): void {
+    const definition = STAMP_BY_ID.get(offer.stampId)!;
+    dispatch({ type: 'BUY_STAMP', offerId: offer.offerId, ...(replace ? { replacePosition: definition.position } : {}) });
+    animateStamp(definition.position); selectedOffer = null; replacementOffer = null;
+    audio.play('CHARM_SOCKET');
+  }
+
+  function buyOffer(): void {
+    if (!game || !selectedShopOffer || !selectedShopStamp) return;
+    const occupied = game.stamps.find((stamp) => STAMP_BY_ID.get(stamp.id)?.position === selectedShopStamp.position && stamp.id !== selectedShopStamp.id);
+    if (occupied) { replacementOffer = selectedShopOffer.offerId; return; }
+    completePurchase(selectedShopOffer);
+  }
+
   function selectStampSlot(position: StampPosition): void {
     if (!game) return;
-    if (game.phase === 'PRINT_SHOP' && selectedShopStamp) {
-      if (selectedShopStamp.position !== position) {
-        eventLine = `${position} SLOT CANNOT TAKE ${selectedShopStamp.name.toUpperCase()}`;
-        return;
-      }
-      selectedStampSlot = position;
-      eventLine = `${position} SLOT READY`;
-      audio.play('SELECT');
-      return;
-    }
     const equipped = game.stamps.find((stamp) => STAMP_BY_ID.get(stamp.id)?.position === position);
-    eventLine = equipped ? `${STAMP_BY_ID.get(equipped.id)!.name.toUpperCase()} · ${STAMP_BY_ID.get(equipped.id)!.sentence}` : `${position} SLOT EMPTY`;
+    eventLine = equipped ? `${STAMP_BY_ID.get(equipped.id)!.name.toUpperCase()} · ${STAMP_BY_ID.get(equipped.id)!.sentence}` : `${position} POSITION EMPTY`;
   }
-  function buyOffer(): void {
-    if (!game || !selectedShopOffer || !selectedShopStamp || selectedStampSlot !== selectedShopStamp.position) return;
-    const occupied = game.stamps.find((stamp) => STAMP_BY_ID.get(stamp.id)?.position === selectedShopStamp.position && stamp.id !== selectedShopStamp.id);
-    dispatch({ type: 'BUY_STAMP', offerId: selectedShopOffer.offerId, ...(occupied ? { replacePosition: selectedShopStamp.position } : {}) });
-    selectedOffer = null; selectedStampSlot = null; audio.play('CHARM_SOCKET');
-  }
+
   function setAudio(level: AudioLevel): void { audio.setLevel(level); audioLevel = level; }
   function unlockAudio(): void { void audio.unlock(); }
   function crowdPercent(fixture: LeagueFixture, reel: ReelId, outcome: OutcomeId): number { return fixture.crowd.find((market) => market.reel === reel)!.shares.find((share) => share.outcome === outcome)!.percent; }
   function displayedValue(fixture: LeagueFixture, bag: ReelBag, outcome: OutcomeId): number { const row = bag.outcomes.find((item) => item.id === outcome)!; return calculateOutcomeValue(row.tokens, crowdPercent(fixture, bag.id, outcome), row.value); }
-  function payoutCeiling(fixture: LeagueFixture): number { return fixture.bags.reduce((sum, bag) => Math.max(...bag.outcomes.map((item) => displayedValue(fixture, bag, item.id))) + sum, 0) * 3; }
-  function difference(fixture: LeagueFixture): number { return Math.max(...fixture.bags.flatMap((bag) => bag.outcomes.map((item) => Math.abs(Math.round(item.tokens / 6 * 100) - crowdPercent(fixture, bag.id, item.id))))); }
-  function tokensFor(fixture: LeagueFixture, reel: ReelId, outcome: OutcomeId | undefined): number { return fixture.bags.find((bag) => bag.id === reel)?.outcomes.find((item) => item.id === outcome)?.tokens ?? 0; }
-  function bonusProgress(): { name: string; progress: number; need: string } {
-    if (!game) return { name: 'NO BONUS', progress: 0, need: 'SELECT A FIXTURE' };
-    const recipes = [
-      { name: 'CONTROLLED WIN', entries: [['RESULT', ['HOME']], ['GOALS', ['GOALS_0_1']], ['CARDS', ['CARDS_0_3']]] as const, mult: '×1.5' },
-      { name: 'AWAY HEIST', entries: [['RESULT', ['AWAY']], ['GOALS', ['GOALS_0_1', 'GOALS_2_3']], ['CARDS', ['CARDS_0_3', 'CARDS_4_5']]] as const, mult: '×2.5' },
-      { name: 'CHAOS', entries: [['RESULT', ['DRAW']], ['GOALS', ['GOALS_4_PLUS']], ['CARDS', ['CARDS_6_PLUS']]] as const, mult: '×5' },
-    ];
-    const scored = recipes.map((recipe) => { let progress = 0; let need = ''; for (const [reel, allowed] of recipe.entries) { const value = game!.selections[reel]; if (value && (allowed as readonly string[]).includes(value)) progress += 1; else if (!value && !need) need = reel; else if (value) return { ...recipe, progress: -1, need: 'INCOMPATIBLE' }; } return { ...recipe, progress, need }; }).filter((item) => item.progress >= 0).sort((a, b) => b.progress - a.progress);
-    const best = scored[0]; return best ? { name: `${best.name} ${best.mult}`, progress: best.progress, need: best.progress === 3 ? 'ACTIVE' : `NEEDS ${best.need}` } : { name: 'NO BONUS', progress: 0, need: 'TRY ANOTHER COMBINATION' };
+
+  function payoutCeiling(fixture: LeagueFixture): number {
+    let maximum = 0;
+    for (const result of fixture.bags[0].outcomes) for (const goals of fixture.bags[1].outcomes) for (const cards of fixture.bags[2].outcomes) {
+      const selections = { RESULT: result.id, GOALS: goals.id, CARDS: cards.id } as const;
+      const sum = displayedValue(fixture, fixture.bags[0], result.id) + displayedValue(fixture, fixture.bags[1], goals.id) + displayedValue(fixture, fixture.bags[2], cards.id);
+      maximum = Math.max(maximum, Math.round(sum * 3 * ((detectTicketBonus(selections)?.multiplierBps ?? 10_000) / 10_000)));
+    }
+    return maximum;
   }
-  function runSelect(): void { if (timer) clearTimeout(timer); session = null; game = null; selectedOffer = null; selectedStampSlot = null; }
+
+  function extraPayout(fixture: LeagueFixture): { label: string; reel: string; chance: number; public: number; pays: number; extra: number } {
+    const rows = fixture.bags.flatMap((bag) => bag.outcomes.map((outcome) => ({
+      label: UNIQUE_OUTCOME_LABELS[outcome.id], reel: reelLabels[bag.id], chance: outcome.tokens,
+      public: crowdPercent(fixture, bag.id, outcome.id), pays: displayedValue(fixture, bag, outcome.id),
+      base: outcome.value,
+    })));
+    const best = [...rows].sort((left, right) => (right.pays - right.base) - (left.pays - left.base) || right.pays - left.pays)[0]!;
+    return { ...best, extra: Math.max(1, best.pays - best.base) };
+  }
+
+  function tokensFor(fixture: LeagueFixture, reel: ReelId, outcome: OutcomeId | undefined): number { return fixture.bags.find((bag) => bag.id === reel)?.outcomes.find((item) => item.id === outcome)?.tokens ?? 0; }
+  function pressureLabel(value: number): string { return value >= 2 ? 'HIGH' : value === 1 ? 'WATCH' : 'CALM'; }
+  function countLabel(value: number, singular: 'GOAL' | 'CARD'): string { return `${value} ${value === 1 ? singular : `${singular}S`}`; }
+  function bankReason(settlement: UniqueSettlement): string {
+    if (settlement.bankStatus === 'SKIPPED_RESULT') return 'BANK SKIPPED · RESULT MISSED';
+    if (settlement.bankStatus === 'SKIPPED_GOALS') return 'BANK SKIPPED · GOALS MISSED';
+    return settlement.held ? 'BANK OFFER DECLINED · CARDS PLAYED' : `BANKED ${settlement.bank} CASH · CARDS NOT PLAYED`;
+  }
+  function runSelect(): void { if (timer) clearTimeout(timer); session = null; game = null; selectedOffer = null; replacementOffer = null; }
   function copySeed(): void { void navigator.clipboard?.writeText(seed); }
-  const ticketPlan = $derived.by(() => bonusProgress());
-  onDestroy(() => { if (timer) clearTimeout(timer); audio.dispose(); delete audioDebugWindow.__COMBINADA_UNIQUE_AUDIO__; });
+
+  onDestroy(() => {
+    if (timer) clearTimeout(timer); if (pressTimer) clearTimeout(pressTimer);
+    audio.dispose(); delete audioDebugWindow.__COMBINADA_UNIQUE_AUDIO__;
+  });
 </script>
 
 <svelte:head><title>COMBINADA</title></svelte:head>
 <svelte:window onpointerdown={unlockAudio} onkeydown={unlockAudio} />
+
 <main class:reduced-motion={reducedMotion} class="unique-game" data-phase={game?.phase ?? 'RUN_SELECT'}>
   <BoothBackdrop />
   {#if !game}
     <section class="unique-start" aria-labelledby="unique-title" data-testid="unique-run-select">
-      <div class="stadium-sign"><h1 id="unique-title">COMBINADA</h1><p>BUILD THE TICKET. READ THE LEAGUE. BEAT THE CROWD.</p></div>
+      <div class="stadium-sign"><h1 id="unique-title">COMBINADA</h1><p>BUILD THE TICKET. READ THE LEAGUE. BEAT THE PUBLIC.</p></div>
       <div class="start-console">
         <button class="primary-machine" type="button" onclick={() => start('SEASON')}><strong>NEW SEASON</strong><span>Six Matchdays · seeded league</span></button>
-        <button class="secondary-machine" type="button" aria-expanded={labOpen} onclick={() => labOpen = !labOpen}><strong>BUILD LAB</strong><span>Scripted broken tickets</span></button>
+        <button class="secondary-machine" type="button" aria-expanded={labOpen} onclick={() => labOpen = !labOpen}><strong>BUILD LAB</strong><span>Three scripted ticket recipes</span></button>
         <label class="seed-plate"><span>SEED</span><input bind:value={seed} maxlength="64" /><button type="button" onclick={copySeed}>COPY</button></label>
       </div>
-      {#if labOpen}<section class="lab-cartridges" aria-label="Build Lab">
-        {#each blueprints as blueprint}<button type="button" class:active={selectedLab === blueprint.id} onclick={() => selectedLab = blueprint.id}><b>{blueprint.name}</b><span>{blueprint.line}</span></button>{/each}
-        <button class="lab-start" type="button" onclick={() => start('BUILD_LAB', selectedLab)}>LOAD {blueprints.find((item) => item.id === selectedLab)?.name.toUpperCase()}</button>
-      </section>{/if}
+      {#if labOpen}
+        <section class="lab-cartridges" aria-label="Build Lab">
+          {#each blueprints as blueprint}
+            <button type="button" class:active={selectedLab === blueprint.id} onclick={() => selectedLab = blueprint.id}><b>{blueprint.name}</b><span>{blueprint.line}</span></button>
+          {/each}
+          <button class="lab-start" type="button" onclick={() => start('BUILD_LAB', selectedLab)}>LOAD BUILD</button>
+        </section>
+      {/if}
     </section>
   {:else}
     <header class="unique-hud">
       <div class="mini-brand">COMBINADA</div>
       <dl><div><dt>CASH</dt><dd>{game.cash}</dd></div><div><dt>TICKETS</dt><dd>{game.tickets}</dd></div><div><dt>TARGET</dt><dd>{game.target}</dd></div><div><dt>MATCHDAY</dt><dd>{game.matchday}/6</dd></div><div><dt>PLAY</dt><dd>{game.play}/3</dd></div></dl>
-      <div class="system-strip"><span>#{game.seed}</span>{#each [1,2,4] as value}<button class:active={speed === value} type="button" onclick={() => speed = value as 1|2|4}>×{value}</button>{/each}<button type="button" onclick={() => setAudio(audioLevel === 'mute' ? 'low' : audioLevel === 'low' ? 'high' : 'mute')}>{audioLevel.toUpperCase()}</button><button type="button" onclick={() => reducedMotion = !reducedMotion}>MOTION {reducedMotion ? 'LOW' : 'ON'}</button></div>
+      <div class="system-strip"><span>#{game.seed}</span>{#each [1,2,4] as value}<button class:active={speed === value} type="button" onclick={() => speed = value as 1|2|4}>×{value}</button>{/each}<button type="button" onclick={() => setAudio(audioLevel === 'mute' ? 'low' : audioLevel === 'low' ? 'high' : 'mute')}>{audioLevel.toUpperCase()}</button><button type="button" onclick={() => reducedMotion = !reducedMotion}>MOTION {reducedMotion ? 'LOW' : 'ON'}</button><button type="button" aria-expanded={helpOpen} onclick={() => helpOpen = !helpOpen}>HELP</button></div>
     </header>
 
     <div class="unique-layout">
       <aside class="league-board" aria-labelledby="league-title">
         <div class="board-title"><span>LIVE TABLE</span><h2 id="league-title">THE LEAGUE</h2></div>
-        <ol>{#each game.table as row}<li><span>{row.position}</span><b>{row.shortName}</b><i>{row.form.join('') || '—'}</i><strong>{row.points}</strong></li>{/each}</ol>
-        <div class="headline-strip"><span>HEADLINE</span><strong>{game.headline || 'THE SEASON IS WAITING'}</strong></div>
+        <table><thead><tr><th>POS</th><th>CLUB</th><th>FORM</th><th>PTS</th><th>DIFF</th><th>PRESSURE</th></tr></thead><tbody>{#each game.table as row}<tr class:moved={game.tableMovement.some((move) => move.clubId === row.clubId)}><td>{row.position}</td><th>{row.name}</th><td>{row.form.join('') || '—'}</td><td>{row.points}</td><td>{row.goalDifference > 0 ? '+' : ''}{row.goalDifference}</td><td>{pressureLabel(row.pressure)}</td></tr>{/each}</tbody></table>
+        <div class="headline-strip"><span>HEADLINE</span><strong>{game.headline || 'THE SEASON IS WAITING'}</strong>{#if game.headlineConsequence}<small>{game.headlineConsequence}</small>{/if}</div>
       </aside>
 
       <section class="center-station" aria-live="polite">
         {#if game.phase === 'FIXTURE_CHOICE'}
-          <div class="phase-heading"><span>MATCHDAY {game.matchday} · PLAY {game.play}</span><h2>CHOOSE YOUR FIXTURE</h2><p>Model and Crowd do not always agree.</p></div>
+          <div class="phase-heading"><span>MATCHDAY {game.matchday} · PLAY {game.play}</span><h2>CHOOSE A FIXTURE</h2><p>Different chances. Different payouts.</p></div>
+          {#if game.matchday === 1 || helpOpen}<div class="rule-legend"><b>PIPS = CHANCE</b><b>PUBLIC = PAYOUT ONLY</b></div>{/if}
           <div class="fixture-rack" data-testid="fixture-choices">
             {#each game.fixtureOffers as fixtureId}
               {@const fixture = game.rounds[game.matchday - 1]!.fixtures.find((item) => item.id === fixtureId)!}
+              {@const extra = extraPayout(fixture)}
               <button type="button" class="fixture-cartridge" onclick={() => chooseFixture(fixture.id)}>
-                <div class="club-pair"><div><ClubCrest src={fixture.home.crest128} initials={fixture.home.shortName} name={fixture.home.name}/><b>{fixture.home.name}</b><span>#{game.table.find((row) => row.clubId === fixture.home.id)?.position} · {game.table.find((row) => row.clubId === fixture.home.id)?.form.join('') || '—'}</span></div><em>VS</em><div><ClubCrest src={fixture.away.crest128} initials={fixture.away.shortName} name={fixture.away.name}/><b>{fixture.away.name}</b><span>#{game.table.find((row) => row.clubId === fixture.away.id)?.position} · {game.table.find((row) => row.clubId === fixture.away.id)?.form.join('') || '—'}</span></div></div>
-                <footer><span>{difference(fixture)} PT DISAGREEMENT</span><strong>CEILING {payoutCeiling(fixture)} CASH</strong></footer>
+                <div class="club-pair"><div><FictionalCrest club={fixture.home}/><b>{fixture.home.name}</b><span>POSITION {game.table.find((row) => row.clubId === fixture.home.id)?.position} · FORM {game.table.find((row) => row.clubId === fixture.home.id)?.form.join('') || '—'}</span></div><em>VS</em><div><FictionalCrest club={fixture.away}/><b>{fixture.away.name}</b><span>POSITION {game.table.find((row) => row.clubId === fixture.away.id)?.position} · FORM {game.table.find((row) => row.clubId === fixture.away.id)?.form.join('') || '—'}</span></div></div>
+                <div class="fixture-context">{#each fixture.contextChanges as change}<span>{change}</span>{/each}</div>
+                <footer><div><span>EXTRA PAYOUT</span><strong>{extra.label} +{extra.extra} CASH</strong></div><div><span>MAX PAYOUT</span><strong>{payoutCeiling(fixture)} CASH</strong></div><small class="fixture-detail">{extra.label} · {extra.reel} · CHANCE {extra.chance}/6 · PUBLIC {extra.public}% · PAYS {extra.pays} CASH</small></footer>
               </button>
             {/each}
           </div>
         {:else if game.phase === 'SELECT' && game.activeFixture}
-          <div class="fixture-plate"><div><ClubCrest src={game.activeFixture.home.crest256} initials={game.activeFixture.home.shortName} name={game.activeFixture.home.name}/><strong>{game.activeFixture.home.name}</strong></div><span>MODEL <i>VS</i> CROWD</span><div><ClubCrest src={game.activeFixture.away.crest256} initials={game.activeFixture.away.shortName} name={game.activeFixture.away.name}/><strong>{game.activeFixture.away.name}</strong></div></div>
+          <div class="fixture-plate"><div><FictionalCrest club={game.activeFixture.home}/><strong>{game.activeFixture.home.name}</strong></div><span>CHANCE <i>·</i> PUBLIC</span><div><FictionalCrest club={game.activeFixture.away}/><strong>{game.activeFixture.away.name}</strong></div></div>
+          {#if game.matchday === 1 || helpOpen}<div class="rule-legend"><b>PIPS = CHANCE</b><b>PUBLIC = PAYOUT ONLY</b></div>{/if}
+          {@const visibleChanges = [...new Set([...game.activeFixture.contextChanges, ...game.activeChanges])].slice(0, 4)}
+          {#if visibleChanges.length}<div class="active-changes">{#each visibleChanges as change}<span>{change}</span>{/each}</div>{/if}
           <div class="prediction-console">
             {#each game.activeFixture.bags as bag}
-              <fieldset><legend>{reelLabels[bag.id]}</legend>
-                {#each bag.outcomes as outcome}<button type="button" class:selected={game.selections[bag.id] === outcome.id} onclick={() => select(bag.id, outcome.id)}>
-                  <strong>{outcomeLabels[outcome.id]}</strong><span class="pips" aria-label={`${outcome.tokens} of 6 Model tokens`}>{#each Array(6) as _, index}<i class:on={index < outcome.tokens}></i>{/each}</span><span>CROWD {crowdPercent(game.activeFixture!, bag.id, outcome.id)}%</span><b>{displayedValue(game.activeFixture!, bag, outcome.id)} CASH</b>{#if outcome.tokens === 1}<em>+1 TICKET ON HIT</em>{/if}
-                </button>{/each}
+              <fieldset aria-label={reelLabels[bag.id]}><legend>{reelLabels[bag.id]}</legend>
+                {#each bag.outcomes as outcome}
+                  <button type="button" class:selected={game.selections[bag.id] === outcome.id} onclick={() => select(bag.id, outcome.id)}>
+                    <strong>{UNIQUE_OUTCOME_LABELS[outcome.id]}</strong>
+                    <span class="pips" aria-label={`${outcome.tokens} of 6 Chance pips`}>{#each Array(6) as _, index}<i class:on={index < outcome.tokens}></i>{/each}</span>
+                    <span>CHANCE {outcome.tokens}/6</span><span>PUBLIC {crowdPercent(game.activeFixture!, bag.id, outcome.id)}%</span><b>PAYS {displayedValue(game.activeFixture!, bag, outcome.id)} CASH</b>
+                    {#if outcome.tokens === 1}<em>+1 TICKET ON HIT</em>{/if}
+                  </button>
+                {/each}
               </fieldset>
             {/each}
           </div>
-          <button class="kickoff" type="button" disabled={Object.keys(game.selections).length !== 3 || game.cash < UNIQUE_PLAY_COST} onclick={kickoff}><span>PLACE TICKET</span><strong>KICK OFF</strong><small>COST {UNIQUE_PLAY_COST} CASH</small></button>
-        {:else if game.phase === 'REVEAL'}
-          <div class="highlight-terminal"><span>LIVE · {game.activeFixture?.home.shortName} / {game.activeFixture?.away.shortName}</span><h2>{game.revealIndex === 0 ? 'KICK OFF' : game.revealIndex === 1 ? 'RESULT CONFIRMED' : 'GOALS CONFIRMED'}</h2><div class="scan-pitch"><i></i><b></b><em></em></div><p>{eventLine}</p></div>
-        {:else if game.phase === 'BANK_DECISION' && game.activeFixture}
-          {@const bankFixture = game.activeFixture}
-          <div class="bank-surface"><header><span>TWO PREDICTIONS HIT</span><h2>CARDS STILL UNRESOLVED</h2></header><div class="resolved-lines"><p><b>RESULT</b><strong>{outcomeLabels[game.selections.RESULT!]} — HIT</strong></p><p><b>GOALS</b><strong>{outcomeLabels[game.selections.GOALS!]} — HIT</strong></p><p class="risk"><b>AT RISK</b><strong>{outcomeLabels[game.selections.CARDS!]}</strong><span>{tokensFor(bankFixture, 'CARDS', game.selections.CARDS)}/6 MODEL TOKENS</span></p></div><div class="bank-actions"><button type="button" onclick={bank}><span>BANK {game.bankAmount}</span><b>KEEP {game.bankAmount} CASH</b><small>{game.cash + game.bankAmount >= game.target ? 'TARGET COVERED' : `${game.target - game.cash - game.bankAmount} SHORT`}</small></button><button type="button" class="hold" onclick={hold}><span>LET IT PLAY</span><b>RISK {game.bankAmount}</b><small>HIT {currentBonus ? 'WITH ' + currentBonus.name : 'PERFECT TICKET'} · MISS {game.stamps.some((stamp) => stamp.id === 'SAFETY_STAMP') ? 'HALF BANK' : '0'}</small></button></div></div>
-        {:else if game.phase === 'SETTLED' && game.settlement}
-          <div class:perfect={game.settlement.perfect} class="settlement"><span>{game.settlement.perfect ? 'PERFECT TICKET' : game.settlement.payout > 0 ? 'TICKET PAID' : 'TICKET LOST'}</span><h2>{game.settlement.payout} CASH</h2><div class="result-stamps">{#each ['RESULT','GOALS','CARDS'] as reel}<p class:hit={game.settlement.hits[reel as ReelId]}><b>{reel}</b><strong>{game.settlement.hits[reel as ReelId] ? 'HIT' : 'MISS'}</strong></p>{/each}</div><div class="breakdown">{#each game.settlement.breakdown as line}<span>{line}</span>{/each}{#if game.settlement.tickets}<strong>+{game.settlement.tickets} TICKET</strong>{/if}</div><button type="button" onclick={() => dispatch({type:'CONTINUE'})}>NEXT DECISION</button></div>
+          <button class="kickoff" type="button" disabled={Object.keys(game.selections).length !== 3 || game.cash < UNIQUE_PLAY_COST} onclick={kickoff}><span>YOUR TICKET</span><strong>KICK OFF</strong><small>COST {UNIQUE_PLAY_COST} CASH</small></button>
+        {:else if game.phase === 'REVEAL' && game.activeFixture}
+          {@const activeReel = game.revealIndex > 0 ? revealOrder[game.revealIndex - 1] : null}
+          <div class="highlight-terminal" data-beat={activeReel ?? 'KICK_OFF'}>
+            <span>{activeReel ?? 'KICK OFF'}</span>
+            <h2>{activeReel ? `${activeReel === 'CARDS' ? 'TOTAL CARDS' : activeReel} ${game.revealedHits[activeReel] ? 'HIT' : 'MISS'}` : 'KICK OFF'}</h2>
+            <div class="reveal-score">
+              <FictionalCrest club={game.activeFixture.home}/><b>{game.activeFixture.home.name}</b>
+              {#if game.revealIndex >= 2}<strong>{game.lockedTruth?.homeGoals}–{game.lockedTruth?.awayGoals}</strong>{:else}<strong>VS</strong>{/if}
+              <b>{game.activeFixture.away.name}</b><FictionalCrest club={game.activeFixture.away}/>
+            </div>
+            <div class="scan-pitch"><i></i><b></b><em></em></div><p>{eventLine}</p>
+          </div>
+        {:else if game.phase === 'BANK_DECISION' && game.activeFixture && game.bankQuote}
+          <div class="bank-surface">
+            <header><span>BANK AVAILABLE</span><h2>RESULT + GOALS HIT</h2><p>{game.activeFixture.home.name} {game.lockedTruth?.homeGoals}–{game.lockedTruth?.awayGoals} {game.activeFixture.away.name}</p></header>
+            <div class="resolved-lines"><p><b>RESULT HIT</b><strong>{UNIQUE_OUTCOME_LABELS[game.selections.RESULT!]}</strong></p><p><b>GOALS HIT</b><strong>{UNIQUE_OUTCOME_LABELS[game.selections.GOALS!]} · {countLabel(game.settlement?.totalGoals ?? (game.lockedTruth!.homeGoals + game.lockedTruth!.awayGoals), 'GOAL')}</strong></p><p class="risk"><b>CARDS UNRESOLVED</b><strong>{UNIQUE_OUTCOME_LABELS[game.bankQuote.cardsPick]}</strong><span>CHANCE {game.bankQuote.cardsChance}/6</span></p></div>
+            <div class="bank-actions">
+              <button type="button" onclick={bank}><span>BANK {game.bankQuote.bank}</span><b>KEEP {game.bankQuote.bank} CASH</b><small>{game.bankQuote.targetAfterBank >= 0 ? 'TARGET COVERED' : `${Math.abs(game.bankQuote.targetAfterBank)} SHORT`}</small></button>
+              <button type="button" class="hold" onclick={hold}><span>LET IT PLAY</span><b>RISK {game.bankQuote.bank}</b><small>CARDS PICK: {UNIQUE_OUTCOME_LABELS[game.bankQuote.cardsPick]} · CHANCE {game.bankQuote.cardsChance}/6</small><small>HIT: {game.bankQuote.hit} · MISS: {game.bankQuote.miss}</small>{#if game.bankQuote.bonusMultiplier}<small>PERFECT BONUS ×{game.bankQuote.bonusMultiplier}</small>{/if}{#if game.stamps.some((stamp) => stamp.id === 'SAFETY_STAMP')}<small>SAFETY NET ACTIVE</small>{/if}{#if game.bankQuote.ticketOnHit}<small>HIT: +{game.bankQuote.ticketOnHit} TICKET</small>{/if}</button>
+            </div>
+          </div>
+        {:else if game.phase === 'SETTLED' && game.settlement && game.activeFixture}
+          <div class:perfect={game.settlement.perfect} class="settlement">
+            <span>FULL TIME</span><h2><RollingNumber value={game.settlement.payout} reducedMotion={reducedMotion} /> CASH</h2>
+            <section class="settlement-score"><span>FINAL SCORE</span><strong>{game.activeFixture.home.name} {game.settlement.finalScore.home}–{game.settlement.finalScore.away} {game.activeFixture.away.name}</strong><div><b>TOTAL GOALS</b><em>{game.settlement.totalGoals}</em><b>TOTAL CARDS</b><em>{game.settlement.totalCards}</em></div></section>
+            <p class="bank-status">{bankReason(game.settlement)}</p>
+            <div class="prediction-explanations">{#each revealOrder as reel}<p class:hit={game.settlement.hits[reel]}><b>{UNIQUE_OUTCOME_LABELS[game.selections[reel]!]}</b><strong>{game.settlement.explanations[reel]}</strong></p>{/each}</div>
+            <div class="breakdown">{#each game.settlement.breakdown as line}<span>{line}</span>{/each}{#if game.settlement.tickets}<strong>+{game.settlement.tickets} TICKET</strong>{/if}</div>
+            <button type="button" onclick={() => dispatch({type:'CONTINUE'})}>CONTINUE</button>
+          </div>
         {:else if game.phase === 'MATCHDAY_DECISION'}
           <div class="close-decision"><span>TARGET READY</span><h2>CLOSE THE MATCHDAY?</h2><div><button type="button" onclick={() => dispatch({type:'CLOSE_MATCHDAY'})}><b>CLOSE MATCHDAY</b><strong>PAY {game.target}</strong><span>+{Math.max(0, 3-game.play)} UNUSED-PLAY TICKETS</span></button><button type="button" onclick={() => dispatch({type:'KEEP_PLAYING'})}><b>KEEP PLAYING</b><strong>{3-game.play} PLAYS LEFT</strong><span>TARGET COVERAGE CAN BE LOST</span></button></div></div>
         {:else if game.phase === 'HEADLINE'}
-          <div class="headline-event"><span>MATCHDAY {game.matchday} COMPLETE</span><h2>{game.headline}</h2><div class="table-movers"><b>{game.table[0]?.shortName} LEADS</b><b>{game.table[game.table.length-1]?.shortName} UNDER PRESSURE</b></div><button type="button" onclick={() => dispatch({type:'CONTINUE_HEADLINE'})}>{game.matchday === 6 ? 'YOUR SEASON' : 'OPEN PRINT SHOP'}</button></div>
+          <div class="headline-event">
+            <span>MATCHDAY {game.matchday} COMPLETE</span>
+            {#if game.settlement && game.activeFixture}<div class="last-match"><b>LAST MATCH</b><strong>{game.activeFixture.home.name} {game.settlement.finalScore.home}–{game.settlement.finalScore.away} {game.activeFixture.away.name}</strong><small>{game.settlement.totalCards} TOTAL CARDS</small></div>{/if}
+            <h2>{game.headline}</h2>
+            {#if game.tableMovement.length}<div class="table-movers">{#each game.tableMovement.slice(0,3) as move}<b>{move.name.toUpperCase()} · {move.from} → {move.to}</b>{/each}</div>{/if}
+            {#if game.headlineConsequence}<p class="headline-consequence">{game.headlineConsequence}</p>{/if}
+            <button type="button" onclick={() => dispatch({type:'CONTINUE_HEADLINE'})}>{game.matchday === 6 ? 'YOUR SEASON' : 'OPEN PRINT SHOP'}</button>
+          </div>
         {:else if game.phase === 'PRINT_SHOP' && game.shop}
-          <div class="print-shop"><header><span>AFTER HOURS</span><h2>PRINT SHOP</h2><p>FIVE STAMPS · ONE TICKET</p></header><div class="stamp-bays">{#each game.shop.offers as offer}{@const stamp = STAMP_BY_ID.get(offer.stampId)!}<button type="button" class:selected={selectedOffer === offer.offerId} onclick={() => selectOffer(offer)}><i class={`stamp-prop stamp-${stamp.position.toLowerCase()}`}></i><b>{stamp.name}</b><span>{offer.price} TICKETS</span></button>{/each}</div>{#if selectedShopOffer && selectedShopStamp}<section class="stamp-inspect"><div><span>{selectedShopStamp.position} STAMP</span><h3>{selectedShopStamp.name}</h3><p>{selectedShopStamp.sentence}</p>{#if detailsOpen}<small>Level after purchase: {Math.min(3, (game.stamps.find((item) => item.id === selectedShopStamp.id)?.level ?? 0)+1)}. It changes {selectedShopStamp.position === 'SPECIAL' ? 'ticket settlement rules' : `${selectedShopStamp.position} before truth locks`}.</small>{/if}</div><button type="button" onclick={() => detailsOpen = !detailsOpen}>{detailsOpen ? 'LESS' : 'DETAILS'}</button><button type="button" disabled={game.tickets < selectedShopOffer.price || selectedStampSlot !== selectedShopStamp.position} onclick={buyOffer}>{selectedStampSlot !== selectedShopStamp.position ? `SELECT ${selectedShopStamp.position} SLOT` : game.stamps.some((item) => STAMP_BY_ID.get(item.id)?.position === selectedShopStamp.position && item.id !== selectedShopStamp.id) ? 'REPLACE & PRESS' : game.stamps.some((item) => item.id === selectedShopStamp.id) ? 'UPGRADE STAMP' : 'BUY & PRESS'}</button></section>{/if}<footer><button type="button" disabled={game.cash < 3 + game.shop.reroll*2} onclick={() => dispatch({type:'REROLL_SHOP'})}>REROLL ALL · {3+game.shop.reroll*2} CASH</button><button type="button" onclick={() => dispatch({type:'LEAVE_SHOP'})}>LEAVE SHOP</button></footer></div>
+          <div class="print-shop">
+            <header><span>PRINT SHOP</span><h2>FIVE STAMPS</h2><p>Buy installs into an empty position.</p></header>
+            <div class="stamp-bays">{#each game.shop.offers as offer}{@const stamp = STAMP_BY_ID.get(offer.stampId)!}<button type="button" class:selected={selectedOffer === offer.offerId} onclick={() => selectOffer(offer)}><i class={`stamp-prop stamp-${stamp.position.toLowerCase()}`}></i><b>{stamp.name}</b><span>{stamp.rarity} · {offer.price} TICKETS</span><small>{stamp.sentence}</small></button>{/each}</div>
+            {#if selectedShopOffer && selectedShopStamp && selectedStampPreview}
+              <section class="stamp-inspect"><div><span>{selectedShopStamp.object}</span><h3>{selectedShopStamp.name}</h3><p>{selectedShopStamp.sentence}</p><div class="stamp-preview"><b>{selectedStampPreview.heading}</b><strong>{selectedStampPreview.line}</strong>{#if selectedStampPreview.worksWith}<small>WORKS WITH YOUR TICKET · {selectedStampPreview.worksWith}</small>{/if}</div>{#if detailsOpen}<small>UPGRADE LIMIT 3 · {selectedShopStamp.position === 'SPECIAL' ? 'APPLIES AT SETTLEMENT' : 'APPLIES BEFORE KICK OFF'}</small>{/if}</div><button type="button" onclick={() => detailsOpen = !detailsOpen}>{detailsOpen ? 'LESS' : 'DETAILS'}</button><button type="button" disabled={game.tickets < selectedShopOffer.price} onclick={buyOffer}>{game.stamps.some((item) => item.id === selectedShopStamp.id) ? 'UPGRADE' : game.stamps.some((item) => STAMP_BY_ID.get(item.id)?.position === selectedShopStamp.position) ? 'COMPARE' : 'BUY'}</button></section>
+            {/if}
+            {#if replacementOffer && replacementStamp && replacementDefinition && replacementCurrent}
+              <section class="replacement-compare" aria-label="Replace Stamp"><h3>REPLACE {replacementDefinition.position}</h3><div><p><span>CURRENT RULE</span><b>{STAMP_BY_ID.get(replacementCurrent.id)!.name}</b><small>{STAMP_BY_ID.get(replacementCurrent.id)!.sentence}</small></p><p><span>NEW RULE</span><b>{replacementDefinition.name}</b><small>{replacementDefinition.sentence}</small></p></div><footer><button type="button" onclick={() => replacementOffer = null}>CANCEL</button><button type="button" onclick={() => completePurchase(replacementStamp, true)}>REPLACE</button></footer></section>
+            {/if}
+            <footer><button type="button" disabled={game.cash < 3 + game.shop.reroll*2} onclick={() => dispatch({type:'REROLL_SHOP'})}>REROLL ALL · {3+game.shop.reroll*2} CASH</button><button type="button" onclick={() => dispatch({type:'LEAVE_SHOP'})}>LEAVE SHOP</button></footer>
+          </div>
         {:else if game.phase === 'FINAL' && game.story}
           <div class:won={game.story.won} class="season-story"><span>{game.story.won ? 'SEASON SURVIVED' : 'RUN OVER'}</span><h2>YOUR SEASON</h2><ul>{#each game.story.facts as fact}<li>{fact}</li>{/each}</ul><p>SEED #{game.story.seed}</p><div><button type="button" onclick={() => {dispatch({type:'RUN_IT_BACK'}); game = session!.state();}}>RUN IT BACK</button><button type="button" onclick={runSelect}>RUN SELECT</button></div></div>
         {/if}
       </section>
 
       <aside class="ticket-wall" aria-labelledby="ticket-title">
-        <div class="ticket-paper"><header><span>THERMAL TICKET</span><h2 id="ticket-title">THE TICKET</h2></header>
-          {#if game.activeFixture}<div class="ticket-fixture"><b>{game.activeFixture.home.shortName}</b><span>VS</span><b>{game.activeFixture.away.shortName}</b></div>{/if}
-          <div class="ticket-lines">{#each ['RESULT','GOALS','CARDS'] as reel}<p><span>{reel}</span><strong>{game.selections[reel as ReelId] ? outcomeLabels[game.selections[reel as ReelId]!] : '—'}</strong>{#if game.settlement}<i class:hit={game.settlement.hits[reel as ReelId]}>{game.settlement.hits[reel as ReelId] ? 'HIT' : 'MISS'}</i>{/if}</p>{/each}</div>
-          <div class:active={ticketPlan.progress === 3} class="ticket-bonus"><span>TICKET BONUS</span><b>{ticketPlan.name}</b><strong>{ticketPlan.progress}/3 · {ticketPlan.need}</strong></div>
-          <div class="stamp-slots">{#each ['RESULT','GOALS','CARDS','SPECIAL'] as position}{@const equipped = game.stamps.find((stamp) => STAMP_BY_ID.get(stamp.id)?.position === position)}{@const canPress = game.phase === 'PRINT_SHOP' && selectedShopStamp?.position === position}<button type="button" class:filled={equipped} class:ready={canPress} disabled={!equipped && !canPress} title={equipped ? STAMP_BY_ID.get(equipped.id)?.sentence : `${position} Stamp slot`} onclick={() => selectStampSlot(position as StampPosition)}><i></i><span>{position}</span><b>{equipped ? STAMP_BY_ID.get(equipped.id)?.name : 'EMPTY'}</b>{#if equipped}<em>LV {equipped.level}</em>{/if}</button>{/each}</div>
-          {#if game.lab}{@const labPath = labStampPaths[game.lab.blueprint]}{@const installedLabStamps = labPath.filter((id) => game!.stamps.some((stamp) => stamp.id === id))}<div class="lab-strip"><span>BUILD LAB · RECORDS DISABLED</span><b>{game.lab.buildName} · {installedLabStamps.length}/4 STAMPS</b>{#each labPath as id}<i class:on={game.stamps.some((stamp) => stamp.id === id)}>{game.stamps.some((stamp) => stamp.id === id) ? 'PRESSED' : 'NEXT'} · {STAMP_BY_ID.get(id)!.name}</i>{/each}{#if installedLabStamps.length === 4}<strong>{game.matchday >= 4 ? 'BROKEN PAYOUT ONLINE' : 'BUILD COMPLETE · BREAKPOINT MATCHDAY 4'}</strong>{/if}</div>{/if}
+        <div class="ticket-paper"><header><span>YOUR TICKET</span><h2 id="ticket-title">THE TICKET</h2></header>
+          {#if game.activeFixture}<div class="ticket-fixture"><b>{game.activeFixture.home.name}</b><span>VS</span><b>{game.activeFixture.away.name}</b></div>{/if}
+          <div class="ticket-lines">{#each revealOrder as reel}<p><span>{reel === 'CARDS' ? 'TOTAL CARDS' : reel}</span><strong>{game.selections[reel] ? UNIQUE_OUTCOME_LABELS[game.selections[reel]!] : '—'}</strong>{#if game.settlement}<i class:hit={game.settlement.hits[reel]}>{game.settlement.hits[reel] ? 'HIT' : 'MISS'}</i>{/if}</p>{/each}</div>
+          <p class="ticket-rule">BANK OPENS IF RESULT + GOALS HIT</p>
+          <div class:active={ticketPlan.complete} class="ticket-bonus"><span>PERFECT BONUS · {ticketPlan.progress}/3</span>{#if ticketPlan.multiplier}<b>×{ticketPlan.multiplier}</b>{/if}{#each ticketPlan.recipe as line}<p><strong>{line.label}</strong><i>{line.matched ? 'MATCH' : 'OPEN'}</i></p>{/each}<em>{ticketPlan.need}</em></div>
+          <div class="stamp-slots">{#each ['RESULT','GOALS','CARDS','SPECIAL'] as position}{@const equipped = game.stamps.find((stamp) => STAMP_BY_ID.get(stamp.id)?.position === position)}<button type="button" class:filled={equipped} class:pressed={pressedPosition === position} disabled={!equipped} title={equipped ? STAMP_BY_ID.get(equipped.id)?.sentence : `${position} position empty`} onclick={() => selectStampSlot(position as StampPosition)}><i></i><span>{position}</span><b>{equipped ? STAMP_BY_ID.get(equipped.id)?.name : 'EMPTY'}</b>{#if equipped}<em>LEVEL {equipped.level}</em>{/if}</button>{/each}</div>
+          <div class="build-summary"><span>YOUR BUILD</span>{#if buildLines.length}{#each buildLines as line}<b>{line}</b>{/each}{:else}<b>NO STAMPS YET</b>{/if}</div>
+          {#if game.lab}{@const labPath = labStampPaths[game.lab.blueprint]}{@const installedLabStamps = labPath.filter((id) => game!.stamps.some((stamp) => stamp.id === id))}<div class="lab-strip"><span>BUILD LAB · RECORDS DISABLED</span><b>{game.lab.buildName}</b><strong>{game.lab.steps[Math.max(0, Math.min(installedLabStamps.length - 1, 3))]}</strong>{#each labPath as id}<i class:on={game.stamps.some((stamp) => stamp.id === id)}>{game.stamps.some((stamp) => stamp.id === id) ? 'INSTALLED' : 'NEXT'} · {STAMP_BY_ID.get(id)!.name}</i>{/each}</div>{/if}
         </div>
       </aside>
     </div>

@@ -5,15 +5,15 @@ export class UniqueBooth {
   private readonly scene = new THREE.Scene();
   private readonly camera = new THREE.PerspectiveCamera(34, 16 / 9, .1, 100);
   private readonly observer: ResizeObserver;
-  private frame = 0;
+  private readonly root: HTMLElement | null;
 
   constructor(host: HTMLElement) {
-    this.renderer = new THREE.WebGLRenderer({ antialias: false, alpha: false, powerPreference: 'high-performance' });
+    this.root = host.parentElement;
+    this.renderer = new THREE.WebGLRenderer({ antialias: false, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: true });
     this.renderer.setPixelRatio(Math.min(devicePixelRatio, 1.35));
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.BasicShadowMap;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
-    host.append(this.renderer.domElement);
     this.scene.background = new THREE.Color(0x071016);
     this.scene.fog = new THREE.Fog(0x071016, 9, 25);
     this.camera.position.set(0, 4.7, 13.5);
@@ -22,7 +22,6 @@ export class UniqueBooth {
     this.observer = new ResizeObserver(() => this.resize(host));
     this.observer.observe(host);
     this.resize(host);
-    this.render();
   }
 
   private material(color: number, roughness = .82, metalness = .18): THREE.MeshStandardMaterial {
@@ -63,8 +62,13 @@ export class UniqueBooth {
   private resize(host: HTMLElement): void {
     const width = Math.max(1, host.clientWidth); const height = Math.max(1, host.clientHeight);
     this.renderer.setSize(width, height, false); this.camera.aspect = width / height; this.camera.updateProjectionMatrix();
+    this.renderer.render(this.scene, this.camera);
+    if (this.root) {
+      this.root.style.backgroundImage = `url("${this.renderer.domElement.toDataURL('image/png')}")`;
+      this.root.style.backgroundSize = '100% 100%';
+      this.root.style.backgroundRepeat = 'no-repeat';
+    }
   }
 
-  private render = (): void => { this.frame = requestAnimationFrame(this.render); this.renderer.render(this.scene, this.camera); };
-  dispose(): void { cancelAnimationFrame(this.frame); this.observer.disconnect(); this.scene.traverse((object) => { if (object instanceof THREE.Mesh) { object.geometry.dispose(); const materials = Array.isArray(object.material) ? object.material : [object.material]; materials.forEach((material) => material.dispose()); } }); this.renderer.dispose(); this.renderer.domElement.remove(); }
+  dispose(): void { this.observer.disconnect(); this.scene.traverse((object) => { if (object instanceof THREE.Mesh) { object.geometry.dispose(); const materials = Array.isArray(object.material) ? object.material : [object.material]; materials.forEach((material) => material.dispose()); } }); this.renderer.dispose(); if (this.root) { this.root.style.removeProperty('background-image'); this.root.style.removeProperty('background-size'); this.root.style.removeProperty('background-repeat'); } }
 }

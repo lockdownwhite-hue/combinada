@@ -16,8 +16,8 @@ For Unique Mode, authority is:
 - The only displayed product name is **COMBINADA**.
 - Never display Unique, Única, Nova, Spike or a subtitle to players.
 - Preserve the complete current game as Base Mode at `?mode=base`.
-- Develop Unique Mode at `?mode=unique`.
-- Unique becomes the default only after every human acceptance gate in `docs/COMBINADA_UNICA.md` passes.
+- Unique Mode is the default route and remains directly available at `?mode=unique`.
+- Each seed selects ten clubs from the approved 12-club fictional catalog; official club names, crests and ratings are not Unique content.
 - Do not delete, rewrite or migrate Base Mode while building Unique Mode.
 
 ## Deterministic contract
@@ -25,7 +25,7 @@ For Unique Mode, authority is:
 - Preserve immutable truth, isolated RNG streams, seed reproduction, versioned serialization and exact Cash/Ticket ledgers.
 - Same seed plus same commands must reproduce the complete public run.
 - Renderer, audio, animation, speed, reduced motion, Bank and Shop never own, inspect or mutate truth.
-- Player selections and Crowd never alter locked truth.
+- Player selections and Public support never alter locked truth.
 - Every probability shift is public, bounded and visibly attributed.
 
 ## Stack and boundaries
@@ -38,6 +38,7 @@ For Unique Mode, authority is:
 ## Player communication
 
 - English-first, direct football language.
+- Use **Chance** for the six pips and **Public** for payout support. Public never means outcome chance.
 - Prefer icons, physical state, concise labels and visible before/after feedback.
 - Never solve comprehension by adding paragraphs.
 - Never expose Setter, Scaler, Payoff, Engine, Clause, Fold or Seal taxonomy.
@@ -52,4 +53,3 @@ For Unique Mode, authority is:
 - Do not dispatch subagents unless the user explicitly requests them.
 - Do not modify global or project Codex configuration.
 - Preserve unrelated user changes and ignored build/test output.
-

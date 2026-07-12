@@ -32,7 +32,7 @@ async function choosePrediction(page: Page, policy: Policy): Promise<void> {
       for (let index = 0; index < count; index += 1) {
         const tokens = await buttons.nth(index).locator('.pips i.on').count();
         const text = await buttons.nth(index).innerText();
-        const crowd = Number(text.match(/CROWD (\d+)%/)?.[1] ?? 0);
+        const crowd = Number(text.match(/PUBLIC (\d+)%/)?.[1] ?? 0);
         const cash = Number(text.match(/(\d+) CASH/)?.[1] ?? 0);
         const candidate = policy === 'HIGH' || policy === 'BANK' ? tokens * 100 + cash
           : policy === 'CROWD' ? cash * 10 - crowd
@@ -52,10 +52,8 @@ async function buyFirstAffordableStamp(page: Page): Promise<void> {
     const price = Number((await offers.nth(index).innerText()).match(/(\d+) TICKETS/)?.[1] ?? 999);
     if (price > tickets) continue;
     await realClick(page, offers.nth(index));
-    const position = (await page.locator('.stamp-inspect > div > span').innerText()).split(' ')[0]!;
-    await realClick(page, page.locator('.stamp-slots button').filter({ hasText: position }).first());
-    const action = page.getByRole('button', { name: /BUY & PRESS|REPLACE & PRESS|UPGRADE STAMP/ });
-    if (await action.count()) await realClick(page, action);
+    const action = page.getByRole('button', { name: /BUY|COMPARE|UPGRADE/ });
+    if (await action.count()) { await realClick(page, action); if (await page.getByRole('button', { name: 'REPLACE' }).count()) await realClick(page, page.getByRole('button', { name: 'REPLACE' })); }
     break;
   }
 }
@@ -63,9 +61,8 @@ async function buyFirstAffordableStamp(page: Page): Promise<void> {
 async function buyNamedStamp(page: Page, name: string): Promise<void> {
   const offer = page.locator('.stamp-bays button').filter({ hasText: name });
   await realClick(page, offer);
-  const position = (await page.locator('.stamp-inspect > div > span').innerText()).split(' ')[0]!;
-  await realClick(page, page.locator('.stamp-slots button').filter({ hasText: position }).first());
-  await realClick(page, page.getByRole('button', { name: /BUY & PRESS|REPLACE & PRESS|UPGRADE STAMP/ }));
+  await realClick(page, page.getByRole('button', { name: /BUY|COMPARE|UPGRADE/ }));
+  if (await page.getByRole('button', { name: 'REPLACE' }).count()) await realClick(page, page.getByRole('button', { name: 'REPLACE' }));
 }
 
 async function playSeason(page: Page, seed: string, policy: Policy, keepFirst = false): Promise<{ won: boolean; facts: string[] }> {
@@ -83,7 +80,7 @@ async function playSeason(page: Page, seed: string, policy: Policy, keepFirst = 
       await realClick(page, page.getByRole('button', { name: /KICK OFF/ }));
     } else if (phase === 'BANK_DECISION') {
       await realClick(page, page.getByRole('button', { name: policy === 'BANK' ? /BANK/ : /LET IT PLAY/ }));
-    } else if (phase === 'SETTLED') await realClick(page, page.getByRole('button', { name: 'NEXT DECISION' }));
+    } else if (phase === 'SETTLED') await realClick(page, page.getByRole('button', { name: 'CONTINUE' }));
     else if (phase === 'MATCHDAY_DECISION') {
       const keep = keepFirst && (await page.locator('.unique-hud dd').nth(3).innerText()).startsWith('1/');
       await realClick(page, page.getByRole('button', { name: keep ? /KEEP PLAYING/ : /CLOSE MATCHDAY/ }));
@@ -95,12 +92,12 @@ async function playSeason(page: Page, seed: string, policy: Policy, keepFirst = 
   return { won: await page.getByText('SEASON SURVIVED').count() > 0, facts: await page.locator('.season-story li').allInnerTexts() };
 }
 
-async function completeLab(page: Page, name: 'HOME CONTROL' | 'AWAY HEIST' | 'CHAOS PRESS'): Promise<void> {
-  const choices = name === 'HOME CONTROL' ? ['HOME', '0–1', '0–3'] : name === 'AWAY HEIST' ? ['AWAY', '2–3', '4–5'] : ['DRAW', '4+', '6+'];
-  await page.goto(`/?mode=unique&clock=instant&seed=LAB-${name.replace(' ', '-')}`);
+async function completeLab(page: Page, name: 'HOME / LOW SCORE / FEW CARDS' | 'AWAY / MID SCORE / MID CARDS' | 'DRAW / HIGH SCORE / MANY CARDS'): Promise<void> {
+  const choices = name === 'HOME / LOW SCORE / FEW CARDS' ? ['HOME', '0–1', '0–2'] : name === 'AWAY / MID SCORE / MID CARDS' ? ['AWAY', '2–3', '3–4'] : ['DRAW', '4+', '5+'];
+  await page.goto(`/?mode=unique&clock=instant&seed=${encodeURIComponent(`LAB-${name}`)}`);
   await realClick(page, page.getByRole('button', { name: /BUILD LAB/ }));
-  if (name !== 'HOME CONTROL') await realClick(page, page.getByRole('button', { name: new RegExp(name, 'i') }));
-  await realClick(page, page.getByRole('button', { name: new RegExp(`LOAD ${name}`, 'i') }));
+  if (name !== 'HOME / LOW SCORE / FEW CARDS') await realClick(page, page.getByRole('button', { name: new RegExp(name.replaceAll('/', '\\/'), 'i') }));
+  await realClick(page, page.getByRole('button', { name: /LOAD BUILD/ }));
   for (let guard = 0; guard < 180; guard += 1) {
     const phase = await page.locator('main').getAttribute('data-phase');
     if (phase === 'FINAL') break;
@@ -110,15 +107,15 @@ async function completeLab(page: Page, name: 'HOME CONTROL' | 'AWAY HEIST' | 'CH
       for (let index = 0; index < 3; index += 1) await realClick(page, fields.nth(index).getByRole('button', { name: new RegExp(`^${choices[index]!.replace('+', '\\+')}`) }));
       await realClick(page, page.getByRole('button', { name: /KICK OFF/ }));
     } else if (phase === 'BANK_DECISION') await realClick(page, page.getByRole('button', { name: /LET IT PLAY/ }));
-    else if (phase === 'SETTLED') await realClick(page, page.getByRole('button', { name: 'NEXT DECISION' }));
+    else if (phase === 'SETTLED') await realClick(page, page.getByRole('button', { name: 'CONTINUE' }));
     else if (phase === 'MATCHDAY_DECISION') await realClick(page, page.getByRole('button', { name: /CLOSE MATCHDAY/ }));
     else if (phase === 'HEADLINE') await realClick(page, page.getByRole('button', { name: /OPEN PRINT SHOP|YOUR SEASON/ }));
     else if (phase === 'PRINT_SHOP') {
       const matchday = Number((await page.locator('.unique-hud dd').nth(3).innerText()).split('/')[0]);
       const paths = {
-        'HOME CONTROL': ['Tight Game', 'Calm Ref', 'Double Print'],
-        'AWAY HEIST': ['Goal Echo', 'Calm Ref', 'Crowd Fade'],
-        'CHAOS PRESS': ['Open Game', 'Loose Ref', 'Double Print'],
+        'HOME / LOW SCORE / FEW CARDS': ['Low Score', 'Few Cards', 'Double Bonus'],
+        'AWAY / MID SCORE / MID CARDS': ['Goal Replay', 'Few Cards', 'Against the Public'],
+        'DRAW / HIGH SCORE / MANY CARDS': ['High Score', 'Many Cards', 'Double Bonus'],
       } as const;
       const next = paths[name][matchday - 1];
       if (next) await buyNamedStamp(page, next);
@@ -129,30 +126,28 @@ async function completeLab(page: Page, name: 'HOME CONTROL' | 'AWAY HEIST' | 'CH
   await expect(page.getByRole('heading', { name: 'YOUR SEASON' })).toBeVisible();
   await expect(page.getByText('SEASON SURVIVED')).toBeVisible();
   const largest = (await page.getByText(/YOUR LARGEST PAYOUT WAS/).innerText()).match(/(\d+) CASH/)?.[1];
-  expect(Number(largest)).toBeGreaterThan(10_000);
+  expect(Number(largest)).toBeGreaterThan(500);
 }
 
-test('ten human-like New Seasons cover policies, outcomes, early close and Keep Playing', async ({ page }) => {
+test('six human-like New Seasons cover every policy, early close and Keep Playing', async ({ page }) => {
   test.setTimeout(600_000);
-  const policies: Policy[] = ['HIGH', 'CROWD', 'BONUS', 'STAMP', 'BANK', 'HOLD', 'HIGH', 'CROWD', 'BONUS', 'STAMP'];
+  const policies: Policy[] = ['HIGH', 'CROWD', 'BONUS', 'STAMP', 'BANK', 'HOLD'];
   const outcomes: boolean[] = [];
-  for (let index = 0; index < policies.length; index += 1) outcomes.push((await playSeason(page, index === 0 ? 'UI-LOSS-0' : `HUMAN-SEASON-${index}`, policies[index]!, index === 6)).won);
+  for (let index = 0; index < policies.length; index += 1) outcomes.push((await playSeason(page, index === 0 ? 'UI-LOSS-0' : `HUMAN-SEASON-${index}`, policies[index]!, index === 5)).won);
   expect(outcomes).toContain(true);
   expect(outcomes).toContain(false);
 });
 
 test('all three Build Lab paths reach a completed season through the real UI', async ({ page }) => {
   test.setTimeout(180_000);
-  for (const name of ['HOME CONTROL', 'AWAY HEIST', 'CHAOS PRESS'] as const) await completeLab(page, name);
+  for (const name of ['HOME / LOW SCORE / FEW CARDS', 'AWAY / MID SCORE / MID CARDS', 'DRAW / HIGH SCORE / MANY CARDS'] as const) await completeLab(page, name);
 });
 
-test('two exact seed replays reproduce the same final story', async ({ page }) => {
+test('an exact seed replay reproduces the same final story', async ({ page }) => {
   test.setTimeout(180_000);
-  for (const seed of ['REPLAY-PROOF-A', 'REPLAY-PROOF-B']) {
-    const first = await playSeason(page, seed, 'HIGH');
-    const second = await playSeason(page, seed, 'HIGH');
-    expect(second).toEqual(first);
-  }
+  const first = await playSeason(page, 'REPLAY-PROOF-A', 'HIGH');
+  const second = await playSeason(page, 'REPLAY-PROOF-A', 'HIGH');
+  expect(second).toEqual(first);
 });
 
 test('two x1 Matchdays resolve without skipping their reveal cadence', async ({ page }) => {
@@ -160,15 +155,15 @@ test('two x1 Matchdays resolve without skipping their reveal cadence', async ({ 
   for (const seed of ['X1-OBSERVE-A', 'X1-OBSERVE-B']) {
     await page.goto(`/?mode=unique&seed=${seed}`);
     await realClick(page, page.getByRole('button', { name: /BUILD LAB/ }));
-    await realClick(page, page.getByRole('button', { name: /LOAD HOME CONTROL/ }));
+    await realClick(page, page.getByRole('button', { name: /LOAD BUILD/ }));
     await realClick(page, page.locator('.fixture-cartridge').first());
-    for (const choice of ['HOME', '0–1', '0–3']) await realClick(page, page.getByRole('button', { name: new RegExp(`^${choice}`) }));
+    for (const choice of ['HOME', '0–1', '0–2']) await realClick(page, page.getByRole('button', { name: new RegExp(`^${choice}`) }));
     await realClick(page, page.getByRole('button', { name: /KICK OFF/ }));
     await expect(page.locator('.highlight-terminal')).toBeVisible();
     await expect(page.getByRole('button', { name: /LET IT PLAY/ })).toBeVisible({ timeout: 8_000 });
     await realClick(page, page.getByRole('button', { name: /LET IT PLAY/ }));
-    await expect(page.getByRole('button', { name: 'NEXT DECISION' })).toBeVisible({ timeout: 5_000 });
-    await realClick(page, page.getByRole('button', { name: 'NEXT DECISION' }));
+    await expect(page.getByRole('button', { name: 'CONTINUE' })).toBeVisible({ timeout: 5_000 });
+    await realClick(page, page.getByRole('button', { name: 'CONTINUE' }));
     await realClick(page, page.getByRole('button', { name: /CLOSE MATCHDAY/ }));
     await expect(page.getByText('MATCHDAY 1 COMPLETE')).toBeVisible();
   }

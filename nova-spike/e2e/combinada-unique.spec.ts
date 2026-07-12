@@ -38,14 +38,14 @@ async function chooseTicket(page: Page, result: string, goals: string, cards: st
 
 async function completeHomeControlMatchday(page: Page, matchday: number): Promise<void> {
   await chooseFixture(page);
-  await chooseTicket(page, 'HOME', '0–1', '0–3');
+  await chooseTicket(page, 'HOME', '0–1', '0–2');
   await clickCenter(page, page.getByRole('button', { name: /KICK OFF/ }));
   await expect(page.getByRole('button', { name: /LET IT PLAY/ })).toBeVisible();
   await clickCenter(page, page.getByRole('button', { name: /LET IT PLAY/ }));
-  await expect(page.getByRole('button', { name: 'NEXT DECISION' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'CONTINUE' })).toBeVisible();
   if (matchday === 1) await page.screenshot({ path: `${RELEASE_ARTIFACTS}/perfect-ticket.png` });
   if (matchday === 4) await page.screenshot({ path: `${RELEASE_ARTIFACTS}/build-lab.png` });
-  await clickCenter(page, page.getByRole('button', { name: 'NEXT DECISION' }));
+  await clickCenter(page, page.getByRole('button', { name: 'CONTINUE' }));
   await expect(page.getByRole('button', { name: /CLOSE MATCHDAY/ })).toBeVisible();
   await clickCenter(page, page.getByRole('button', { name: /CLOSE MATCHDAY/ }));
   await expect(page.getByText(new RegExp(`MATCHDAY ${matchday} COMPLETE`))).toBeVisible();
@@ -54,15 +54,14 @@ async function completeHomeControlMatchday(page: Page, matchday: number): Promis
   if (matchday < 6) {
     await expect(page.locator('.stamp-bays button')).toHaveCount(5);
     if (matchday === 1) { await page.screenshot({ path: `${ARTIFACTS}/print-shop.png` }); await page.screenshot({ path: `${RELEASE_ARTIFACTS}/print-shop.png` }); }
-    const planned = matchday === 1 ? { offer: /Tight Game/, slot: /GOALS EMPTY/ }
-      : matchday === 2 ? { offer: /Calm Ref/, slot: /CARDS EMPTY/ }
-        : matchday === 3 ? { offer: /Double Print/, slot: /SPECIAL EMPTY/ }
+    const planned = matchday === 1 ? { offer: /Low Score/ }
+      : matchday === 2 ? { offer: /Few Cards/ }
+        : matchday === 3 ? { offer: /Double Bonus/ }
           : null;
     if (planned) {
       await clickCenter(page, page.locator('.stamp-bays button').filter({ hasText: planned.offer }));
       await page.mouse.move(10, 10);
-      await clickCenter(page, page.getByRole('button', { name: planned.slot }));
-      await clickCenter(page, page.getByRole('button', { name: /BUY & PRESS|REPLACE & PRESS|UPGRADE STAMP/ }));
+      await clickCenter(page, page.getByRole('button', { name: /BUY|UPGRADE|COMPARE/ }));
     }
     await clickCenter(page, page.getByRole('button', { name: 'LEAVE SHOP' }));
   }
@@ -75,7 +74,7 @@ test.beforeEach(async ({ page }) => {
   await expect(page.getByTestId('unique-run-select')).toBeVisible();
 });
 
-test('Unique start, fixture choice, Model/Crowd and all nine predictions use real pointers', async ({ page }) => {
+test('Unique start, fixture choice, Chance/Public and all nine predictions use real pointers', async ({ page }) => {
   await page.screenshot({ path: `${ARTIFACTS}/run-select.png` });
   await page.screenshot({ path: `${RELEASE_ARTIFACTS}/start.png` });
   await clickCenter(page, page.getByRole('button', { name: /NEW SEASON/ }));
@@ -93,7 +92,7 @@ test('Unique start, fixture choice, Model/Crowd and all nine predictions use rea
   await page.screenshot({ path: `${ARTIFACTS}/selected-fixture.png` });
   await page.screenshot({ path: `${ARTIFACTS}/model-vs-crowd.png` });
   await page.screenshot({ path: `${RELEASE_ARTIFACTS}/model-crowd-decision.png` });
-  await chooseTicket(page, 'HOME', '2–3', '6+');
+  await chooseTicket(page, 'HOME', '2–3', '5+');
   await expect(page.getByRole('button', { name: /KICK OFF/ })).toBeEnabled();
   await page.screenshot({ path: `${ARTIFACTS}/stamped-ticket.png` });
   await page.screenshot({ path: `${RELEASE_ARTIFACTS}/stamped-ticket.png` });
@@ -102,11 +101,11 @@ test('Unique start, fixture choice, Model/Crowd and all nine predictions use rea
 test('Home Control Build Lab completes six Matchdays, Shops, headlines and story', async ({ page }) => {
   test.setTimeout(60_000);
   await clickCenter(page, page.getByRole('button', { name: /BUILD LAB/ }));
-  await clickCenter(page, page.getByRole('button', { name: /LOAD HOME CONTROL/ }));
+  await clickCenter(page, page.getByRole('button', { name: /LOAD BUILD/ }));
   for (let matchday = 1; matchday <= 6; matchday += 1) await completeHomeControlMatchday(page, matchday);
   await expect(page.getByRole('heading', { name: 'YOUR SEASON' })).toBeVisible();
   await expect(page.locator('.season-story li')).toHaveCount(5);
-  await expect(page.getByText(/YOUR BEST READ.+% CROWD/)).toBeVisible();
+  await expect(page.getByText(/YOUR BEST READ.+% PUBLIC/)).toBeVisible();
   await page.screenshot({ path: `${ARTIFACTS}/build-lab-broken.png` });
   await page.screenshot({ path: `${ARTIFACTS}/run-story-win.png` });
   await page.screenshot({ path: `${RELEASE_ARTIFACTS}/season-story.png` });
@@ -116,26 +115,26 @@ test('Home Control Build Lab completes six Matchdays, Shops, headlines and story
 
 test('Bank decision exposes unresolved Cards and Base Mode remains launchable', async ({ page }) => {
   await clickCenter(page, page.getByRole('button', { name: /BUILD LAB/ }));
-  await clickCenter(page, page.getByRole('button', { name: /LOAD HOME CONTROL/ }));
-  await chooseFixture(page); await chooseTicket(page, 'HOME', '0–1', '0–3');
+  await clickCenter(page, page.getByRole('button', { name: /LOAD BUILD/ }));
+  await chooseFixture(page); await chooseTicket(page, 'HOME', '0–1', '0–2');
   await clickCenter(page, page.getByRole('button', { name: /KICK OFF/ }));
-  await expect(page.getByText('CARDS STILL UNRESOLVED')).toBeVisible();
-  await expect(page.getByText(/MODEL TOKENS/)).toBeVisible();
+  await expect(page.getByText('CARDS UNRESOLVED')).toBeVisible();
+  await expect(page.locator('.resolved-lines .risk')).toContainText(/CHANCE \d\/6/);
   await page.screenshot({ path: `${ARTIFACTS}/bank-decision.png` });
   await page.screenshot({ path: `${RELEASE_ARTIFACTS}/bank.png` });
   await clickCenter(page, page.getByRole('button', { name: /BANK/ }));
-  await expect(page.getByText(/TICKET PAID/)).toBeVisible();
+  await expect(page.getByText(/BANKED \d+ CASH · CARDS NOT PLAYED/)).toBeVisible();
   await page.goto('/?mode=base&clock=instant&seed=BASE-REGRESSION');
   await expect(page.getByRole('heading', { name: 'COMBINADA' })).toBeVisible();
   await expect(page.getByRole('button', { name: /NEW RANDOM RUN/ })).toBeVisible();
 });
 
-test('all Build Lab cartridges load their defining Stamp and no Base-only systems appear', async ({ page }) => {
-  for (const [name, stamp] of [['HOME CONTROL', 'Home Ink'], ['AWAY HEIST', 'Away Ink'], ['CHAOS PRESS', 'Draw Ink']] as const) {
+test('all Build Lab recipes load their defining Stamp and no Base-only systems appear', async ({ page }) => {
+  for (const [name, stamp] of [['HOME / LOW SCORE / FEW CARDS', 'Home Bias'], ['AWAY / MID SCORE / MID CARDS', 'Away Bias'], ['DRAW / HIGH SCORE / MANY CARDS', 'Draw Bias']] as const) {
     await page.goto(URL); await clickCenter(page, page.getByRole('button', { name: /BUILD LAB/ }));
     const cartridge = page.getByRole('button', { name: new RegExp(name, 'i') });
-    if (name !== 'HOME CONTROL') await clickCenter(page, cartridge);
-    await clickCenter(page, page.getByRole('button', { name: new RegExp(`LOAD ${name}`, 'i') }));
+    if (name !== 'HOME / LOW SCORE / FEW CARDS') await clickCenter(page, cartridge);
+    await clickCenter(page, page.getByRole('button', { name: /LOAD BUILD/ }));
     await expect(page.getByText(stamp, { exact: true })).toBeVisible();
     await expect(page.getByText(/CHARM|PARLAY LINES|RESERVE|MOMENTUM|BOOKIE CALL/i)).toHaveCount(0);
   }
@@ -169,7 +168,7 @@ test('a deterministic Random season reaches a specific loss story', async ({ pag
       }
       await clickCenter(page, page.getByRole('button', { name: /KICK OFF/ }));
     } else if (phase === 'BANK_DECISION') await clickCenter(page, page.getByRole('button', { name: /LET IT PLAY/ }));
-    else if (phase === 'SETTLED') await clickCenter(page, page.getByRole('button', { name: 'NEXT DECISION' }));
+    else if (phase === 'SETTLED') await clickCenter(page, page.getByRole('button', { name: 'CONTINUE' }));
     else if (phase === 'MATCHDAY_DECISION') await clickCenter(page, page.getByRole('button', { name: /KEEP PLAYING/ }));
     else if (phase === 'HEADLINE') {
       const season = page.getByRole('button', { name: 'YOUR SEASON' });
@@ -182,25 +181,21 @@ test('a deterministic Random season reaches a specific loss story', async ({ pag
   await page.screenshot({ path: `${ARTIFACTS}/run-story-loss.png` });
 });
 
-test('a selected Shop Stamp is pressed through its physical ticket slot', async ({ page }) => {
+test('a selected Shop Stamp installs automatically into an empty ticket position', async ({ page }) => {
   await clickCenter(page, page.getByRole('button', { name: /BUILD LAB/ }));
-  await clickCenter(page, page.getByRole('button', { name: /LOAD HOME CONTROL/ }));
+  await clickCenter(page, page.getByRole('button', { name: /LOAD BUILD/ }));
   await chooseFixture(page);
-  await chooseTicket(page, 'HOME', '0–1', '0–3');
+  await chooseTicket(page, 'HOME', '0–1', '0–2');
   await clickCenter(page, page.getByRole('button', { name: /KICK OFF/ }));
   await clickCenter(page, page.getByRole('button', { name: /LET IT PLAY/ }));
-  await clickCenter(page, page.getByRole('button', { name: 'NEXT DECISION' }));
+  await clickCenter(page, page.getByRole('button', { name: 'CONTINUE' }));
   await clickCenter(page, page.getByRole('button', { name: /CLOSE MATCHDAY/ }));
   await clickCenter(page, page.getByRole('button', { name: 'OPEN PRINT SHOP' }));
 
-  await clickCenter(page, page.getByRole('button', { name: /Tight Game 2 TICKETS/ }));
-  const goalsSlot = page.getByRole('button', { name: /GOALS EMPTY/ });
-  await expect(goalsSlot).toBeEnabled();
-  await clickCenter(page, goalsSlot);
-  await expect(page.getByText('GOALS SLOT READY')).toBeVisible();
-  await clickCenter(page, page.getByRole('button', { name: 'BUY & PRESS' }));
-  await expect(page.getByText(/STAMP PRESSED · TIGHT GAME/i)).toBeVisible();
-  await expect(page.getByRole('button', { name: /GOALS Tight Game LV 1/ })).toBeVisible();
+  await clickCenter(page, page.locator('.stamp-bays button').filter({ hasText: 'Low Score' }));
+  await clickCenter(page, page.getByRole('button', { name: 'BUY' }));
+  await expect(page.getByText(/STAMP PRESSED · LOW SCORE/i)).toBeVisible();
+  await expect(page.getByRole('button', { name: /GOALS Low Score LEVEL 1/ })).toBeVisible();
 });
 
 test('Unique is the default route while Base remains an explicit regression route', async ({ page }) => {
