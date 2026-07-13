@@ -4,7 +4,11 @@ This package is isolated from the parent project and legacy runtimes. New game c
 
 ## Sole design authority
 
-`docs/COMBINADA_DIRECTION_V2.md` is the only active product and gameplay authority. The superseded reboot documents and earlier Nova/Pizarra documents are historical reference only and must not drive implementation.
+Combinada Unique 0.2 is the current product authority. For Unique, `AGENTS.override.md` and `docs/COMBINADA_UNICA.md` override the Base documents below. Unique remains the default route and Base remains preserved at `?mode=base`.
+
+Current Unique copy, Fixture Bonus recipes and tuning, Stamp behavior, Shop weighting and audit results are provisional product evidence, not immutable contracts. Human play evidence overrides older exact-copy and fixed-recipe tests. During the Fun Engine task, the current Three.js presentation is frozen and Tauri packaging must wait for human gameplay approval.
+
+`docs/COMBINADA_DIRECTION_V2.md` remains the Base authority. The superseded reboot documents and earlier Nova/Pizarra documents are historical reference only and must not drive Unique implementation.
 
 `docs/COMBINADA_HUMAN_PLAYTEST_RESPONSE.md` is the narrow active override for Charm readability, starter discovery, risk rewards, Safe Run communication, and Charm Shop/Bookie Call separation; it does not replace the core game or architecture.
 

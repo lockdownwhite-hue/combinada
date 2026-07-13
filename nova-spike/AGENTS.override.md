@@ -1,4 +1,4 @@
-# AGENTS.override.md — COMBINADA UNIQUE
+# AGENTS.override.md — COMBINADA UNIQUE 0.2
 
 ## Authority
 
@@ -6,19 +6,28 @@ For Unique Mode, authority is:
 
 1. Latest direct user instruction.
 2. This override.
-3. `docs/COMBINADA_UNICA.md` — sole product authority.
+3. `docs/COMBINADA_UNICA.md` — sole product authority for Unique 0.2.
 4. `docs/COMBINADA_UNICA_PLAN.md` — implementation order only.
 
 `COMBINADA_DIRECTION_V2.md`, Clover adaptation, Charm, visual-release, UX and all earlier reports describe Base Mode or implementation history only. Never use them as requirements or gap-fillers for Unique Mode.
 
 ## Product and routes
 
+- Combinada Unique 0.2 is the current product authority.
 - The only displayed product name is **COMBINADA**.
 - Never display Unique, Única, Nova, Spike or a subtitle to players.
 - Preserve the complete current game as Base Mode at `?mode=base`.
 - Unique Mode is the default route and remains directly available at `?mode=unique`.
 - Each seed selects ten clubs from the approved 12-club fictional catalog; official club names, crests and ratings are not Unique content.
 - Do not delete, rewrite or migrate Base Mode while building Unique Mode.
+- Current copy, Fixture Bonus tuning, Stamp behavior, Shop weighting and audits are provisional rather than immutable product contracts.
+- Human play evidence overrides old tests that freeze provisional copy or exact recipes.
+
+## Fun Engine freeze
+
+- The current Three.js presentation, booth geometry, crest art, palette, fonts and global layout architecture are frozen during the 0.2 Fun Engine task.
+- Small semantic UI changes may expose mechanics, counters, consequences and upgrade previews.
+- Do not run or change Tauri packaging, installers or desktop smoke until human gameplay approval.
 
 ## Deterministic contract
 

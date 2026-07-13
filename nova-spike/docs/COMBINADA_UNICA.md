@@ -1,6 +1,6 @@
 # COMBINADA — Unique Product Authority
 
-Status: implemented v0.1 authority.
+Status: Unique 0.2 Fun Engine authority.
 Displayed name: **COMBINADA**.
 Default route: `/` or `?mode=unique`.
 Preserved comparison route: `?mode=base`.
@@ -53,9 +53,9 @@ Each club has bounded power, attack, defense, discipline, popularity, home advan
 1. Read the table, form, pressure and headline.
 2. Choose one of three unplayed fixtures.
 3. Read up to two direct matchup consequences.
-4. Compare Chance, Public support and payout for all nine options.
+4. Compare Chance and payout for all nine options; inspect Public only when it materially changes value.
 5. Select Result, Goals and Total Cards.
-6. Read the exact Perfect Bonus recipe and current build.
+6. Read the fixture-specific Bonus recipe, Ticket Multiplier and current build.
 7. Press `KICK OFF`.
 8. Watch Result, Goals and Cards reveal in order.
 9. If Result and Goals hit, choose Bank or Let It Play with exact outcomes shown.
@@ -74,11 +74,11 @@ Each market always contains six Chance pips.
 
 Player-facing rules:
 
-- `PIPS = CHANCE`.
-- `PUBLIC = PAYOUT ONLY`.
+- Filled pips are Chance; every selectable outcome retains at least one pip.
 - `PAYS N CASH` is the exact base value of that pick.
-- Strong matchups may reach 5/6, but every market preserves a one-pip upset.
+- Strong matchups use bounded six-pip allocations such as 4/1/1; no selectable outcome reaches zero.
 - Public shares total 100% per market and never change Chance or truth.
+- Ordinary choices omit Public percentage. A payout shift of at least 2 Cash shows `UNDERBACKED +N` or `OVERBACKED −N`; exact Public belongs in Help, focus/details and Against Public inspection.
 - No Model, Crowd, token, EV, safe, best or recommended language appears.
 
 ## 6. Truth and fairness boundary
@@ -92,26 +92,21 @@ Player-facing rules:
 
 Fixture offers, truth, auto-results, Public, Shop and flavor use isolated seeded streams. Bank and rerolls do not consume or alter outcome RNG. Stamps never rewrite a score or winner after lock.
 
-## 7. The physical ticket
+## 7. Fixture Bonus and the physical ticket
 
 The right-side ticket remains visible through selection, reveal, Bank, settlement and Shop. It shows:
 
 - full fictional club names;
 - Result, Goals and Total Cards picks;
 - `BANK OPENS IF RESULT + GOALS HIT`;
-- the closest compatible Perfect Bonus and 0/3–3/3 progress;
+- one deterministic Fixture Bonus and 0/3–3/3 progress;
+- one visible per-Play Ticket Multiplier beginning at ×1.0 plus Accumulator;
 - Result, Goals, Cards and Special Stamp positions;
 - plain-language `YOUR BUILD` lines.
 
-Perfect Bonuses apply only to a perfect three-pick ticket:
+Each fixture receives one deterministic Result/Goals/Cards recipe before Stamps apply. Generation enumerates all 27 combinations, scores trait/context expression, avoids the trivial three highest-pip line, prefers variation from the previous fixture and selects from the best candidates with an isolated RNG stream. Pre-Stamp combined Chance sets the multiplier: at least 18% ×1.5, 10–17.99% ×2, 5–9.99% ×3, below 5% ×5.
 
-| Recipe | Multiplier |
-|---|---:|
-| Home + 0–1 Goals + 0–2 Cards | ×1.75 |
-| Away + 0–1/2–3 Goals + 0–2/3–4 Cards | ×3 |
-| Draw + 4+ Goals + 5+ Cards | ×6 |
-
-A completed Perfect Bonus grants two Tickets. Only the strongest compatible recipe applies.
+Only a perfect ticket matching that exact recipe receives the Fixture Bonus. Stamps can improve its public Chance but never its locked truth. Final perfect payout is `(HIT VALUES ×3) × FIXTURE BONUS × TICKET MULTIPLIER + DIRECT STAMP CASH`, using centralized basis-point arithmetic and one rounding step. Partial tickets receive hit values and direct effects only. Bank excludes unresolved Fixture Bonus value.
 
 ## 8. Bank and settlement
 
@@ -132,20 +127,22 @@ Settlement always shows final score, total goals, total cards and one direct exp
 - `BANK SKIPPED · RESULT MISSED`;
 - `BANK SKIPPED · GOALS MISSED`.
 
-## 9. Stamps and Print Shop
+## 9. Stamp engines and Print Shop
 
 The ticket has one position for Result, Goals, Cards and Special. Buying into an empty position installs automatically. A duplicate upgrades in place. A different Stamp in an occupied position opens an explicit current/new comparison before replacement.
 
-Visible catalog:
+All Stamps have levels 1–3, exact current/next rules, serialized runtime counters and named trigger telemetry. Visible catalog:
 
 | Position | Stamps |
 |---|---|
-| Result | Home Bias, Draw Bias, Away Bias |
+| Result | Home Bias, Draw Pot, Away Streak |
 | Goals | Low Score, High Score, Goal Replay |
-| Cards | Few Cards, Many Cards, Card Bonus |
-| Special | Against the Public, Refund, Safety Net, Double Bonus, Early Close, Popular Pick |
+| Cards | Few Cards, Many Cards, Final Whistle |
+| Special | Refund, Safety Net, Double Bonus, Against the Public, Accumulator, Early Close |
 
-Each offer shows object, name, rarity, Ticket price and one direct sentence. Five deterministic offers appear. Owned build tags influence the pool while at least one outside-path offer preserves discovery. Reroll costs Cash and does not alter outcome RNG.
+Each offer shows object, name, rarity, Ticket price and exact current/next rule. Five deterministic and distinct offers fill connection, eligible duplicate upgrade, economy/protection, random and outside-build needs without exposing those categories. No Shop may collapse into one predetermined recipe. Duplicates show `UPGRADE AVAILABLE`, an exact `LV1 → LV2` preview and a distinct upgrade event.
+
+Fixture offers are also build-aware: strongest equipped-Stamp fit, highest Fixture Bonus ceiling and strongest underbacked opportunity are selected and deduplicated. With no Stamps, offers favor different Result targets and risk tiers rather than a simple shuffle.
 
 ## 10. Build Lab
 
@@ -157,16 +154,18 @@ Build Lab is scripted, reproducible and excluded from records:
 
 The ticket visibly progresses through `FIRST STAMP`, `TICKET TAKES SHAPE`, `PERFECT BONUS READY` and `BROKEN TICKET`. Broken payouts use bounded, visible arithmetic; hidden ×10/×100 multipliers are forbidden.
 
-## 11. League consequences and story
+## 11. League consequences, Final Matchday and story
 
-Closing a Matchday resolves every unplayed fixture, updates all ten selected table rows and shows:
+The default table shows only position, full club name, form and points. Fixture cards show direct form/pressure Chance changes rather than permanent tiny analytics. Closing a Matchday resolves every unplayed fixture, updates all ten selected table rows and shows:
 
 - the last played score and cards;
 - up to three position movements;
 - one full-name headline;
 - a short next-fixture consequence when relevant.
 
-`YOUR SEASON` selects five seed-specific facts: champion, best low-Public read, most-used pick, largest payout and defining Stamp. It includes the seed, `RUN IT BACK` and `RUN SELECT`.
+Progress reads `1 · 2 · 3 · 4 · 5 · FINAL`. Matchday 6 is announced as `FINAL MATCHDAY`; after target payment the game shows the final table, champion, strongest ticket, defining Stamp, largest cascade and season story.
+
+Story facts use recorded contribution: Cash and trigger count per Stamp, stores consumed, Fixture Bonuses completed and club-specific Result reads/failures. Defining Stamp is the highest real contributor; Nemesis is the club involved in the most failed Result picks. History stores the specific Fixture Bonus recipe/ID.
 
 ## 12. Presentation and accessibility
 
@@ -186,4 +185,4 @@ Unique excludes Base Charms, rack, Fusion, Reserve, Momentum, Bookie Calls, old 
 
 ## 14. Acceptance evidence
 
-Acceptance requires semantic Playwright routes, deterministic core tests, bounded policy audit, exactly twelve reviewed 1600×900 screenshots, production build, Tauri packaging and real EXE smoke. The current evidence and findings are recorded in `docs/COMBINADA_UNICA_HUMAN_GAMEPLAY_REPORT.md`.
+Unique 0.2 acceptance requires deterministic core tests, a maximum 180-run policy audit, production browser build and one focused browser smoke. Three.js and Tauri packaging are frozen pending human gameplay approval. Findings belong in `docs/COMBINADA_UNICA_V02_FUN_ENGINE_REPORT.md`.
