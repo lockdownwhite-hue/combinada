@@ -28,6 +28,7 @@ function moveOne(bag: ReelBag, target: OutcomeId, cause: string, allowZero = fal
   const clone = (outcome: ReelOutcome): ReelOutcome => ({ ...outcome, changes: [...outcome.changes] });
   const outcomes: [ReelOutcome, ReelOutcome, ReelOutcome] = [clone(bag.outcomes[0]), clone(bag.outcomes[1]), clone(bag.outcomes[2])];
   const targetIndex = outcomes.findIndex((outcome) => outcome.id === target);
+  if (targetIndex >= 0 && outcomes[targetIndex]!.tokens >= 4) return bag;
   const floor = allowZero ? 0 : 1;
   const source = outcomes
     .map((outcome, index) => ({ index, tokens: outcome.tokens }))
@@ -52,8 +53,8 @@ export function generateUniqueBags(home: FictionalClub, away: FictionalClub): Un
   const homeRating = home.power * .5 + home.attack * .2 + home.defense * .3 + home.homeAdvantage;
   const awayRating = away.power * .5 + away.attack * .2 + away.defense * .3;
   const difference = homeRating - awayRating;
-  const resultTokens: [number, number, number] = difference >= 18 ? [5, 0, 1] : difference >= 8 ? [3, 2, 1]
-    : difference <= -18 ? [1, 0, 5] : difference <= -8 ? [1, 2, 3] : [2, 2, 2];
+  const resultTokens: [number, number, number] = difference >= 18 ? [4, 1, 1] : difference >= 8 ? [3, 2, 1]
+    : difference <= -18 ? [1, 1, 4] : difference <= -8 ? [1, 2, 3] : [2, 2, 2];
   const scoring = home.attack + away.attack - home.defense - away.defense;
   const goalTokens: [number, number, number] = scoring >= 22 ? [1, 2, 3] : scoring <= -16 ? [3, 2, 1] : [1, 4, 1];
   const cardHeat = 200 - home.discipline - away.discipline;
@@ -62,8 +63,8 @@ export function generateUniqueBags(home: FictionalClub, away: FictionalClub): Un
   let goals = makeBag('GOALS', ['GOALS_0_1', 'GOALS_2_3', 'GOALS_4_PLUS'], goalTokens);
   let cards = makeBag('CARDS', ['CARDS_0_3', 'CARDS_4_5', 'CARDS_6_PLUS'], cardTokens);
   const changes: string[] = [];
-  if (difference >= 18) changes.push('POWER GAP: HOME CHANCE 4/6 → 5/6 · DRAW 1/6 → 0/6');
-  else if (difference <= -18) changes.push('POWER GAP: AWAY CHANCE 4/6 → 5/6 · DRAW 1/6 → 0/6');
+  if (difference >= 18) changes.push('POWER GAP: HOME CHANCE 4/6 · DRAW AND AWAY STAY 1/6');
+  else if (difference <= -18) changes.push('POWER GAP: AWAY CHANCE 4/6 · HOME AND DRAW STAY 1/6');
 
   const move = (bag: ReelBag, target: OutcomeId, label: string): ReelBag => {
     const before = bag.outcomes.find((outcome) => outcome.id === target)!.tokens;

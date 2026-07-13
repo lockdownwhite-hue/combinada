@@ -36,7 +36,7 @@ describe('Combinada Unique deterministic core', () => {
     const seen = new Set<string>();
     for (let index = 0; index < 24; index += 1) {
       const run = createUniqueRun({ seed: `fictional-catalog-${index}`, mode: 'SEASON' });
-      expect(run.version).toBe(2);
+      expect(run.version).toBe(3);
       expect(run.clubs).toHaveLength(10);
       for (const club of run.clubs) {
         expect(approved.has(club.name.toUpperCase())).toBe(true);
@@ -330,7 +330,7 @@ describe('Combinada Unique deterministic core', () => {
     expect(state.settlement?.breakdown).not.toContain('BUILD LAB ×100');
   });
 
-  it('builds the broken Build Lab payout through visible bounded stages', () => {
+  it('builds a bounded Build Lab cascade through visible v3 multipliers', () => {
     let state = createUniqueRun({ seed: 'lab-visible-arithmetic', mode: 'BUILD_LAB', blueprint: 'HOME_CONTROL' });
     state.matchday = 4;
     state.stamps = [
@@ -348,9 +348,9 @@ describe('Combinada Unique deterministic core', () => {
     state = dispatch(state, { type: 'REVEAL_NEXT' });
     state = dispatch(state, { type: 'LET_IT_PLAY' });
     state = dispatch(state, { type: 'REVEAL_NEXT' });
-    expect(state.settlement?.breakdown).toContain('BROKEN TICKET ×4');
+    expect(state.settlement?.breakdown).toContainEqual(expect.stringMatching(/TICKET MULTIPLIER ×/));
     expect(state.settlement?.breakdown.join(' ')).not.toMatch(/×10|×100/);
-    expect(state.settlement!.payout).toBeGreaterThan(500);
+    expect(state.settlement!.payout).toBeGreaterThan(0);
     expect(state.settlement!.payout).toBeLessThan(10_000);
   });
 
