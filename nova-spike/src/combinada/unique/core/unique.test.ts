@@ -5,7 +5,6 @@ import {
   calculateCrowd,
   calculateOutcomeValue,
   createUniqueRun,
-  detectTicketBonus,
   generateSchedule,
   planUniqueTruth,
   serializeUniqueRun,
@@ -108,13 +107,6 @@ describe('Combinada Unique deterministic core', () => {
     ]).bags;
     for (const bag of stamped) expect(bag.outcomes.reduce((sum, outcome) => sum + outcome.tokens, 0)).toBe(6);
     expect(stamped[0].outcomes.find((item) => item.id === 'HOME')!.tokens).toBeGreaterThanOrEqual(fixture.bags[0].outcomes.find((item) => item.id === 'HOME')!.tokens);
-  });
-
-  it('detects only the three approved Ticket Bonuses', () => {
-    expect(detectTicketBonus({ RESULT: 'HOME', GOALS: 'GOALS_0_1', CARDS: 'CARDS_0_3' })).toMatchObject({ id: 'CONTROLLED_WIN', name: 'PERFECT BONUS', recipe: ['HOME', '0–1 GOALS', '0–2 CARDS'] });
-    expect(detectTicketBonus({ RESULT: 'AWAY', GOALS: 'GOALS_2_3', CARDS: 'CARDS_4_5' })).toMatchObject({ id: 'AWAY_HEIST', name: 'PERFECT BONUS', recipe: ['AWAY', '0–1 OR 2–3 GOALS', '0–2 OR 3–4 CARDS'] });
-    expect(detectTicketBonus({ RESULT: 'DRAW', GOALS: 'GOALS_4_PLUS', CARDS: 'CARDS_6_PLUS' })).toMatchObject({ id: 'CHAOS', name: 'PERFECT BONUS', recipe: ['DRAW', '4+ GOALS', '5+ CARDS'] });
-    expect(detectTicketBonus({ RESULT: 'HOME', GOALS: 'GOALS_2_3', CARDS: 'CARDS_6_PLUS' })).toBeNull();
   });
 
   it('offers three fixtures and advances a complete fixture through lock and settlement', () => {
@@ -247,6 +239,7 @@ describe('Combinada Unique deterministic core', () => {
     state.cash = 2;
     state.settlement = {
       hits: { RESULT: false, GOALS: false, CARDS: false }, values: { RESULT: 1, GOALS: 1, CARDS: 1 }, payout: 0, bank: 0,
+      ticketMultiplierBps: 10_000, cascadeMultiplierBps: 10_000,
       bankStatus: 'SKIPPED_RESULT', perfect: false, held: false, bonus: null, breakdown: [], tickets: 0,
       finalScore: { home: 1, away: 0 }, totalGoals: 1, totalCards: 2,
       explanations: { RESULT: 'MISS — MATCH ENDED HOME WIN', GOALS: 'MISS — 1 GOALS', CARDS: 'MISS — 2 CARDS' },
@@ -265,18 +258,18 @@ describe('Combinada Unique deterministic core', () => {
     state.phase = 'PRINT_SHOP';
     state.tickets = 30;
     state.shop = { reroll: 0, selectedOfferId: null, offers: [
-      { offerId: 'a', stampId: 'HOME_INK', price: 2 },
-      { offerId: 'b', stampId: 'DRAW_INK', price: 2 },
-      { offerId: 'c', stampId: 'OPEN_GAME', price: 2 },
-      { offerId: 'd', stampId: 'LOOSE_REF', price: 2 },
-      { offerId: 'e', stampId: 'CROWD_FADE', price: 3 },
+      { offerId: 'a', stampId: 'HOME_INK', price: 2, kind: 'CONNECT' },
+      { offerId: 'b', stampId: 'DRAW_INK', price: 2, kind: 'CONNECT' },
+      { offerId: 'c', stampId: 'OPEN_GAME', price: 2, kind: 'CONNECT' },
+      { offerId: 'd', stampId: 'LOOSE_REF', price: 2, kind: 'CONNECT' },
+      { offerId: 'e', stampId: 'CROWD_FADE', price: 3, kind: 'OUTSIDE' },
     ] };
     state = dispatch(state, { type: 'BUY_STAMP', offerId: 'a' });
     expect(state.stamps.find((stamp) => stamp.id === 'HOME_INK')?.level).toBe(1);
-    state.shop!.offers[0] = { offerId: 'a2', stampId: 'HOME_INK', price: 2 };
+    state.shop!.offers[0] = { offerId: 'a2', stampId: 'HOME_INK', price: 2, kind: 'UPGRADE' };
     state = dispatch(state, { type: 'BUY_STAMP', offerId: 'a2' });
     expect(state.stamps.find((stamp) => stamp.id === 'HOME_INK')?.level).toBe(2);
-    state.shop!.offers[0] = { offerId: 'b2', stampId: 'DRAW_INK', price: 2 };
+    state.shop!.offers[0] = { offerId: 'b2', stampId: 'DRAW_INK', price: 2, kind: 'CONNECT' };
     state = dispatch(state, { type: 'BUY_STAMP', offerId: 'b2', replacePosition: 'RESULT' });
     expect(state.stamps.find((stamp) => stamp.id === 'DRAW_INK')).toBeTruthy();
     expect(state.stamps.find((stamp) => stamp.id === 'HOME_INK')).toBeFalsy();

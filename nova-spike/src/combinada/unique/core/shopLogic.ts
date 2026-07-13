@@ -52,7 +52,9 @@ export function selectFixtureOffers(input: { seed: string; matchday: number; pla
   } else {
     add(sortBy((candidate) => candidate.bonusCeiling)[0]);
     add(sortBy((candidate) => candidate.valueScore).find((candidate) => candidate.resultTarget !== selected[0]?.resultTarget));
-    add(sortBy((candidate) => candidate.fitScore).find((candidate) => !selected.some((item) => item.resultTarget === candidate.resultTarget) || !selected.some((item) => item.riskTier === candidate.riskTier)));
+    const ordered = sortBy((candidate) => candidate.fitScore);
+    add(ordered.find((candidate) => !selected.some((item) => item.resultTarget === candidate.resultTarget) && !selected.some((item) => item.riskTier === candidate.riskTier))
+      ?? ordered.find((candidate) => !selected.some((item) => item.resultTarget === candidate.resultTarget) || !selected.some((item) => item.riskTier === candidate.riskTier)));
   }
   for (const candidate of sortBy((entry) => entry.fitScore + entry.bonusCeiling + entry.valueScore)) { add(candidate); if (selected.length === 3) break; }
   return selected.slice(0, 3).map((candidate) => candidate.id);

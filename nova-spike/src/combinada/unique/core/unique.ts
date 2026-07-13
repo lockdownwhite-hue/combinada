@@ -9,8 +9,6 @@ import { generateShopOffers, selectFixtureOffers, type ShopOfferKind } from './s
 import { buildStoryStats, createStoryStats, recordClubResult, type StoryStats } from './storyStats';
 export { STAMPS, STAMP_BY_ID, summarizeBuild } from './stamps';
 export type { StampDefinition, StampId, StampInstance, StampPosition, StampRarity } from './stamps';
-export { detectTicketBonus, ticketBonusProgress, TICKET_BONUSES } from './ticketBonuses';
-export type { TicketBonus, TicketBonusId, TicketBonusProgress } from './ticketBonuses';
 
 export const UNIQUE_VERSION = 3;
 export const UNIQUE_TARGETS = [7, 9, 11, 18, 28, 42] as const;
@@ -57,6 +55,7 @@ export interface UniqueHistoryEntry {
   readonly fixtureId: string; readonly homeId: string; readonly awayId: string; readonly matchday: number; readonly play: number;
   readonly selections: Record<ReelId, OutcomeId>; readonly truth: MatchTruth; readonly hits: Record<ReelId, boolean>;
   readonly payout: number; readonly fixtureBonusId: string; readonly fixtureBonusRecipe: readonly [OutcomeId, OutcomeId, OutcomeId]; readonly fixtureBonusCompleted: boolean; readonly ticketMultiplierBps: number; readonly lowestCrowdHit: number | null;
+  readonly equippedStampIds: readonly StampId[];
 }
 export interface SeasonStory { readonly won: boolean; readonly title: 'YOUR SEASON'; readonly facts: readonly string[]; readonly seed: string }
 export type UniquePhase = 'RUN_SELECT' | 'FIXTURE_CHOICE' | 'SELECT' | 'REVEAL' | 'BANK_DECISION' | 'SETTLED' | 'MATCHDAY_DECISION' | 'HEADLINE' | 'PRINT_SHOP' | 'FINAL';
@@ -379,7 +378,7 @@ function settle(state: UniqueRunState, held: boolean, banked = false): void {
   state.storyStats = { ...state.storyStats, stamps: clone(state.stampRuntime.telemetry), fixtureBonusesCompleted: state.storyStats.fixtureBonusesCompleted + (fixtureBonusCompleted ? 1 : 0), strongestTicket: Math.max(state.storyStats.strongestTicket, payout), largestCascade: Math.max(state.storyStats.largestCascade, state.settlement.cascadeMultiplierBps) };
   const resultClubIds = state.selections.RESULT === 'HOME' ? [state.activeFixture!.home.id] : state.selections.RESULT === 'AWAY' ? [state.activeFixture!.away.id] : [state.activeFixture!.home.id, state.activeFixture!.away.id];
   for (const clubId of resultClubIds) state.storyStats = recordClubResult(state.storyStats, clubId, actualHits.RESULT);
-  state.history.push({ fixtureId: state.activeFixture!.id, homeId: state.activeFixture!.home.id, awayId: state.activeFixture!.away.id, matchday: state.matchday, play: state.play, selections: state.selections as Record<ReelId, OutcomeId>, truth: state.lockedTruth!, hits: actualHits, payout, fixtureBonusId: state.activeFixture!.fixtureBonus.id, fixtureBonusRecipe: state.activeFixture!.fixtureBonus.recipe, fixtureBonusCompleted, ticketMultiplierBps: state.ticketMultiplierBps, lowestCrowdHit: crowdHits.length ? Math.min(...crowdHits) : null });
+  state.history.push({ fixtureId: state.activeFixture!.id, homeId: state.activeFixture!.home.id, awayId: state.activeFixture!.away.id, matchday: state.matchday, play: state.play, selections: state.selections as Record<ReelId, OutcomeId>, truth: state.lockedTruth!, hits: actualHits, payout, fixtureBonusId: state.activeFixture!.fixtureBonus.id, fixtureBonusRecipe: state.activeFixture!.fixtureBonus.recipe, fixtureBonusCompleted, ticketMultiplierBps: state.ticketMultiplierBps, lowestCrowdHit: crowdHits.length ? Math.min(...crowdHits) : null, equippedStampIds: state.stamps.map((stamp) => stamp.id) });
   state.activeFixture!.truth = state.lockedTruth; state.activeFixture!.playerPlayed = true;
 }
 

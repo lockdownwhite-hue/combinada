@@ -1,0 +1,70 @@
+.matchday-progress small {
+  display: block;
+  margin-top: 1px;
+  color: #aeb8ae;
+  font-size: 7px;
+  font-style: normal;
+  white-space: nowrap;
+}
+
+.fixture-bonus-preview {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  margin: 5px 8px;
+  padding: 5px;
+  border: 1px solid #7f8b62;
+  background: #20271f;
+}
+
+.fixture-bonus-preview span {
+  grid-column: 1 / -1;
+  color: #d9ec83;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.fixture-bonus-preview b { color: #edf4ee; font-size: 9px; }
+.prediction-console button > small { color: #bbc5ba; font-size: 8px; }
+
+.prediction-console button > em {
+  padding: 2px 4px;
+  border: 1px solid #728d4e;
+  background: #26361d;
+  color: #d9f19b;
+  font-size: 9px;
+  font-style: normal;
+}
+
+.prediction-console button > em.negative {
+  border-color: #8c5b4c;
+  background: #38221d;
+  color: #f0b29c;
+}
+
+.ticket-multiplier {
+  display: flex;
+  justify-content: space-between;
+  margin: 5px 0;
+  padding: 6px;
+  border: 1px solid #7b745d;
+  background: #e3dbc4;
+  color: #20231e;
+  font-size: 10px;
+}
+
+.ticket-multiplier b { font-size: 14px; }
+.stamp-bays button > em { display: block; margin: 2px 0; color: #d9ec83; font-size: 9px; font-style: normal; }
+
+.stamp-bays button.upgrade-offer,
+.stamp-slots button.upgrade-ready {
+  outline: 2px solid #b9d85f;
+  outline-offset: -3px;
+  animation: upgrade-pulse 1.1s steps(2, end) infinite;
+}
+
+.stamp-slots button.upgrade-ready::after { content: 'UPGRADE'; display: block; color: #d9ec83; font-size: 7px; }
+.reduced-motion .stamp-bays button.upgrade-offer,
+.reduced-motion .stamp-slots button.upgrade-ready { animation: none; }
+
+@keyframes upgrade-pulse { 50% { filter: brightness(1.25); } }

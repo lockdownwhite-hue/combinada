@@ -30,7 +30,7 @@ const RULES: Record<StampId, readonly [string, string, string]> = {
   EARLY_CLOSE: ['Closing with an unused Play adds +1 Ticket.', 'Next Print Shop reroll is free.', 'Cheapest Stamp or upgrade in next Print Shop costs 1 less.'],
 };
 
-export function stampRuleAtLevel(id: StampId, level: StampLevel): string { return RULES[id][level - 1]; }
+export function stampRuleAtLevel(id: StampId, level: StampLevel): string { return RULES[id][level - 1]!; }
 
 export function createStampRuntime(): StampRuntimeState {
   const ids = Object.keys(RULES) as StampId[];

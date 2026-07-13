@@ -4,7 +4,7 @@ import {
 } from '../core/unique';
 import type { OutcomeId, ReelBag, ReelId } from '../../core/types';
 
-export type AuditPolicy = 'HIGH_TOKEN' | 'PUBLIC_VALUE' | 'PERFECT_BONUS' | 'STAMP_AWARE' | 'ALWAYS_BANK' | 'ALWAYS_LET_IT_PLAY';
+export type AuditPolicy = 'HIGH_CHANCE' | 'VALUE_UNDERBACKED' | 'FIXTURE_BONUS' | 'STAMP_AWARE' | 'ALWAYS_BANK' | 'ALWAYS_HOLD';
 
 export interface UniqueAuditResult {
   runs: number;
@@ -34,6 +34,18 @@ export interface UniqueAuditResult {
   ledgerFailures: number;
   softlocks: number;
   byPolicy: Record<string, { runs: number; clears: number; clearRate: number }>;
+  uniqueTicketCombinationsPerRun: number;
+  exactTicketRepetitionShare: number;
+  fixtureBonusRecipeDiversity: number;
+  fixtureChoiceByBuild: Record<string, Record<string, number>>;
+  triggersPerStamp: Record<string, number>;
+  firstUpgradeMatchday: number | null;
+  multiplierEvents: number;
+  perfectCascades: number;
+  payoutP50: number;
+  payoutP95: number;
+  payoutP99: number;
+  stampAwareDistinctTickets: number;
 }
 
 interface RunTelemetry {
@@ -49,25 +61,11 @@ interface RunTelemetry {
   fixtureIds: Set<string>;
 }
 
-const policies: readonly AuditPolicy[] = ['HIGH_TOKEN', 'PUBLIC_VALUE', 'PERFECT_BONUS', 'STAMP_AWARE', 'ALWAYS_BANK', 'ALWAYS_LET_IT_PLAY'];
+const policies: readonly AuditPolicy[] = ['HIGH_CHANCE', 'VALUE_UNDERBACKED', 'FIXTURE_BONUS', 'STAMP_AWARE', 'ALWAYS_BANK', 'ALWAYS_HOLD'];
 const dispatch = (state: UniqueRunState, command: UniqueCommand): UniqueRunState => transitionUnique(state, command).state;
 
-const bonusRecipes: readonly { multiplier: number; picks: Readonly<Record<ReelId, readonly OutcomeId[]>> }[] = [
-  { multiplier: 1.5, picks: { RESULT: ['HOME'], GOALS: ['GOALS_0_1'], CARDS: ['CARDS_0_3'] } },
-  { multiplier: 2.5, picks: { RESULT: ['AWAY'], GOALS: ['GOALS_0_1', 'GOALS_2_3'], CARDS: ['CARDS_0_3', 'CARDS_4_5'] } },
-  { multiplier: 5, picks: { RESULT: ['DRAW'], GOALS: ['GOALS_4_PLUS'], CARDS: ['CARDS_6_PLUS'] } },
-];
-
 function perfectBonusPicks(state: UniqueRunState): Record<ReelId, OutcomeId> {
-  const scored = bonusRecipes.map((recipe) => {
-    const picks = {} as Record<ReelId, OutcomeId>; let chance = 1;
-    for (const bag of state.activeFixture!.bags) {
-      const allowed = bag.outcomes.filter((outcome) => recipe.picks[bag.id].includes(outcome.id)).sort((a, b) => b.tokens - a.tokens || b.value - a.value);
-      picks[bag.id] = allowed[0]!.id; chance *= allowed[0]!.tokens / 6;
-    }
-    return { picks, score: chance * Math.sqrt(recipe.multiplier) };
-  });
-  return scored.sort((a, b) => b.score - a.score)[0]!.picks;
+  return { RESULT: state.activeFixture!.fixtureBonus.result, GOALS: state.activeFixture!.fixtureBonus.goals, CARDS: state.activeFixture!.fixtureBonus.cards };
 }
 
 function stampTarget(state: UniqueRunState, bag: ReelBag): OutcomeId | null {
@@ -84,8 +82,8 @@ function stampTarget(state: UniqueRunState, bag: ReelBag): OutcomeId | null {
 }
 
 function pick(bag: ReelBag, state: UniqueRunState, policy: AuditPolicy, bonusPicks: Record<ReelId, OutcomeId> | null): OutcomeId {
-  if (policy === 'PERFECT_BONUS' && bonusPicks) return bonusPicks[bag.id];
-  if (policy === 'PUBLIC_VALUE') {
+  if (policy === 'FIXTURE_BONUS' && bonusPicks) return bonusPicks[bag.id];
+  if (policy === 'VALUE_UNDERBACKED') {
     const market = state.activeFixture!.crowd.find((item) => item.reel === bag.id)!;
     return [...bag.outcomes].sort((a, b) => {
       const aPublic = market.shares.find((share) => share.outcome === a.id)!.percent;
@@ -106,14 +104,11 @@ function pick(bag: ReelBag, state: UniqueRunState, policy: AuditPolicy, bonusPic
 
 function fixtureScore(state: UniqueRunState, fixtureId: string, policy: AuditPolicy): number {
   const fixture = state.rounds[state.matchday - 1]!.fixtures.find((candidate) => candidate.id === fixtureId)!;
-  if (policy === 'PERFECT_BONUS') {
-    return Math.max(...bonusRecipes.map((recipe) => {
-      let chance = 1;
-      for (const bag of fixture.bags) chance *= Math.max(...bag.outcomes.filter((outcome) => recipe.picks[bag.id].includes(outcome.id)).map((outcome) => outcome.tokens)) / 6;
-      return chance * Math.sqrt(recipe.multiplier);
-    }));
+  if (policy === 'FIXTURE_BONUS') {
+    const chance = fixture.bags.reduce((value, bag, index) => value * bag.outcomes.find((outcome) => outcome.id === fixture.fixtureBonus.recipe[index])!.tokens / 6, 1);
+    return chance * Math.sqrt(fixture.fixtureBonus.multiplierBps / 10_000);
   }
-  if (policy === 'PUBLIC_VALUE') {
+  if (policy === 'VALUE_UNDERBACKED') {
     return fixture.bags.reduce((total, bag) => {
       const market = fixture.crowd.find((item) => item.reel === bag.id)!;
       const best = Math.max(...bag.outcomes.map((outcome) => {
@@ -131,8 +126,8 @@ function fixtureScore(state: UniqueRunState, fixtureId: string, policy: AuditPol
 }
 
 function shopPreference(state: UniqueRunState, policy: AuditPolicy): readonly StampId[] {
-  if (policy === 'PERFECT_BONUS') return ['HOME_INK', 'TIGHT_GAME', 'CALM_REF', 'DOUBLE_PRINT', 'REFUND_STAMP', 'SAFETY_STAMP'];
-  if (policy === 'PUBLIC_VALUE') return ['CROWD_FADE', 'AWAY_INK', 'DRAW_INK', 'GOAL_ECHO', 'REFUND_STAMP', 'SAFETY_STAMP'];
+  if (policy === 'FIXTURE_BONUS') return ['DOUBLE_PRINT', 'GOLDEN_WHISTLE', 'FAN_FAVORITE', 'HOME_INK', 'TIGHT_GAME', 'CALM_REF'];
+  if (policy === 'VALUE_UNDERBACKED') return ['CROWD_FADE', 'AWAY_INK', 'DRAW_INK', 'GOAL_ECHO', 'REFUND_STAMP', 'SAFETY_STAMP'];
   if (policy === 'STAMP_AWARE') {
     const result = state.stamps.find((stamp) => STAMP_BY_ID.get(stamp.id)?.position === 'RESULT')?.id;
     if (result === 'AWAY_INK') return ['AWAY_INK', 'GOAL_ECHO', 'CALM_REF', 'CROWD_FADE', 'SAFETY_STAMP'];
@@ -158,8 +153,8 @@ function chooseShopOffer(state: UniqueRunState, policy: AuditPolicy) {
 }
 
 function shouldHold(state: UniqueRunState, policy: AuditPolicy): boolean {
-  if (policy === 'ALWAYS_LET_IT_PLAY' || policy === 'PERFECT_BONUS' || policy === 'PUBLIC_VALUE') return true;
-  if (policy === 'ALWAYS_BANK' || policy === 'HIGH_TOKEN') return false;
+  if (policy === 'ALWAYS_HOLD' || policy === 'FIXTURE_BONUS' || policy === 'VALUE_UNDERBACKED') return true;
+  if (policy === 'ALWAYS_BANK' || policy === 'HIGH_CHANCE') return false;
   return (state.bankQuote?.cardsChance ?? 0) >= 3 || state.stamps.some((stamp) => stamp.id === 'SAFETY_STAMP');
 }
 
@@ -176,7 +171,7 @@ function playAuditRunWithTelemetry(seed: string, policy: AuditPolicy): { state: 
       const fixtureId = [...state.fixtureOffers].sort((left, right) => fixtureScore(state, right, policy) - fixtureScore(state, left, policy) || left.localeCompare(right))[0]!; telemetry.fixtureIds.add(fixtureId);
       state = dispatch(state, { type: 'CHOOSE_FIXTURE', fixtureId });
     } else if (state.phase === 'SELECT') {
-      const bonusPicks = policy === 'PERFECT_BONUS' ? perfectBonusPicks(state) : null;
+      const bonusPicks = policy === 'FIXTURE_BONUS' ? perfectBonusPicks(state) : null;
       for (const bag of state.activeFixture!.bags) state = dispatch(state, { type: 'SELECT', reel: bag.id, outcome: pick(bag, state, policy, bonusPicks) });
       state = dispatch(state, { type: 'KICK_OFF' });
     } else if (state.phase === 'REVEAL') state = dispatch(state, { type: 'REVEAL_NEXT' });
@@ -186,7 +181,7 @@ function playAuditRunWithTelemetry(seed: string, policy: AuditPolicy): { state: 
       else { telemetry.banks += 1; state = dispatch(state, { type: 'BANK' }); }
     } else if (state.phase === 'SETTLED') state = dispatch(state, { type: 'CONTINUE' });
     else if (state.phase === 'MATCHDAY_DECISION') {
-      const keep = policy === 'ALWAYS_LET_IT_PLAY' && state.play < 2 && state.cash < state.target + 8;
+      const keep = policy === 'ALWAYS_HOLD' && state.play < 2 && state.cash < state.target + 8;
       state = dispatch(state, { type: keep ? 'KEEP_PLAYING' : 'CLOSE_MATCHDAY' });
     } else if (state.phase === 'HEADLINE') state = dispatch(state, { type: 'CONTINUE_HEADLINE' });
     else if (state.phase === 'PRINT_SHOP') {
@@ -216,8 +211,22 @@ export function playAuditRun(seed: string, policy: AuditPolicy): UniqueRunState 
   return playAuditRunWithTelemetry(seed, policy).state;
 }
 
+export function summarizeAuditSamples(input: { ticketsByRun: readonly (readonly string[])[]; fixtureBonusIds: readonly string[]; payouts: readonly number[] }): Pick<UniqueAuditResult, 'uniqueTicketCombinationsPerRun' | 'exactTicketRepetitionShare' | 'fixtureBonusRecipeDiversity' | 'payoutP50' | 'payoutP95' | 'payoutP99'> {
+  const uniqueTotal = input.ticketsByRun.reduce((sum, tickets) => sum + new Set(tickets).size, 0);
+  const ticketTotal = input.ticketsByRun.reduce((sum, tickets) => sum + tickets.length, 0);
+  const repeated = input.ticketsByRun.reduce((sum, tickets) => sum + Math.max(0, tickets.length - new Set(tickets).size), 0);
+  const ordered = [...input.payouts].sort((a, b) => a - b);
+  const percentile = (value: number): number => ordered.length ? ordered[Math.min(ordered.length - 1, Math.ceil(ordered.length * value) - 1)]! : 0;
+  return {
+    uniqueTicketCombinationsPerRun: input.ticketsByRun.length ? Number((uniqueTotal / input.ticketsByRun.length).toFixed(2)) : 0,
+    exactTicketRepetitionShare: ticketTotal ? Number((repeated / ticketTotal).toFixed(3)) : 0,
+    fixtureBonusRecipeDiversity: new Set(input.fixtureBonusIds).size,
+    payoutP50: percentile(.5), payoutP95: percentile(.95), payoutP99: percentile(.99),
+  };
+}
+
 export function runUniqueAudit(count = 180): UniqueAuditResult {
-  if (!Number.isInteger(count) || count < 1 || count > 300) throw new RangeError('Unique audit must run between 1 and 300 seasons.');
+  if (!Number.isInteger(count) || count < 1 || count > 180) throw new RangeError('Unique audit must run between 1 and 180 seasons.');
   const result: UniqueAuditResult = {
     runs: count, clears: 0, insolvencies: 0, deathsByMatchday: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 },
     fixtureChoices: 0, fixtureChoiceDiversity: 0, lowCrowdHits: 0, lowPublicHits: 0, highPublicHits: 0,
@@ -226,9 +235,12 @@ export function runUniqueAudit(count = 180): UniqueAuditResult {
     upgrades: 0, replacements: 0, ticketBonuses: 0, perfectBonuses: 0,
     bankOffers: 0, banks: 0, holds: 0, stories: 0, averageFinalCash: 0,
     ledgerFailures: 0, softlocks: 0, byPolicy: {},
+    uniqueTicketCombinationsPerRun: 0, exactTicketRepetitionShare: 0, fixtureBonusRecipeDiversity: 0,
+    fixtureChoiceByBuild: {}, triggersPerStamp: {}, firstUpgradeMatchday: null, multiplierEvents: 0,
+    perfectCascades: 0, payoutP50: 0, payoutP95: 0, payoutP99: 0, stampAwareDistinctTickets: 0,
   };
   const occupiedSamples: Record<string, number> = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
-  const fixtureIds = new Set<string>(); let finalCash = 0;
+  const fixtureIds = new Set<string>(); const bonusRecipeIds: string[] = []; const payouts: number[] = []; const ticketsByRun: string[][] = []; let finalCash = 0;
   for (let index = 0; index < count; index += 1) {
     const policy = policies[index % policies.length]!;
     const { state, telemetry } = playAuditRunWithTelemetry(`UNIQUE-AUDIT-V2-${index}`, policy);
@@ -239,8 +251,13 @@ export function runUniqueAudit(count = 180): UniqueAuditResult {
     result.fixtureChoices += state.history.length;
     for (const id of telemetry.fixtureIds) fixtureIds.add(id);
     result.stampPurchases += state.ledger.filter((entry) => entry.reason === 'STAMP_BUY').length;
-    result.ticketBonuses += state.history.filter((entry) => entry.ticketBonus).length;
-    result.perfectBonuses += state.history.filter((entry) => entry.ticketBonus && Object.values(entry.hits).every(Boolean)).length;
+    result.ticketBonuses += state.history.filter((entry) => entry.fixtureBonusCompleted).length;
+    result.perfectBonuses += state.history.filter((entry) => entry.fixtureBonusCompleted && Object.values(entry.hits).every(Boolean)).length;
+    const tickets = state.history.map((entry) => `${entry.selections.RESULT}:${entry.selections.GOALS}:${entry.selections.CARDS}`); const uniqueTickets = new Set(tickets); ticketsByRun.push(tickets);
+    if (policy === 'STAMP_AWARE') result.stampAwareDistinctTickets = Math.max(result.stampAwareDistinctTickets, uniqueTickets.size);
+    for (const entry of state.history) { bonusRecipeIds.push(entry.fixtureBonusId); payouts.push(entry.payout); if (entry.ticketMultiplierBps > 10_000) result.multiplierEvents += 1; if (entry.fixtureBonusCompleted) result.perfectCascades += 1; const family = entry.equippedStampIds.find((id) => ['HOME_INK', 'DRAW_INK', 'AWAY_INK'].includes(id)) ?? 'NO_RESULT_STAMP'; const target = entry.fixtureBonusRecipe[0]; const bucketByBuild = result.fixtureChoiceByBuild[family] ??= {}; bucketByBuild[target] = (bucketByBuild[target] ?? 0) + 1; }
+    const firstUpgrade = state.ledger.find((entry) => entry.reason === 'STAMP_UPGRADE')?.matchday; if (firstUpgrade !== undefined) result.firstUpgradeMatchday = result.firstUpgradeMatchday === null ? firstUpgrade : Math.min(result.firstUpgradeMatchday, firstUpgrade);
+    for (const [stampId, telemetry] of Object.entries(state.stampRuntime.telemetry)) result.triggersPerStamp[stampId] = (result.triggersPerStamp[stampId] ?? 0) + telemetry.triggers;
     result.bankOffers += telemetry.bankOffers; result.banks += telemetry.banks; result.holds += telemetry.holds;
     result.upgrades += telemetry.upgrades; result.replacements += telemetry.replacements;
     if (telemetry.firstShopReached) result.firstShopReached += 1;
@@ -271,6 +288,7 @@ export function runUniqueAudit(count = 180): UniqueAuditResult {
   for (const matchday of Object.keys(result.occupiedPositionsByMatchday)) result.occupiedPositionsByMatchday[matchday] = occupiedSamples[matchday] ? Number((result.occupiedPositionsByMatchday[matchday]! / occupiedSamples[matchday]!).toFixed(2)) : 0;
   result.fixtureChoiceDiversity = result.fixtureChoices ? Number((fixtureIds.size / result.fixtureChoices).toFixed(3)) : 0;
   result.averageFinalCash = Number((finalCash / count).toFixed(2));
+  Object.assign(result, summarizeAuditSamples({ ticketsByRun, fixtureBonusIds: bonusRecipeIds, payouts }));
   return result;
 }
 

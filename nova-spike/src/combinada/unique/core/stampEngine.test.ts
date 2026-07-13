@@ -4,9 +4,9 @@ import type { ReelBag } from '../../core/types';
 import { applyPreLockStampEffects, createStampRuntime, resolveStampPlay, stampRuleAtLevel, stampUpgradePreview } from './stampEngine';
 
 const bags: readonly [ReelBag, ReelBag, ReelBag] = [
-  { id: 'RESULT', outcomes: [{ id: 'HOME', tokens: 2, value: 3, changes: [] }, { id: 'DRAW', tokens: 2, value: 4, changes: [] }, { id: 'AWAY', tokens: 2, value: 3, changes: [] }] },
-  { id: 'GOALS', outcomes: [{ id: 'GOALS_0_1', tokens: 2, value: 3, changes: [] }, { id: 'GOALS_2_3', tokens: 2, value: 3, changes: [] }, { id: 'GOALS_4_PLUS', tokens: 2, value: 4, changes: [] }] },
-  { id: 'CARDS', outcomes: [{ id: 'CARDS_0_3', tokens: 2, value: 3, changes: [] }, { id: 'CARDS_4_5', tokens: 2, value: 3, changes: [] }, { id: 'CARDS_6_PLUS', tokens: 2, value: 4, changes: [] }] },
+  { id: 'RESULT', label: 'RESULT', outcomes: [{ id: 'HOME', label: 'HOME', tokens: 2, value: 3, changes: [] }, { id: 'DRAW', label: 'DRAW', tokens: 2, value: 4, changes: [] }, { id: 'AWAY', label: 'AWAY', tokens: 2, value: 3, changes: [] }] },
+  { id: 'GOALS', label: 'GOALS', outcomes: [{ id: 'GOALS_0_1', label: '0–1', tokens: 2, value: 3, changes: [] }, { id: 'GOALS_2_3', label: '2–3', tokens: 2, value: 3, changes: [] }, { id: 'GOALS_4_PLUS', label: '4+', tokens: 2, value: 4, changes: [] }] },
+  { id: 'CARDS', label: 'TOTAL CARDS', outcomes: [{ id: 'CARDS_0_3', label: '0–2', tokens: 2, value: 3, changes: [] }, { id: 'CARDS_4_5', label: '3–4', tokens: 2, value: 3, changes: [] }, { id: 'CARDS_6_PLUS', label: '5+', tokens: 2, value: 4, changes: [] }] },
 ];
 
 function resolve(id: StampId, level: 1 | 2 | 3, overrides: Partial<Parameters<typeof resolveStampPlay>[0]> = {}) {

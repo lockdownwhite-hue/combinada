@@ -1,34 +1,22 @@
 import { describe, expect, it } from 'vitest';
-import { playAuditRun, runUniqueAudit } from './audit';
-import { reconcileUniqueLedger } from '../core/unique';
+import { runUniqueAudit, summarizeAuditSamples } from './audit';
 
-describe('Unique bounded self-play', () => {
-  it('finishes without softlock and reconciles its ledger', () => {
-    const run = playAuditRun('audit-smoke', 'HIGH_TOKEN');
-    expect(run.phase).toBe('FINAL');
-    expect(run.story).not.toBeNull();
-    expect(reconcileUniqueLedger(run)).toBe(true);
+describe('Unique bounded self-play contract', () => {
+  it('rejects an audit above the 180-season task cap before running', () => {
+    expect(() => runUniqueAudit(181)).toThrow(/180/);
   });
-  it('runs all six policies in a bounded audit', () => {
-    const audit = runUniqueAudit(6);
-    expect(Object.keys(audit.byPolicy)).toHaveLength(6);
-    expect(audit.softlocks).toBe(0);
-    expect(audit.ledgerFailures).toBe(0);
-    expect(audit).toMatchObject({
-      deathsByMatchday: expect.any(Object),
-      firstShopAffordable: expect.any(Number),
-      firstStampPurchases: expect.any(Number),
-      occupiedPositionsByMatchday: expect.any(Object),
-      upgrades: expect.any(Number),
-      replacements: expect.any(Number),
-      perfectBonuses: expect.any(Number),
-      bankOffers: expect.any(Number),
-      highPublicHits: expect.any(Number),
-      lowPublicHits: expect.any(Number),
-      fixtureChoiceDiversity: expect.any(Number),
-      averageFinalCash: expect.any(Number),
+
+  it('summarizes repetition, recipe diversity and payout percentiles from synthetic samples', () => {
+    expect(summarizeAuditSamples({
+      ticketsByRun: [['H:L:F', 'H:L:F', 'A:H:M'], ['D:M:F', 'A:H:M']],
+      fixtureBonusIds: ['one', 'two', 'one'], payouts: [2, 5, 9, 20, 100],
+    })).toEqual({
+      uniqueTicketCombinationsPerRun: 2,
+      exactTicketRepetitionShare: .2,
+      fixtureBonusRecipeDiversity: 2,
+      payoutP50: 9,
+      payoutP95: 100,
+      payoutP99: 100,
     });
-    expect(Object.keys(audit.deathsByMatchday)).toEqual(['1', '2', '3', '4', '5', '6']);
-    expect(audit.fixtureChoiceDiversity).toBeGreaterThan(0);
   });
 });

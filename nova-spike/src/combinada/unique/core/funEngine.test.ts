@@ -42,4 +42,12 @@ describe('Unique v0.2 Fun Engine integration', () => {
     expect(second.fixtureOffers).toEqual(first.fixtureOffers);
     expect(second.rounds.map((round) => round.fixtures.map((fixture) => fixture.fixtureBonus.id))).toEqual(first.rounds.map((round) => round.fixtures.map((fixture) => fixture.fixtureBonus.id)));
   });
+
+  it('turns Matchday 6 headline into the final season summary', () => {
+    let state = createUniqueRun({ seed: 'FINAL-MATCHDAY-V3', mode: 'SEASON' });
+    state.matchday = 6; state.phase = 'HEADLINE'; state.cash = 50; state.startingCash = 50;
+    state = transitionUnique(state, { type: 'CONTINUE_HEADLINE' }).state;
+    expect(state.phase).toBe('FINAL');
+    expect(state.story?.facts).toEqual(expect.arrayContaining([expect.stringMatching(/WON THE LEAGUE/), expect.stringMatching(/STRONGEST TICKET/), expect.stringMatching(/LARGEST CASCADE/) ]));
+  });
 });
