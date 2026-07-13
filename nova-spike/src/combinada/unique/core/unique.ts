@@ -15,7 +15,7 @@ export const UNIQUE_TARGETS = [7, 9, 11, 18, 28, 42] as const;
 export const UNIQUE_PLAY_COST = 5;
 export const UNIQUE_STARTING_CASH = 40;
 export type UniqueMode = 'SEASON' | 'BUILD_LAB';
-export type BuildLabBlueprint = 'HOME_CONTROL' | 'AWAY_HEIST' | 'CHAOS_PRESS';
+export type BuildLabBlueprint = 'HOME_CONTROL' | 'DRAW_POT' | 'AWAY_VALUE' | 'MULTIPLIER_CHAOS';
 export interface CrowdShare { readonly outcome: OutcomeId; readonly percent: number }
 export interface CrowdMarket { readonly reel: ReelId; readonly shares: readonly CrowdShare[] }
 export interface LeagueFixture {
@@ -276,18 +276,28 @@ function applyResult(table: TableRow[], fixture: LeagueFixture, truth: MatchTrut
 }
 const LAB_STAMP_PATHS: Record<BuildLabBlueprint, readonly StampId[]> = {
   HOME_CONTROL: ['HOME_INK', 'TIGHT_GAME', 'CALM_REF', 'DOUBLE_PRINT'],
-  AWAY_HEIST: ['AWAY_INK', 'GOAL_ECHO', 'CALM_REF', 'CROWD_FADE'],
-  CHAOS_PRESS: ['DRAW_INK', 'OPEN_GAME', 'LOOSE_REF', 'DOUBLE_PRINT'],
+  DRAW_POT: ['DRAW_INK', 'OPEN_GAME', 'LOOSE_REF', 'DOUBLE_PRINT'],
+  AWAY_VALUE: ['AWAY_INK', 'GOAL_ECHO', 'CALM_REF', 'CROWD_FADE'],
+  MULTIPLIER_CHAOS: ['DRAW_INK', 'OPEN_GAME', 'GOLDEN_WHISTLE', 'FAN_FAVORITE'],
 };
 function labStamps(blueprint: BuildLabBlueprint): StampInstance[] { return [{ id: LAB_STAMP_PATHS[blueprint][0]!, level: 1 }]; }
-function labTruth(blueprint: BuildLabBlueprint, fixture: LeagueFixture): MatchTruth {
+function labTruth(blueprint: BuildLabBlueprint, fixture: LeagueFixture, state: UniqueRunState): MatchTruth {
   if (blueprint === 'HOME_CONTROL') return { result: 'HOME', goals: 'GOALS_0_1', cards: 'CARDS_0_3', homeGoals: 1, awayGoals: 0, homeCards: 1, awayCards: 1 };
-  if (blueprint === 'AWAY_HEIST') return { result: 'AWAY', goals: 'GOALS_2_3', cards: 'CARDS_4_5', homeGoals: 1, awayGoals: 2, homeCards: 2, awayCards: 2 };
+  if (blueprint === 'DRAW_POT') {
+    if (state.stampRuntime.stores.drawPotCash === 0) return { result: 'HOME', goals: 'GOALS_4_PLUS', cards: 'CARDS_6_PLUS', homeGoals: 4, awayGoals: 1, homeCards: 3, awayCards: 3 };
+    return { result: 'DRAW', goals: 'GOALS_4_PLUS', cards: 'CARDS_6_PLUS', homeGoals: 2, awayGoals: 2, homeCards: 3, awayCards: 3 };
+  }
+  if (blueprint === 'AWAY_VALUE') return { result: 'AWAY', goals: 'GOALS_2_3', cards: 'CARDS_4_5', homeGoals: 1, awayGoals: 2, homeCards: 2, awayCards: 2 };
   const homeCards = fixture.home.discipline <= fixture.away.discipline ? 4 : 3;
   return { result: 'DRAW', goals: 'GOALS_4_PLUS', cards: 'CARDS_6_PLUS', homeGoals: 2, awayGoals: 2, homeCards, awayCards: 7 - homeCards };
 }
 export function generateStampOffers(seed: string, matchday: number, reroll: number, stamps: readonly StampInstance[], mode: UniqueMode, blueprint?: BuildLabBlueprint): StampOffer[] {
-  const scripted: Partial<Record<BuildLabBlueprint, StampId[]>> = { HOME_CONTROL: ['HOME_INK', 'TIGHT_GAME', 'CALM_REF', 'DOUBLE_PRINT', 'GOAL_ECHO'], AWAY_HEIST: ['AWAY_INK', 'GOAL_ECHO', 'CALM_REF', 'CROWD_FADE', 'SAFETY_STAMP'], CHAOS_PRESS: ['DRAW_INK', 'OPEN_GAME', 'LOOSE_REF', 'DOUBLE_PRINT', 'GOLDEN_WHISTLE'] };
+  const scripted: Record<BuildLabBlueprint, StampId[]> = {
+    HOME_CONTROL: ['HOME_INK', 'TIGHT_GAME', 'CALM_REF', 'DOUBLE_PRINT', 'GOAL_ECHO'],
+    DRAW_POT: ['DRAW_INK', 'OPEN_GAME', 'LOOSE_REF', 'DOUBLE_PRINT', 'GOLDEN_WHISTLE'],
+    AWAY_VALUE: ['AWAY_INK', 'GOAL_ECHO', 'CALM_REF', 'CROWD_FADE', 'SAFETY_STAMP'],
+    MULTIPLIER_CHAOS: ['DRAW_INK', 'OPEN_GAME', 'GOLDEN_WHISTLE', 'FAN_FAVORITE', 'DOUBLE_PRINT'],
+  };
   if (mode !== 'BUILD_LAB' || !blueprint) return generateShopOffers({ seed, matchday, reroll, stamps });
   return scripted[blueprint]!.map((id, index) => { const definition = STAMP_BY_ID.get(id)!; const owned = stamps.find((stamp) => stamp.id === id); return { offerId: `md${matchday}-r${reroll}-${index}-${id}`, stampId: id, price: definition.basePrice + (owned?.level ?? 0), kind: owned ? 'UPGRADE' : index === 4 ? 'OUTSIDE' : 'CONNECT' }; });
 }
@@ -300,7 +310,35 @@ function offerFixtures(state: UniqueRunState): string[] {
   });
   return selectFixtureOffers({ seed: state.seed, matchday: state.matchday, play: state.play, stamps: state.stamps, candidates: available });
 }
+export function previewFixtureOfferIds(state: UniqueRunState): string[] { return offerFixtures(state); }
 function getRoundFixture(state: UniqueRunState, id: string): LeagueFixture | undefined { return state.rounds[state.matchday - 1]?.fixtures.find((fixture) => fixture.id === id); }
+
+export function previewFixtureChoice(state: UniqueRunState, fixtureId: string): {
+  readonly bags: readonly [ReelBag, ReelBag, ReelBag];
+  readonly contextChanges: readonly string[];
+  readonly stampChanges: readonly string[];
+} {
+  const fixture = getRoundFixture(state, fixtureId);
+  if (!fixture) throw new Error(`Unknown fixture ${fixtureId}.`);
+  const context = applyLeagueContext(fixture.baseBags, fixture, state.table);
+  const stamped = applyStampEffects(context.bags, state.stamps, state.stampRuntime);
+  const targets: Partial<Record<StampId, OutcomeId>> = {
+    HOME_INK: 'HOME', DRAW_INK: 'DRAW', AWAY_INK: 'AWAY',
+    TIGHT_GAME: 'GOALS_0_1', OPEN_GAME: 'GOALS_4_PLUS',
+    CALM_REF: 'CARDS_0_3', LOOSE_REF: 'CARDS_6_PLUS',
+  };
+  const stampChanges = state.stamps.flatMap((stamp) => {
+    const target = targets[stamp.id];
+    if (!target) return [];
+    const reel = reelForOutcome(target);
+    const before = context.bags.find((bag) => bag.id === reel)!.outcomes.find((outcome) => outcome.id === target)!.tokens;
+    const after = stamped.bags.find((bag) => bag.id === reel)!.outcomes.find((outcome) => outcome.id === target)!.tokens;
+    const inactiveDraw = stamp.id === 'DRAW_INK' && (stamp.level < 2 || state.stampRuntime.stores.drawPotCash === 0);
+    const suffix = inactiveDraw ? ' · STORE NEEDED AT LV2' : before === after ? ' · MAX' : '';
+    return [`${STAMP_BY_ID.get(stamp.id)!.name.toUpperCase()}: ${outcomeLabel(target)} ${before}/6 → ${after}/6${suffix}`];
+  });
+  return { bags: stamped.bags, contextChanges: context.changes, stampChanges };
+}
 
 export function createUniqueRun(input: { seed: string; mode: UniqueMode; blueprint?: BuildLabBlueprint }): UniqueRunState {
   const selectionRng = createRng(deriveSeed(input.seed, 'league-clubs'));
@@ -317,7 +355,7 @@ export function createUniqueRun(input: { seed: string; mode: UniqueMode; bluepri
     lab: blueprint ? {
       blueprint,
       recordsDisabled: true,
-      buildName: blueprint === 'HOME_CONTROL' ? 'HOME / LOW SCORE / FEW CARDS' : blueprint === 'AWAY_HEIST' ? 'AWAY / MID SCORE / MID CARDS' : 'DRAW / HIGH SCORE / MANY CARDS',
+      buildName: blueprint.replaceAll('_', ' '),
       steps: ['FIRST STAMP', 'TICKET TAKES SHAPE', 'PERFECT BONUS READY', 'BROKEN TICKET'],
     } : null,
   };
@@ -351,11 +389,13 @@ function settle(state: UniqueRunState, held: boolean, banked = false): void {
   if (banked) { payout = bank + effects.directCash + effects.repeatedCash; breakdown.push(`BANK ${bank}`); }
   else if (Object.values(actualHits).every(Boolean)) {
     payout = calculatePerfectPayout({ hitValueCash: values.RESULT + values.GOALS + values.CARDS, fixtureMultiplierBps, ticketMultiplierBps: state.ticketMultiplierBps, directStampCash, fixtureBonusRepeats: fixtureBonusCompleted ? effects.fixtureBonusRepeats : 1 });
-    breakdown.push(`HIT VALUES ${values.RESULT + values.GOALS + values.CARDS} ×3`);
+    breakdown.push(`HIT VALUES ${values.RESULT + values.GOALS + values.CARDS}`, 'PERFECT TICKET ×3');
     if (fixtureBonusCompleted) breakdown.push(`FIXTURE BONUS ×${fixtureMultiplierBps / 10_000}${effects.fixtureBonusRepeats === 2 ? ' TWICE' : ''}`);
-    breakdown.push(`TICKET MULTIPLIER ×${state.ticketMultiplierBps / 10_000}`);
+    breakdown.push(`STAMP MULTIPLIER ×${state.ticketMultiplierBps / 10_000}`);
   } else { payout = hitValues + directStampCash; breakdown.push(`HIT VALUES ${hitValues}`); }
   breakdown.push(...effects.events);
+  if (directStampCash) breakdown.push(`STAMP CASH +${directStampCash}`);
+  breakdown.push(`FINAL CASH ${payout}`);
   let ticketGain = (Object.values(actualHits).every(Boolean) ? (fixtureBonusCompleted ? 2 : 1) : 0) + effects.ticketGain;
   for (const reel of ['RESULT', 'GOALS', 'CARDS'] as const) if (actualHits[reel]) { const choice = state.activeFixture!.bags.find((candidate) => candidate.id === reel)!.outcomes.find((candidate) => candidate.id === state.selections[reel])!; if (choice.tokens === 1) ticketGain = Math.max(ticketGain, 1); }
   addLedger(state, 'CASH', payout, banked ? 'BANK_PAYOUT' : held && hits.CARDS ? 'PERFECT_TICKET' : 'PLAY_PAYOUT');
@@ -408,9 +448,16 @@ function calculateBankQuote(state: UniqueRunState): BankQuote {
 }
 
 function headlineFor(state: UniqueRunState): string {
-  const rng = createRng(deriveSeed(state.seed, `headline:${state.matchday}`)); const top = state.table[0]!; const bottom = state.table[state.table.length - 1]!;
-  const options = [`${top.name.toUpperCase()} GOES TOP`, `${bottom.name.toUpperCase()} DROPS TO TENTH`, `${top.name.toUpperCase()} LEADS THE LEAGUE`, `${bottom.name.toUpperCase()} FEELS THE PRESSURE`];
-  return options[rng.integer(options.length)]!;
+  const top = state.table[0]!;
+  if (state.matchday >= 5) {
+    const second = state.table[1]!;
+    return `${top.name.toUpperCase()} LEADS THE TITLE RACE BY ${top.points - second.points}`;
+  }
+  const movement = [...state.tableMovement].sort((left, right) => Math.abs(right.from - right.to) - Math.abs(left.from - left.to) || left.to - right.to)[0];
+  if (!movement) return `${top.name.toUpperCase()} HOLDS FIRST AFTER RESULTS`;
+  return movement.to < movement.from
+    ? `${movement.name.toUpperCase()} CLIMBS ${movement.from} → ${movement.to}`
+    : `${movement.name.toUpperCase()} FALLS ${movement.from} → ${movement.to}`;
 }
 function resolveRoundAndClose(state: UniqueRunState): void {
   const previous = new Map(state.table.map((row) => [row.clubId, row.position]));
@@ -435,9 +482,19 @@ function finishRun(state: UniqueRunState, won: boolean, reason?: string): void {
   sortTable(state.table); const champion = state.table[0]?.name ?? 'NO CHAMPION';
   const causal = buildStoryStats(state.storyStats); const nemesis = state.clubs.find((club) => club.id === causal.nemesisClubId)?.name;
   const best = state.storyStats.strongestTicket;
-  const defining = causal.definingStampId ? STAMP_BY_ID.get(causal.definingStampId)!.name : 'NO STAMP'; const facts = [`${champion.toUpperCase()} WON THE LEAGUE`];
-  if (nemesis) facts.push(`${nemesis.toUpperCase()} HURT YOUR RESULT PICKS MOST`); facts.push(`STRONGEST TICKET PAID ${best} CASH`, `${defining.toUpperCase()} DEFINED THE RUN`, `LARGEST CASCADE ×${state.storyStats.largestCascade / 10_000}`, `${state.storyStats.fixtureBonusesCompleted} FIXTURE BONUSES COMPLETED`, won ? `YOU SURVIVED WITH ${state.cash} CASH` : reason ?? 'THE RUN ENDED');
-  state.story = { won, title: 'YOUR SEASON', facts: facts.slice(0, 6), seed: state.seed }; state.phase = 'FINAL';
+  const defining = causal.definingStampId ? STAMP_BY_ID.get(causal.definingStampId)!.name : 'NO STAMP';
+  const strongest = [...state.history].sort((left, right) => right.payout - left.payout)[0];
+  const recipe = strongest ? (['RESULT', 'GOALS', 'CARDS'] as const).map((reel) => outcomeLabel(strongest.selections[reel])).join(' · ') : 'NO TICKET';
+  const bonusRecipe = strongest?.fixtureBonusCompleted ? ` · FIXTURE BONUS ${strongest.fixtureBonusRecipe.map((outcome) => outcomeLabel(outcome)).join(' · ')}` : '';
+  const identity = nemesis ? `${defining.toUpperCase()} DEFINED THE RUN · ${nemesis.toUpperCase()} HURT RESULT PICKS MOST` : `${defining.toUpperCase()} DEFINED THE RUN`;
+  const facts = [
+    `${champion.toUpperCase()} WON THE LEAGUE`,
+    `${recipe} WAS THE STRONGEST TICKET · PAID ${best} CASH${bonusRecipe}`,
+    `LARGEST CASCADE ×${state.storyStats.largestCascade / 10_000}`,
+    identity,
+    won ? `FINAL TARGET ${state.target} PAID · ${state.cash} CASH LEFT` : reason ?? 'THE RUN ENDED',
+  ];
+  state.story = { won, title: 'YOUR SEASON', facts, seed: state.seed }; state.phase = 'FINAL';
 }
 function beginNextMatchday(state: UniqueRunState): void {
   state.matchday += 1; state.play = 1; state.target = UNIQUE_TARGETS[state.matchday - 1]!; state.selections = {}; state.activeChanges = []; state.activeFixture = null; state.activeFixtureId = null; state.lockedTruth = null; state.settlement = null; state.revealIndex = 0; state.revealedHits = {}; state.bankStatus = 'PENDING'; state.bankQuote = null; state.holdActive = false;
@@ -450,7 +507,7 @@ export function transitionUnique(source: UniqueRunState, command: UniqueCommand)
   const state = clone(source); const events: UniqueEvent[] = [];
   if (command.type === 'CHOOSE_FIXTURE' && state.phase === 'FIXTURE_CHOICE' && state.fixtureOffers.includes(command.fixtureId)) {
     const fixture = getRoundFixture(state, command.fixtureId); if (!fixture) return { state, events };
-    const context = applyLeagueContext(fixture.baseBags, fixture, state.table); const applied = applyStampEffects(context.bags, state.stamps, state.stampRuntime); const activeChanges = [...context.changes, ...applied.changes]; fixture.bags = applied.bags; state.activeFixtureId = fixture.id; state.activeFixture = fixture; state.lockedTruth = state.lab ? labTruth(state.lab.blueprint, fixture) : planUniqueTruth(fixture, fixture.bags, state.seed, state.history.length); state.selections = {}; state.activeChanges = activeChanges; state.bankStatus = 'PENDING'; state.bankQuote = null; state.holdActive = false; state.phase = 'SELECT'; events.push({ type: 'FIXTURE_SELECTED', message: `${fixture.home.name} versus ${fixture.away.name}` }, ...activeChanges.map((message) => ({ type: 'STAMP_APPLIED', message })));
+    const context = applyLeagueContext(fixture.baseBags, fixture, state.table); const applied = applyStampEffects(context.bags, state.stamps, state.stampRuntime); const activeChanges = [...context.changes, ...applied.changes]; fixture.bags = applied.bags; state.activeFixtureId = fixture.id; state.activeFixture = fixture; state.lockedTruth = state.lab ? labTruth(state.lab.blueprint, fixture, state) : planUniqueTruth(fixture, fixture.bags, state.seed, state.history.length); state.selections = {}; state.activeChanges = activeChanges; state.bankStatus = 'PENDING'; state.bankQuote = null; state.holdActive = false; state.phase = 'SELECT'; events.push({ type: 'FIXTURE_SELECTED', message: `${fixture.home.name} versus ${fixture.away.name}` }, ...activeChanges.map((message) => ({ type: 'STAMP_APPLIED', message })));
   } else if (command.type === 'SELECT' && state.phase === 'SELECT' && state.activeFixture) {
     const bag = state.activeFixture.bags.find((candidate) => candidate.id === command.reel); if (bag?.outcomes.some((outcome) => outcome.id === command.outcome)) state.selections[command.reel] = command.outcome;
   } else if (command.type === 'KICK_OFF' && state.phase === 'SELECT' && state.activeFixture && state.lockedTruth && ['RESULT', 'GOALS', 'CARDS'].every((reel) => state.selections[reel as ReelId])) {

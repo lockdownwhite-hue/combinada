@@ -4,12 +4,13 @@
   import RollingNumber from '../ui/RollingNumber.svelte';
   import { UniqueSession } from './app/session';
   import {
-    STAMP_BY_ID, UNIQUE_PLAY_COST, calculateOutcomeValue,
+    STAMP_BY_ID, UNIQUE_PLAY_COST, calculateOutcomeValue, previewFixtureChoice,
     previewStampChange,
     type BuildLabBlueprint, type LeagueFixture, type StampId, type StampOffer,
     type StampPosition, type UniqueCommand, type UniqueRunState, type UniqueSettlement,
   } from './core/unique';
-  import { fixtureBonusProgress, ticketMatchesFixtureBonus } from './core/fixtureBonuses';
+  import { fixtureBonusProgress } from './core/fixtureBonuses';
+  import { contextualPerfectPayout, visibleChanceChanges } from './core/presentation';
   import { stampRuleAtLevel } from './core/stampEngine';
   import { UNIQUE_OUTCOME_LABELS } from './core/marketBands';
   import type { OutcomeId, ReelBag, ReelId } from '../core/types';
@@ -38,17 +39,22 @@
   let audioLevel = $state<AudioLevel>(audio.getLevel());
   let timer: ReturnType<typeof setTimeout> | null = null;
   let pressTimer: ReturnType<typeof setTimeout> | null = null;
+  let cascadeTimer: ReturnType<typeof setTimeout> | null = null;
+  let cascadeVisible = $state(99);
+  let triggerLine = $state('');
   let eventLine = $state('Choose a fixture.');
 
   const blueprints: readonly { id: BuildLabBlueprint; name: string; line: string }[] = [
-    { id: 'HOME_CONTROL', name: 'HOME / LOW SCORE / FEW CARDS', line: 'Build a stable Perfect Bonus.' },
-    { id: 'AWAY_HEIST', name: 'AWAY / MID SCORE / MID CARDS', line: 'Build value away from the Public.' },
-    { id: 'CHAOS_PRESS', name: 'DRAW / HIGH SCORE / MANY CARDS', line: 'Build the largest Perfect Bonus.' },
+    { id: 'HOME_CONTROL', name: 'HOME CONTROL', line: 'Back stable Home, low-score fixtures.' },
+    { id: 'DRAW_POT', name: 'DRAW POT', line: 'Miss once, store Cash, then collect.' },
+    { id: 'AWAY_VALUE', name: 'AWAY VALUE', line: 'Reject the Public and build an Away payout.' },
+    { id: 'MULTIPLIER_CHAOS', name: 'MULTIPLIER CHAOS', line: 'Chain high score, cards and multipliers.' },
   ];
   const labStampPaths: Record<BuildLabBlueprint, readonly StampId[]> = {
     HOME_CONTROL: ['HOME_INK', 'TIGHT_GAME', 'CALM_REF', 'DOUBLE_PRINT'],
-    AWAY_HEIST: ['AWAY_INK', 'GOAL_ECHO', 'CALM_REF', 'CROWD_FADE'],
-    CHAOS_PRESS: ['DRAW_INK', 'OPEN_GAME', 'LOOSE_REF', 'DOUBLE_PRINT'],
+    DRAW_POT: ['DRAW_INK', 'OPEN_GAME', 'LOOSE_REF', 'DOUBLE_PRINT'],
+    AWAY_VALUE: ['AWAY_INK', 'GOAL_ECHO', 'CALM_REF', 'CROWD_FADE'],
+    MULTIPLIER_CHAOS: ['DRAW_INK', 'OPEN_GAME', 'GOLDEN_WHISTLE', 'FAN_FAVORITE'],
   };
   const reelLabels: Record<ReelId, string> = { RESULT: 'RESULT', GOALS: 'GOALS', CARDS: 'TOTAL CARDS' };
   const revealOrder: readonly ReelId[] = ['RESULT', 'GOALS', 'CARDS'];
@@ -72,7 +78,42 @@
     const previousPhase = game?.phase;
     game = session.dispatch(command);
     for (const event of session.events()) eventLine = event.message;
+    if (previousPhase !== 'SETTLED' && game.phase === 'SETTLED') beginCascade();
     if (previousPhase !== game.phase) audio.phaseChanged();
+  }
+
+  function cascadeBeat(line: string): void {
+    eventLine = line;
+    const stamp = game?.stamps.find((entry) => line.startsWith(`${STAMP_BY_ID.get(entry.id)?.name.toUpperCase()}:`));
+    if (stamp) {
+      triggerLine = line;
+      animateStamp(STAMP_BY_ID.get(stamp.id)!.position);
+      audio.play('CHARM_TRIGGER');
+    } else if (line.includes('×')) audio.play('PERFECT_PARLAY');
+    else if (line.startsWith('FINAL CASH')) audio.play((game?.settlement?.payout ?? 0) >= 100 ? 'PERFECT_PARLAY' : 'FULL_TIME');
+  }
+
+  function scheduleCascade(): void {
+    if (!game?.settlement || cascadeVisible >= game.settlement.breakdown.length) return;
+    if (cascadeTimer) clearTimeout(cascadeTimer);
+    cascadeTimer = setTimeout(() => {
+      cascadeVisible += 1;
+      cascadeBeat(game!.settlement!.breakdown[cascadeVisible - 1]!);
+      scheduleCascade();
+    }, Math.round(380 / speed));
+  }
+
+  function beginCascade(): void {
+    if (!game?.settlement) return;
+    triggerLine = '';
+    if (!game.settlement.perfect || reducedMotion || instant) {
+      cascadeVisible = game.settlement.breakdown.length;
+      cascadeBeat(game.settlement.breakdown.at(-1) ?? 'FULL TIME');
+      return;
+    }
+    cascadeVisible = Math.min(1, game.settlement.breakdown.length);
+    if (cascadeVisible) cascadeBeat(game.settlement.breakdown[0]!);
+    scheduleCascade();
   }
 
   function start(mode: 'SEASON' | 'BUILD_LAB', blueprint?: BuildLabBlueprint): void {
@@ -105,7 +146,6 @@
       if (reel === 'CARDS' && (game?.lockedTruth?.homeCards ?? 0) + (game?.lockedTruth?.awayCards ?? 0) > 0) audio.play('YELLOW_CARD');
       if (game?.phase === 'REVEAL') scheduleReveal();
       else if (game?.phase === 'BANK_DECISION') audio.play('BANK_OFFER');
-      else if (game?.phase === 'SETTLED') audio.play(game.settlement?.perfect ? 'PERFECT_PARLAY' : 'FULL_TIME');
     }, delay);
   }
 
@@ -154,17 +194,6 @@
   function displayedValue(fixture: LeagueFixture, bag: ReelBag, outcome: OutcomeId): number { const row = bag.outcomes.find((item) => item.id === outcome)!; return calculateOutcomeValue(row.tokens, crowdPercent(fixture, bag.id, outcome), row.value); }
   function publicDelta(fixture: LeagueFixture, bag: ReelBag, outcome: OutcomeId): number { const row = bag.outcomes.find((item) => item.id === outcome)!; return displayedValue(fixture, bag, outcome) - row.value; }
 
-  function payoutCeiling(fixture: LeagueFixture): number {
-    let maximum = 0;
-    for (const result of fixture.bags[0].outcomes) for (const goals of fixture.bags[1].outcomes) for (const cards of fixture.bags[2].outcomes) {
-      const selections = { RESULT: result.id, GOALS: goals.id, CARDS: cards.id } as const;
-      const sum = displayedValue(fixture, fixture.bags[0], result.id) + displayedValue(fixture, fixture.bags[1], goals.id) + displayedValue(fixture, fixture.bags[2], cards.id);
-      const multiplier = ticketMatchesFixtureBonus(fixture.fixtureBonus, selections) ? fixture.fixtureBonus.multiplierBps / 10_000 : 1;
-      maximum = Math.max(maximum, Math.round(sum * 3 * multiplier));
-    }
-    return maximum;
-  }
-
   function extraPayout(fixture: LeagueFixture): { label: string; reel: string; chance: number; public: number; pays: number; extra: number } {
     const rows = fixture.bags.flatMap((bag) => bag.outcomes.map((outcome) => ({
       label: UNIQUE_OUTCOME_LABELS[outcome.id], reel: reelLabels[bag.id], chance: outcome.tokens,
@@ -187,6 +216,7 @@
 
   onDestroy(() => {
     if (timer) clearTimeout(timer); if (pressTimer) clearTimeout(pressTimer);
+    if (cascadeTimer) clearTimeout(cascadeTimer);
     audio.dispose(); delete audioDebugWindow.__COMBINADA_UNIQUE_AUDIO__;
   });
 </script>
@@ -201,7 +231,7 @@
       <div class="stadium-sign"><h1 id="unique-title">COMBINADA</h1><p>BUILD THE TICKET. READ THE LEAGUE. BEAT THE PUBLIC.</p></div>
       <div class="start-console">
         <button class="primary-machine" type="button" onclick={() => start('SEASON')}><strong>NEW SEASON</strong><span>Six Matchdays · seeded league</span></button>
-        <button class="secondary-machine" type="button" aria-expanded={labOpen} onclick={() => labOpen = !labOpen}><strong>BUILD LAB</strong><span>Three scripted ticket recipes</span></button>
+        <button class="secondary-machine" type="button" aria-expanded={labOpen} onclick={() => labOpen = !labOpen}><strong>BUILD LAB</strong><span>Four normal-rule engine demonstrations</span></button>
         <label class="seed-plate"><span>SEED</span><input bind:value={seed} maxlength="64" /><button type="button" onclick={copySeed}>COPY</button></label>
       </div>
       {#if labOpen}
@@ -222,29 +252,32 @@
 
     <div class="unique-layout">
       <aside class="league-board" aria-labelledby="league-title">
-        <div class="board-title"><span>LIVE TABLE</span><h2 id="league-title">THE LEAGUE</h2></div>
+        <div class="board-title"><h2 id="league-title">THE LEAGUE</h2></div>
         <table><thead><tr><th>POS</th><th>CLUB</th><th>FORM</th><th>PTS</th></tr></thead><tbody>{#each game.table as row}<tr class:moved={game.tableMovement.some((move) => move.clubId === row.clubId)}><td>{row.position}</td><th>{row.name}</th><td>{row.form.join('') || '—'}</td><td>{row.points}</td></tr>{/each}</tbody></table>
         <div class="headline-strip"><span>HEADLINE</span><strong>{game.headline || 'THE SEASON IS WAITING'}</strong>{#if game.headlineConsequence}<small>{game.headlineConsequence}</small>{/if}</div>
       </aside>
 
       <section class="center-station" aria-live="polite">
         {#if game.phase === 'FIXTURE_CHOICE'}
-          <div class="phase-heading"><span>{game.matchday === 6 ? 'FINAL MATCHDAY' : `MATCHDAY ${game.matchday}`} · PLAY {game.play}</span><h2>CHOOSE A FIXTURE</h2><p>Match the recipe or follow your build.</p></div>
+          <div class="phase-heading"><span>{game.matchday === 6 ? 'FINAL MATCHDAY' : `MATCHDAY ${game.matchday}`} · PLAY {game.play}</span><h2>CHOOSE A FIXTURE</h2><p>{game.matchday === 6 ? `FINAL MATCHDAY · TARGET ${game.target}` : 'Match the recipe or follow your build.'}</p></div>
           <div class="fixture-rack" data-testid="fixture-choices">
             {#each game.fixtureOffers as fixtureId}
               {@const fixture = game.rounds[game.matchday - 1]!.fixtures.find((item) => item.id === fixtureId)!}
-              {@const extra = extraPayout(fixture)}
+              {@const preview = previewFixtureChoice(game, fixture.id)}
+              {@const displayFixture = {...fixture, bags: preview.bags}}
+              {@const extra = extraPayout(displayFixture)}
               <button type="button" class="fixture-cartridge" onclick={() => chooseFixture(fixture.id)}>
                 <div class="club-pair"><div><FictionalCrest club={fixture.home}/><b>{fixture.home.name}</b><span>POSITION {game.table.find((row) => row.clubId === fixture.home.id)?.position} · FORM {game.table.find((row) => row.clubId === fixture.home.id)?.form.join('') || '—'}</span></div><em>VS</em><div><FictionalCrest club={fixture.away}/><b>{fixture.away.name}</b><span>POSITION {game.table.find((row) => row.clubId === fixture.away.id)?.position} · FORM {game.table.find((row) => row.clubId === fixture.away.id)?.form.join('') || '—'}</span></div></div>
-                <div class="fixture-context">{#each fixture.contextChanges as change}<span>{change}</span>{/each}</div>
+                <div class="fixture-context">{#each visibleChanceChanges([...fixture.contextChanges, ...preview.contextChanges], preview.bags).slice(0, 2) as change}<span>{change}</span>{/each}</div>
                 <div class="fixture-bonus-preview"><span>FIXTURE BONUS ×{fixture.fixtureBonus.multiplierBps/10_000}</span>{#each fixture.fixtureBonus.labels as line}<b>{line}</b>{/each}</div>
-                <footer><div><span>VALUE</span><strong>{extra.label} +{extra.extra} CASH</strong></div><div><span>MAX PAYOUT</span><strong>{payoutCeiling(fixture)} CASH</strong></div><small class="fixture-detail">{extra.label} · {extra.reel} · CHANCE {extra.chance}/6 · PUBLIC {extra.public}% · PAYS {extra.pays} CASH</small></footer>
+                {#if preview.stampChanges.length}<div class="fixture-stamp-fit"><span>YOUR STAMPS</span>{#each preview.stampChanges as change}<b>{change}</b>{/each}</div>{/if}
+                <footer><div><span>VALUE</span><strong>{extra.label} +{extra.extra} CASH</strong></div><div><span>MAX PERFECT</span><strong>{contextualPerfectPayout(displayFixture)} CASH</strong></div></footer>
               </button>
             {/each}
           </div>
         {:else if game.phase === 'SELECT' && game.activeFixture}
           <div class="fixture-plate"><div><FictionalCrest club={game.activeFixture.home}/><strong>{game.activeFixture.home.name}</strong></div><span>FIXTURE BONUS ×{game.activeFixture.fixtureBonus.multiplierBps/10_000}</span><div><FictionalCrest club={game.activeFixture.away}/><strong>{game.activeFixture.away.name}</strong></div></div>
-          {@const visibleChanges = [...new Set([...game.activeFixture.contextChanges, ...game.activeChanges])].slice(0, 4)}
+          {@const visibleChanges = visibleChanceChanges([...new Set([...game.activeFixture.contextChanges, ...game.activeChanges])], game.activeFixture.bags).slice(0, 4)}
           {#if visibleChanges.length}<div class="active-changes">{#each visibleChanges as change}<span>{change}</span>{/each}</div>{/if}
           <div class="prediction-console">
             {#each game.activeFixture.bags as bag}
@@ -255,7 +288,7 @@
                     <span class="pips" aria-label={`${outcome.tokens} of 6 Chance pips`}>{#each Array(6) as _, index}<i class:on={index < outcome.tokens}></i>{/each}</span>
                     <b>PAYS {displayedValue(game.activeFixture!, bag, outcome.id)} CASH</b>
                     {#if Math.abs(publicDelta(game.activeFixture!, bag, outcome.id)) >= 2}<em class:negative={publicDelta(game.activeFixture!, bag, outcome.id) < 0}>{publicDelta(game.activeFixture!, bag, outcome.id) > 0 ? 'UNDERBACKED +' : 'OVERBACKED '}{publicDelta(game.activeFixture!, bag, outcome.id)} </em>{/if}
-                    {#if game.selections[bag.id] === outcome.id || helpOpen}<small>PUBLIC {crowdPercent(game.activeFixture!, bag.id, outcome.id)}% · PAYOUT ONLY</small>{/if}
+                    {#if helpOpen}<small>PUBLIC PRESSURE CHANGES PAYOUT, NOT TRUTH · {crowdPercent(game.activeFixture!, bag.id, outcome.id)}%</small>{/if}
                     {#if outcome.tokens === 1}<em>+1 TICKET ON HIT</em>{/if}
                   </button>
                 {/each}
@@ -290,8 +323,8 @@
             <section class="settlement-score"><span>FINAL SCORE</span><strong>{game.activeFixture.home.name} {game.settlement.finalScore.home}–{game.settlement.finalScore.away} {game.activeFixture.away.name}</strong><div><b>TOTAL GOALS</b><em>{game.settlement.totalGoals}</em><b>TOTAL CARDS</b><em>{game.settlement.totalCards}</em></div></section>
             <p class="bank-status">{bankReason(game.settlement)}</p>
             <div class="prediction-explanations">{#each revealOrder as reel}<p class:hit={game.settlement.hits[reel]}><b>{UNIQUE_OUTCOME_LABELS[game.selections[reel]!]}</b><strong>{game.settlement.explanations[reel]}</strong></p>{/each}</div>
-            <div class="breakdown">{#each game.settlement.breakdown as line}<span>{line}</span>{/each}{#if game.settlement.tickets}<strong>+{game.settlement.tickets} TICKET</strong>{/if}</div>
-            <button type="button" onclick={() => dispatch({type:'CONTINUE'})}>CONTINUE</button>
+            <div class="breakdown">{#each game.settlement.breakdown.slice(0, cascadeVisible) as line, index}<span class:current={index === cascadeVisible - 1}>{line}</span>{/each}{#if cascadeVisible >= game.settlement.breakdown.length && game.settlement.tickets}<strong>+{game.settlement.tickets} TICKET</strong>{/if}</div>
+            <button type="button" disabled={cascadeVisible < game.settlement.breakdown.length} onclick={() => dispatch({type:'CONTINUE'})}>CONTINUE</button>
           </div>
         {:else if game.phase === 'MATCHDAY_DECISION'}
           <div class="close-decision"><span>TARGET READY</span><h2>CLOSE THE MATCHDAY?</h2><div><button type="button" onclick={() => dispatch({type:'CLOSE_MATCHDAY'})}><b>CLOSE MATCHDAY</b><strong>PAY {game.target}</strong><span>+{Math.max(0, 3-game.play)} UNUSED-PLAY TICKETS</span></button><button type="button" onclick={() => dispatch({type:'KEEP_PLAYING'})}><b>KEEP PLAYING</b><strong>{3-game.play} PLAYS LEFT</strong><span>TARGET COVERAGE CAN BE LOST</span></button></div></div>
@@ -323,7 +356,7 @@
       </section>
 
       <aside class="ticket-wall" aria-labelledby="ticket-title">
-        <div class="ticket-paper"><header><span>YOUR TICKET</span><h2 id="ticket-title">THE TICKET</h2></header>
+        <div class="ticket-paper"><header><h2 id="ticket-title">THE TICKET</h2></header>
           {#if game.activeFixture}<div class="ticket-fixture"><b>{game.activeFixture.home.name}</b><span>VS</span><b>{game.activeFixture.away.name}</b></div>{/if}
           <div class="ticket-lines">{#each revealOrder as reel}<p><span>{reel === 'CARDS' ? 'TOTAL CARDS' : reel}</span><strong>{game.selections[reel] ? UNIQUE_OUTCOME_LABELS[game.selections[reel]!] : '—'}</strong>{#if game.settlement}<i class:hit={game.settlement.hits[reel]}>{game.settlement.hits[reel] ? 'HIT' : 'MISS'}</i>{/if}</p>{/each}</div>
           <p class="ticket-rule">BANK OPENS IF RESULT + GOALS HIT</p>
@@ -331,6 +364,7 @@
           <p class="ticket-multiplier">TICKET MULTIPLIER <b>×{game.ticketMultiplierBps/10_000}</b></p>
           <div class="stamp-slots">{#each ['RESULT','GOALS','CARDS','SPECIAL'] as position}{@const equipped = game.stamps.find((stamp) => STAMP_BY_ID.get(stamp.id)?.position === position)}{@const upgradeReady = equipped && game.shop?.offers.some((offer) => offer.stampId === equipped.id)}<button type="button" class:filled={equipped} class:pressed={pressedPosition === position} class:upgrade-ready={Boolean(upgradeReady)} disabled={!equipped} title={equipped ? stampRuleAtLevel(equipped.id, equipped.level as 1|2|3) : `${position} position empty`} onclick={() => selectStampSlot(position as StampPosition)}><i></i><span>{position}</span><b>{equipped ? STAMP_BY_ID.get(equipped.id)?.name : 'EMPTY'}</b>{#if equipped}<em>LEVEL {equipped.level}</em>{/if}</button>{/each}</div>
           <div class="build-summary"><span>YOUR BUILD</span>{#if buildLines.length}{#each buildLines as line}<b>{line}</b>{/each}{:else}<b>NO STAMPS YET</b>{/if}</div>
+          {#if triggerLine}<p class="stamp-trigger-note">{triggerLine}</p>{/if}
           {#if game.lab}{@const labPath = labStampPaths[game.lab.blueprint]}{@const installedLabStamps = labPath.filter((id) => game!.stamps.some((stamp) => stamp.id === id))}<div class="lab-strip"><span>BUILD LAB · RECORDS DISABLED</span><b>{game.lab.buildName}</b><strong>{game.lab.steps[Math.max(0, Math.min(installedLabStamps.length - 1, 3))]}</strong>{#each labPath as id}<i class:on={game.stamps.some((stamp) => stamp.id === id)}>{game.stamps.some((stamp) => stamp.id === id) ? 'INSTALLED' : 'NEXT'} · {STAMP_BY_ID.get(id)!.name}</i>{/each}</div>{/if}
         </div>
       </aside>

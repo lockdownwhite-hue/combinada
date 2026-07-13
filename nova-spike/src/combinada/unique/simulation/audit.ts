@@ -39,6 +39,7 @@ export interface UniqueAuditResult {
   fixtureBonusRecipeDiversity: number;
   fixtureChoiceByBuild: Record<string, Record<string, number>>;
   triggersPerStamp: Record<string, number>;
+  storesConsumed: number;
   firstUpgradeMatchday: number | null;
   multiplierEvents: number;
   perfectCascades: number;
@@ -46,6 +47,7 @@ export interface UniqueAuditResult {
   payoutP95: number;
   payoutP99: number;
   stampAwareDistinctTickets: number;
+  stampAwareUniqueTicketCombinationsPerRun: number;
 }
 
 interface RunTelemetry {
@@ -225,8 +227,8 @@ export function summarizeAuditSamples(input: { ticketsByRun: readonly (readonly 
   };
 }
 
-export function runUniqueAudit(count = 180): UniqueAuditResult {
-  if (!Number.isInteger(count) || count < 1 || count > 180) throw new RangeError('Unique audit must run between 1 and 180 seasons.');
+export function runUniqueAudit(count = 120): UniqueAuditResult {
+  if (!Number.isInteger(count) || count < 1 || count > 120) throw new RangeError('Unique audit must run between 1 and 120 seasons.');
   const result: UniqueAuditResult = {
     runs: count, clears: 0, insolvencies: 0, deathsByMatchday: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 },
     fixtureChoices: 0, fixtureChoiceDiversity: 0, lowCrowdHits: 0, lowPublicHits: 0, highPublicHits: 0,
@@ -236,11 +238,11 @@ export function runUniqueAudit(count = 180): UniqueAuditResult {
     bankOffers: 0, banks: 0, holds: 0, stories: 0, averageFinalCash: 0,
     ledgerFailures: 0, softlocks: 0, byPolicy: {},
     uniqueTicketCombinationsPerRun: 0, exactTicketRepetitionShare: 0, fixtureBonusRecipeDiversity: 0,
-    fixtureChoiceByBuild: {}, triggersPerStamp: {}, firstUpgradeMatchday: null, multiplierEvents: 0,
-    perfectCascades: 0, payoutP50: 0, payoutP95: 0, payoutP99: 0, stampAwareDistinctTickets: 0,
+    fixtureChoiceByBuild: {}, triggersPerStamp: {}, storesConsumed: 0, firstUpgradeMatchday: null, multiplierEvents: 0,
+    perfectCascades: 0, payoutP50: 0, payoutP95: 0, payoutP99: 0, stampAwareDistinctTickets: 0, stampAwareUniqueTicketCombinationsPerRun: 0,
   };
   const occupiedSamples: Record<string, number> = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
-  const fixtureIds = new Set<string>(); const bonusRecipeIds: string[] = []; const payouts: number[] = []; const ticketsByRun: string[][] = []; let finalCash = 0;
+  const fixtureIds = new Set<string>(); const bonusRecipeIds: string[] = []; const payouts: number[] = []; const ticketsByRun: string[][] = []; let finalCash = 0; let stampAwareUniqueTotal = 0; let stampAwareRuns = 0;
   for (let index = 0; index < count; index += 1) {
     const policy = policies[index % policies.length]!;
     const { state, telemetry } = playAuditRunWithTelemetry(`UNIQUE-AUDIT-V2-${index}`, policy);
@@ -254,10 +256,10 @@ export function runUniqueAudit(count = 180): UniqueAuditResult {
     result.ticketBonuses += state.history.filter((entry) => entry.fixtureBonusCompleted).length;
     result.perfectBonuses += state.history.filter((entry) => entry.fixtureBonusCompleted && Object.values(entry.hits).every(Boolean)).length;
     const tickets = state.history.map((entry) => `${entry.selections.RESULT}:${entry.selections.GOALS}:${entry.selections.CARDS}`); const uniqueTickets = new Set(tickets); ticketsByRun.push(tickets);
-    if (policy === 'STAMP_AWARE') result.stampAwareDistinctTickets = Math.max(result.stampAwareDistinctTickets, uniqueTickets.size);
+    if (policy === 'STAMP_AWARE') { result.stampAwareDistinctTickets = Math.max(result.stampAwareDistinctTickets, uniqueTickets.size); stampAwareUniqueTotal += uniqueTickets.size; stampAwareRuns += 1; }
     for (const entry of state.history) { bonusRecipeIds.push(entry.fixtureBonusId); payouts.push(entry.payout); if (entry.ticketMultiplierBps > 10_000) result.multiplierEvents += 1; if (entry.fixtureBonusCompleted) result.perfectCascades += 1; const family = entry.equippedStampIds.find((id) => ['HOME_INK', 'DRAW_INK', 'AWAY_INK'].includes(id)) ?? 'NO_RESULT_STAMP'; const target = entry.fixtureBonusRecipe[0]; const bucketByBuild = result.fixtureChoiceByBuild[family] ??= {}; bucketByBuild[target] = (bucketByBuild[target] ?? 0) + 1; }
     const firstUpgrade = state.ledger.find((entry) => entry.reason === 'STAMP_UPGRADE')?.matchday; if (firstUpgrade !== undefined) result.firstUpgradeMatchday = result.firstUpgradeMatchday === null ? firstUpgrade : Math.min(result.firstUpgradeMatchday, firstUpgrade);
-    for (const [stampId, telemetry] of Object.entries(state.stampRuntime.telemetry)) result.triggersPerStamp[stampId] = (result.triggersPerStamp[stampId] ?? 0) + telemetry.triggers;
+    for (const [stampId, telemetry] of Object.entries(state.stampRuntime.telemetry)) { result.triggersPerStamp[stampId] = (result.triggersPerStamp[stampId] ?? 0) + telemetry.triggers; result.storesConsumed += telemetry.storesConsumed; }
     result.bankOffers += telemetry.bankOffers; result.banks += telemetry.banks; result.holds += telemetry.holds;
     result.upgrades += telemetry.upgrades; result.replacements += telemetry.replacements;
     if (telemetry.firstShopReached) result.firstShopReached += 1;
@@ -288,8 +290,9 @@ export function runUniqueAudit(count = 180): UniqueAuditResult {
   for (const matchday of Object.keys(result.occupiedPositionsByMatchday)) result.occupiedPositionsByMatchday[matchday] = occupiedSamples[matchday] ? Number((result.occupiedPositionsByMatchday[matchday]! / occupiedSamples[matchday]!).toFixed(2)) : 0;
   result.fixtureChoiceDiversity = result.fixtureChoices ? Number((fixtureIds.size / result.fixtureChoices).toFixed(3)) : 0;
   result.averageFinalCash = Number((finalCash / count).toFixed(2));
+  result.stampAwareUniqueTicketCombinationsPerRun = stampAwareRuns ? Number((stampAwareUniqueTotal / stampAwareRuns).toFixed(2)) : 0;
   Object.assign(result, summarizeAuditSamples({ ticketsByRun, fixtureBonusIds: bonusRecipeIds, payouts }));
   return result;
 }
 
-if (process.argv[1]?.replaceAll('\\', '/').endsWith('/unique/simulation/audit.ts')) console.log(JSON.stringify(runUniqueAudit(Number(process.argv[2] ?? 180)), null, 2));
+if (process.argv[1]?.replaceAll('\\', '/').endsWith('/unique/simulation/audit.ts')) console.log(JSON.stringify(runUniqueAudit(Number(process.argv[2] ?? 120)), null, 2));

@@ -1,4 +1,5 @@
 import type { OutcomeId, ReelBag, ReelId } from '../../core/types';
+import { UNIQUE_OUTCOME_LABELS } from './marketBands';
 import { STAMP_BY_ID, type StampId, type StampInstance } from './stamps';
 
 export type StampLevel = 1 | 2 | 3;
@@ -77,7 +78,7 @@ export function applyPreLockStampEffects(
     const before = bags[index]!.outcomes.find((entry) => entry.id === outcome)!.tokens;
     bags[index] = movedBag(bags[index]!, outcome, STAMP_BY_ID.get(id)!.name);
     const after = bags[index]!.outcomes.find((entry) => entry.id === outcome)!.tokens;
-    if (after !== before) changes.push(`${STAMP_BY_ID.get(id)!.name.toUpperCase()}: ${before}/6 → ${after}/6`);
+    if (after !== before) changes.push(`${STAMP_BY_ID.get(id)!.name.toUpperCase()}: ${UNIQUE_OUTCOME_LABELS[outcome]} ${before}/6 → ${after}/6`);
   }
   return { bags, changes };
 }

@@ -23,7 +23,7 @@ Unique is an internal label only. It is not shown to players. The interface is E
 - Matchday targets are `7, 9, 11, 18, 28, 42` Cash.
 - Print Shop after Matchdays 1–5.
 - Final `YOUR SEASON` story after survival or insolvency.
-- Build Lab provides three deterministic, records-disabled demonstrations.
+- Build Lab provides four deterministic, records-disabled demonstrations.
 
 The same version, seed and command sequence reproduces fixtures, public information, truth, Shops, table, headline, ledger and story. Speed, motion, audio and rendering never change results.
 
@@ -127,6 +127,8 @@ Settlement always shows final score, total goals, total cards and one direct exp
 - `BANK SKIPPED · RESULT MISSED`;
 - `BANK SKIPPED · GOALS MISSED`.
 
+A perfect payout reveals one cause at a time: Hit Values, Perfect Ticket, Fixture Bonus, Stamp Multiplier, named Stamp effects, Stamp Cash and Final Cash. Reduced motion keeps the same complete arithmetic without timed reveals. Misses resolve immediately.
+
 ## 9. Stamp engines and Print Shop
 
 The ticket has one position for Result, Goals, Cards and Special. Buying into an empty position installs automatically. A duplicate upgrades in place. A different Stamp in an occupied position opens an explicit current/new comparison before replacement.
@@ -148,11 +150,12 @@ Fixture offers are also build-aware: strongest equipped-Stamp fit, highest Fixtu
 
 Build Lab is scripted, reproducible and excluded from records:
 
-- `HOME / LOW SCORE / FEW CARDS`
-- `AWAY / MID SCORE / MID CARDS`
-- `DRAW / HIGH SCORE / MANY CARDS`
+- `HOME CONTROL`
+- `DRAW POT`
+- `AWAY VALUE`
+- `MULTIPLIER CHAOS`
 
-The ticket visibly progresses through `FIRST STAMP`, `TICKET TAKES SHAPE`, `PERFECT BONUS READY` and `BROKEN TICKET`. Broken payouts use bounded, visible arithmetic; hidden ×10/×100 multipliers are forbidden.
+Each route starts with one Stamp, offers visible duplicates and connections, and resolves through the ordinary Fixture Bonus, Ticket Multiplier and Stamp rules. The ticket visibly progresses through `FIRST STAMP`, `TICKET TAKES SHAPE`, `PERFECT BONUS READY` and `BROKEN TICKET`. Hidden Build Lab multipliers are forbidden.
 
 ## 11. League consequences, Final Matchday and story
 
@@ -165,7 +168,7 @@ The default table shows only position, full club name, form and points. Fixture 
 
 Progress reads `1 · 2 · 3 · 4 · 5 · FINAL`. Matchday 6 is announced as `FINAL MATCHDAY`; after target payment the game shows the final table, champion, strongest ticket, defining Stamp, largest cascade and season story.
 
-Story facts use recorded contribution: Cash and trigger count per Stamp, stores consumed, Fixture Bonuses completed and club-specific Result reads/failures. Defining Stamp is the highest real contributor; Nemesis is the club involved in the most failed Result picks. History stores the specific Fixture Bonus recipe/ID.
+Story uses at most five facts from recorded contribution: Cash and trigger count per Stamp, stores consumed, Fixture Bonuses completed and club-specific Result reads/failures. Defining Stamp is the highest real contributor; Nemesis is the club involved in the most failed Result picks. The strongest line names the actual played ticket and names its Fixture Bonus recipe only when that bonus completed.
 
 ## 12. Presentation and accessibility
 
