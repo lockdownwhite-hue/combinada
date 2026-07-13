@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { runUniqueAudit, summarizeAuditSamples } from './audit';
 
 describe('Unique bounded self-play contract', () => {
-  it('rejects an audit above the 180-season task cap before running', () => {
-    expect(() => runUniqueAudit(181)).toThrow(/180/);
+  it('rejects an audit above the 120-season human-convergence cap before running', () => {
+    expect(() => runUniqueAudit(121)).toThrow(/120/);
   });
 
   it('summarizes repetition, recipe diversity and payout percentiles from synthetic samples', () => {

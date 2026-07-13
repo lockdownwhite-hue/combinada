@@ -49,5 +49,28 @@ describe('Unique v0.2 Fun Engine integration', () => {
     state = transitionUnique(state, { type: 'CONTINUE_HEADLINE' }).state;
     expect(state.phase).toBe('FINAL');
     expect(state.story?.facts).toEqual(expect.arrayContaining([expect.stringMatching(/WON THE LEAGUE/), expect.stringMatching(/STRONGEST TICKET/), expect.stringMatching(/LARGEST CASCADE/) ]));
+    expect(state.story?.facts.length).toBeLessThanOrEqual(5);
+  });
+
+  it('reports the actual strongest ticket instead of an uncompleted Fixture Bonus recipe', () => {
+    let state = createUniqueRun({ seed: 'STORY-ACTUAL-TICKET', mode: 'BUILD_LAB', blueprint: 'AWAY_VALUE' });
+    state = transitionUnique(state, { type: 'CHOOSE_FIXTURE', fixtureId: state.fixtureOffers[0]! }).state;
+    (state.activeFixture as any).fixtureBonus = {
+      ...state.activeFixture!.fixtureBonus,
+      result: 'HOME', goals: 'GOALS_0_1', cards: 'CARDS_0_3',
+      recipe: ['HOME', 'GOALS_0_1', 'CARDS_0_3'], labels: ['HOME', '0–1', '0–2'],
+    };
+    state = transitionUnique(state, { type: 'SELECT', reel: 'RESULT', outcome: 'AWAY' }).state;
+    state = transitionUnique(state, { type: 'SELECT', reel: 'GOALS', outcome: 'GOALS_2_3' }).state;
+    state = transitionUnique(state, { type: 'SELECT', reel: 'CARDS', outcome: 'CARDS_4_5' }).state;
+    state = transitionUnique(state, { type: 'KICK_OFF' }).state;
+    while (state.phase === 'REVEAL') state = transitionUnique(state, { type: 'REVEAL_NEXT' }).state;
+    if (state.phase === 'BANK_DECISION') state = transitionUnique(state, { type: 'LET_IT_PLAY' }).state;
+    while (state.phase === 'REVEAL') state = transitionUnique(state, { type: 'REVEAL_NEXT' }).state;
+    state.matchday = 6; state.phase = 'HEADLINE';
+    state = transitionUnique(state, { type: 'CONTINUE_HEADLINE' }).state;
+
+    expect(state.story?.facts.join(' ')).toContain('AWAY · 2–3 · 3–4 WAS THE STRONGEST TICKET');
+    expect(state.story?.facts.join(' ')).not.toContain('HOME · 0–1 · 0–2 WAS THE STRONGEST TICKET');
   });
 });

@@ -10,6 +10,8 @@ import {
   serializeUniqueRun,
   transitionUnique,
   UNIQUE_TARGETS,
+  previewFixtureChoice,
+  previewFixtureOfferIds,
   type UniqueCommand,
   type UniqueRunState,
 } from './unique';
@@ -233,6 +235,32 @@ describe('Combinada Unique deterministic core', () => {
     }
   });
 
+  it('previews equipped Stamp fit on every offered fixture without mutating the run', () => {
+    const state = createUniqueRun({ seed: 'fixture-stamp-preview', mode: 'SEASON' });
+    state.stamps = [{ id: 'HOME_INK', level: 1 }];
+    const before = serializeUniqueRun(state);
+    for (const fixtureId of state.fixtureOffers) {
+      const preview = previewFixtureChoice(state, fixtureId);
+      expect(preview.stampChanges).toContainEqual(expect.stringMatching(/^HOME BIAS: HOME \d\/6 → \d\/6$/));
+    }
+    expect(serializeUniqueRun(state)).toBe(before);
+  });
+
+  it('makes Home, Draw and Away builds choose different fixtures in at least four Matchdays of one seed', () => {
+    const selected: Record<string, string[]> = { HOME_INK: [], DRAW_INK: [], AWAY_INK: [] };
+    for (const stampId of ['HOME_INK', 'DRAW_INK', 'AWAY_INK'] as const) {
+      const state = createUniqueRun({ seed: 'FIXTURE-DIVERGENCE-V02', mode: 'SEASON' });
+      state.stamps = [{ id: stampId, level: 1 }];
+      for (let matchday = 1; matchday <= 6; matchday += 1) {
+        state.matchday = matchday;
+        state.play = 1;
+        selected[stampId]!.push(previewFixtureOfferIds(state)[0]!);
+      }
+    }
+    const divergent = Array.from({ length: 6 }, (_, index) => new Set(Object.values(selected).map((fixtures) => fixtures[index])).size === 3).filter(Boolean).length;
+    expect(divergent).toBeGreaterThanOrEqual(4);
+  });
+
   it('ends before offering an unaffordable next Play', () => {
     let state = createUniqueRun({ seed: 'visible-insolvency', mode: 'SEASON' });
     state.phase = 'SETTLED';
@@ -276,8 +304,8 @@ describe('Combinada Unique deterministic core', () => {
     expect(state.ledger.at(-1)?.reason).toBe('STAMP_REPLACE');
   });
 
-  it('creates all three reproducible Build Lab paths and serializes exactly', () => {
-    for (const blueprint of ['HOME_CONTROL', 'AWAY_HEIST', 'CHAOS_PRESS'] as const) {
+  it('creates all four reproducible Build Lab paths and serializes exactly', () => {
+    for (const blueprint of ['HOME_CONTROL', 'DRAW_POT', 'AWAY_VALUE', 'MULTIPLIER_CHAOS'] as const) {
       const run = createUniqueRun({ seed: `lab-${blueprint}`, mode: 'BUILD_LAB', blueprint });
       expect(run.lab?.blueprint).toBe(blueprint);
       expect(run.lab?.recordsDisabled).toBe(true);
@@ -341,10 +369,43 @@ describe('Combinada Unique deterministic core', () => {
     state = dispatch(state, { type: 'REVEAL_NEXT' });
     state = dispatch(state, { type: 'LET_IT_PLAY' });
     state = dispatch(state, { type: 'REVEAL_NEXT' });
-    expect(state.settlement?.breakdown).toContainEqual(expect.stringMatching(/TICKET MULTIPLIER ×/));
+    expect(state.settlement?.breakdown).toContainEqual(expect.stringMatching(/STAMP MULTIPLIER ×/));
     expect(state.settlement?.breakdown.join(' ')).not.toMatch(/×10|×100/);
     expect(state.settlement!.payout).toBeGreaterThan(0);
     expect(state.settlement!.payout).toBeLessThan(10_000);
+  });
+
+  it('orders every perfect payout cause before the final Cash total', () => {
+    let state = createUniqueRun({ seed: 'cascade-order', mode: 'BUILD_LAB', blueprint: 'HOME_CONTROL' });
+    state.stamps = [
+      { id: 'HOME_INK', level: 3 }, { id: 'TIGHT_GAME', level: 2 },
+      { id: 'CALM_REF', level: 2 }, { id: 'DOUBLE_PRINT', level: 1 },
+    ];
+    state = dispatch(state, { type: 'CHOOSE_FIXTURE', fixtureId: state.fixtureOffers[0]! });
+    const truth = state.lockedTruth!;
+    (state.activeFixture as any).fixtureBonus = {
+      ...state.activeFixture!.fixtureBonus,
+      result: truth.result,
+      goals: truth.goals,
+      cards: truth.cards,
+      recipe: [truth.result, truth.goals, truth.cards],
+      labels: ['HOME', '0–1', '0–2'],
+      multiplierBps: 20_000,
+    };
+    state = dispatch(state, { type: 'SELECT', reel: 'RESULT', outcome: truth.result });
+    state = dispatch(state, { type: 'SELECT', reel: 'GOALS', outcome: truth.goals });
+    state = dispatch(state, { type: 'SELECT', reel: 'CARDS', outcome: truth.cards });
+    state = dispatch(state, { type: 'KICK_OFF' });
+    state = dispatch(state, { type: 'REVEAL_NEXT' });
+    state = dispatch(state, { type: 'REVEAL_NEXT' });
+    state = dispatch(state, { type: 'LET_IT_PLAY' });
+    state = dispatch(state, { type: 'REVEAL_NEXT' });
+
+    expect(state.settlement?.breakdown[0]).toMatch(/^HIT VALUES \d+$/);
+    expect(state.settlement?.breakdown[1]).toBe('PERFECT TICKET ×3');
+    expect(state.settlement?.breakdown).toContain('FIXTURE BONUS ×2.5');
+    expect(state.settlement?.breakdown).toContain('STAMP MULTIPLIER ×1.5');
+    expect(state.settlement?.breakdown.at(-1)).toBe(`FINAL CASH ${state.settlement?.payout}`);
   });
 
   it('keeps form and pressure public and bounded', () => {

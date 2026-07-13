@@ -78,21 +78,21 @@ test('first Play teaches fictional fixtures, Chance, Public and the new Cards ba
   await expect(page.locator('.fixture-cartridge')).toHaveCount(3);
   await expect(page.locator('.fixture-cartridge img')).toHaveCount(6);
   for (const image of await page.locator('.fixture-cartridge img').all()) await expect(image).toHaveAttribute('src', /^\/assets\/unique\/crests\/.+\.png$/);
-  await expect(page.getByText('EXTRA PAYOUT', { exact: true })).toHaveCount(3);
-  await expect(page.getByText('MAX PAYOUT', { exact: true })).toHaveCount(3);
+  await expect(page.getByText('VALUE', { exact: true })).toHaveCount(3);
+  await expect(page.getByText('MAX PERFECT', { exact: true })).toHaveCount(3);
   await expect(page.locator('body')).not.toContainText(/PT DISAGREEMENT|CEILING|MODEL|CROWD|THERMAL TICKET|NEXT DECISION|TOKEN/);
   await shot(page, 'fictional-fixtures');
 
   await realClick(page, page.locator('.fixture-cartridge').first());
-  await expect(page.getByText('PIPS = CHANCE', { exact: true })).toBeVisible();
-  await expect(page.getByText('PUBLIC = PAYOUT ONLY', { exact: true })).toBeVisible();
+  await expect(page.locator('.prediction-console')).not.toContainText('PIPS = CHANCE');
+  await expect(page.locator('.prediction-console')).not.toContainText('PUBLIC = PAYOUT ONLY');
   await expect(page.locator('.prediction-console button')).toHaveCount(9);
   await expect(page.getByRole('group', { name: 'TOTAL CARDS' })).toBeVisible();
   await expect(page.getByRole('button', { name: /^0–2/ })).toBeVisible();
   await expect(page.getByRole('button', { name: /^3–4/ })).toBeVisible();
   await expect(page.getByRole('button', { name: /^5\+/ })).toBeVisible();
   await expect(page.locator('.prediction-console')).toContainText('CHANCE');
-  await expect(page.locator('.prediction-console')).toContainText('PUBLIC');
+  await expect(page.locator('.prediction-console')).not.toContainText(/PUBLIC \d+%/);
   await expect(page.locator('.prediction-console')).toContainText('PAYS');
   await shot(page, 'chance-public');
   for (const field of await page.locator('.prediction-console fieldset').all()) await realClick(page, field.getByRole('button').first());
